@@ -1,0 +1,60 @@
+{
+  "project": {
+    "name": "case3-copper-via-underrated",
+    "stage": "pcb",
+    "note": "公开构造案例，展示压降、过孔载流、焊环、板边净距和制造间距问题。"
+  },
+  "fabrication": {
+    "copper_thickness_mm": 0.035,
+    "rated_current_a_per_via": 1.0,
+    "min_trace_width_mm": 0.15,
+    "min_clearance_mm": 0.15,
+    "min_via_annular_ring_mm": 0.1,
+    "min_board_edge_clearance_mm": 0.3
+  },
+  "pcb": {
+    "board": {
+      "width_mm": 100,
+      "height_mm": 40
+    },
+    "placements": [],
+    "keepout_zones": []
+  },
+  "traces": [
+    {
+      "id": "T1",
+      "net": "VIN_5V",
+      "layer": "top",
+      "width_mm": 0.12,
+      "length_mm": 80,
+      "current_a": 2.0,
+      "max_voltage_drop_v": 0.1,
+      "points": [[10, 10], [90, 10]]
+    },
+    {
+      "id": "T2",
+      "net": "3V3",
+      "layer": "top",
+      "width_mm": 0.2,
+      "points": [[10, 10.25], [90, 10.25]]
+    }
+  ],
+  "vias": [
+    {
+      "id": "V1",
+      "net": "VIN_5V",
+      "count": 1,
+      "current_a": 2.0,
+      "rated_current_a_per_via": 1.0,
+      "drill_mm": 0.35,
+      "pad_mm": 0.4,
+      "x_mm": 0.2,
+      "y_mm": 10
+    }
+  ],
+  "layout_constraints": [],
+  "requirements": [
+    "走线宽度至少 0.15 mm"
+  ]
+}
+

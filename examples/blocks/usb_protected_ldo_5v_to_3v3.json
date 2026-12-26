@@ -1,0 +1,59 @@
+{
+  "id": "usb-protected-ldo-5v-to-3v3",
+  "version": "0.1.0",
+  "description": "带显式参数的 5V 转 3.3V 受保护 LDO 基础模块；实例化后必须重新验证。",
+  "parameters": {
+    "vin_net": {
+      "type": "string",
+      "default": "VIN_5V"
+    },
+    "vout_net": {
+      "type": "string",
+      "default": "VOUT_3V3"
+    },
+    "load_current_a": {
+      "type": "number",
+      "default": 0.2,
+      "min": 0.01,
+      "max": 0.8
+    },
+    "max_ldo_current_a": {
+      "type": "number",
+      "default": 0.8,
+      "min": 0.05,
+      "max": 3.0
+    },
+    "max_junction_c": {
+      "type": "number",
+      "default": 125,
+      "min": 50,
+      "max": 150
+    }
+  },
+  "fragment": {
+    "components": [
+      {
+        "ref": "U_LDO",
+        "kind": "ldo",
+        "nets": {
+          "vin": "{{vin_net}}",
+          "vout": "{{vout_net}}",
+          "gnd": "GND"
+        },
+        "params": {
+          "output_voltage_v": 3.3,
+          "load_current_a": "{{load_current_a}}",
+          "dropout_v": 1.1,
+          "rated_output_a": "{{max_ldo_current_a}}",
+          "theta_ja_c_per_w": 90,
+          "max_tj_c": "{{max_junction_c}}"
+        }
+      }
+    ]
+  },
+  "checks": [
+    "LDO 负载电流不超过 {{max_ldo_current_a}} A",
+    "LDO 结温不超过 {{max_junction_c}} °C"
+  ]
+}
+

@@ -1,0 +1,69 @@
+{
+  "project": {
+    "name": "case2-ams1117-overload",
+    "stage": "both",
+    "note": "公开构造案例，展示最坏输入、负载和热参数同时越限。"
+  },
+  "environment": {
+    "ambient_c": 25
+  },
+  "nets": [
+    {
+      "name": "VIN_5V",
+      "voltage_min_v": 4.2,
+      "voltage_nominal_v": 5.0,
+      "voltage_max_v": 5.5
+    },
+    {
+      "name": "3V3",
+      "voltage_min_v": 3.3,
+      "voltage_nominal_v": 3.3,
+      "voltage_max_v": 3.3
+    }
+  ],
+  "components": [
+    {
+      "ref": "U1",
+      "kind": "ldo",
+      "value": "AMS1117-3.3-fixture",
+      "nets": {
+        "vin": "VIN_5V",
+        "vout": "3V3",
+        "gnd": "GND"
+      },
+      "params": {
+        "output_voltage_v": 3.3,
+        "dropout_v": 1.1,
+        "load_current_a": 0.9,
+        "rated_output_a": 0.8,
+        "quiescent_current_a": 0.005,
+        "theta_ja_c_per_w": 110,
+        "max_tj_c": 125
+      }
+    }
+  ],
+  "interfaces": {
+    "usb": []
+  },
+  "fabrication": {
+    "copper_thickness_mm": 0.035,
+    "rated_current_a_per_via": 1.0
+  },
+  "pcb": {
+    "board": {
+      "width_mm": 40,
+      "height_mm": 25
+    },
+    "placements": [
+      {"ref": "J1", "x_mm": 5, "y_mm": 10},
+      {"ref": "U1", "x_mm": 15, "y_mm": 10}
+    ],
+    "keepout_zones": []
+  },
+  "traces": [],
+  "vias": [],
+  "requirements": [
+    "LDO 结温不超过 125 °C"
+  ]
+}
+

@@ -12,9 +12,40 @@
 
 ## 当前状态
 
-本仓库目前处于**立项与验收基线阶段**，尚未发布可运行版本，也没有宣称任何测试已经通过。实现和验证记录会在后续公开提交中逐步加入。
+当前已有一个**可运行的基础规则引擎**，处理由后续 EDA 适配层生成的规范化工程事实 JSON。它已经覆盖电源、USB、MCU 启动脚、布局、制造、受限自然语言规则编译和受验证模块实例化七类基础功能。
+
+当前里程碑尚未接入真实的嘉立创 EDA CLI 或 `.eprj3` 读取/写入，因此不能把规范化 JSON 案例结果当作真实工程签核。EDA 适配、完整项目演示和受控写回将在后续提交中完成。
 
 本项目从赛事期间的新仓库开始建立，不迁入赛前已有项目的源码或成品。
+
+## 基础功能
+
+| 方向 | 当前已实现 |
+|---|---|
+| PowerRule | LDO 额定电流、最坏压差和结温；电感峰值/有效值电流；功率器件显式降额；走线压降；过孔组载流 |
+| USBGuard | Type-C sink CC 下拉、VBUS 范围、差分线长度差、ESD 布局距离、Hub 总电流与过流限值 |
+| BootPin | GPIO 重复分配、保留脚冲突、必需功能映射和启动配置脚偏置 |
+| LayoutPolicy | 关键对象最大距离、顺序布局路径和布局禁布区 |
+| FabPolicy | 最小线宽、同层不同网络间距、过孔焊环和器件/过孔板边净距 |
+| RuleCompiler | 把受限中英文电源/硬件约束编译为带单位、算子、阈值和所需证据的结构化规则 |
+| BlockReuse | 模块定义验证、类型化参数替换、范围校验、约束编译及实例化后重新验证标记 |
+
+统一结果状态为 `PASS`、`FAIL`、`UNKNOWN`、`NOT_APPLICABLE`。退出码约定为：`0` 表示没有失败或未知项，`1` 表示存在失败项，`2` 表示存在证据不足项，`3` 表示输入或使用错误。
+
+## 运行基础版本
+
+无需第三方运行依赖，Python 3.11 以上即可：
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m unittest discover -s tests -v
+python -m lceda_power_review audit examples/cases/case1_normal_5v_to_3v3.json
+python -m lceda_power_review audit examples/cases/case2_ams1117_overload.json --json
+python -m lceda_power_review compile "USB D+ 与 D- 长度差不超过 3 mm" --json
+python -m lceda_power_review blocks instantiate examples/blocks/usb_protected_ldo_5v_to_3v3.json --params-json '{"load_current_a":0.25}'
+```
+
+当前测试套件包含 28 个自动化测试，覆盖三组案例、规则失败路径、证据不足、编译器和模块实例化。测试输入为公开构造夹具，不替代器件数据手册或真实工程验证。
 
 ## 已确定的范围
 
@@ -65,6 +96,7 @@
 - [项目章程](docs/project-charter.md)
 - [系统架构](docs/architecture.md)
 - [规则模型](docs/rule-model.md)
+- [基础功能与事实格式](docs/basic-features.md)
 - [验收条件](docs/acceptance-criteria.md)
 - [实施路线](docs/roadmap.md)
 
