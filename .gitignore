@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+node_modules/
+dist/
+build/
+*.egg-info/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local runs and generated review evidence
+.power-review/
+reports/local/
+*.log
+
+# Local environment and secrets
+.env
+.env.*
+*.secret.*
+
