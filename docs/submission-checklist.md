@@ -20,7 +20,7 @@ https://github.com/Refrayn/lceda-power-review-skill
 
 ## 3. 立项目标完成情况简述
 
-当前可如实粘贴的版本见提交工作稿。核心表述为：
+当前可如实粘贴的版本见 [立项目标完成情况简述](submission-summary.md)。核心表述为：
 
 - 已完成规范化 JSON 上的七类基础规则能力。
 - 已实现 21 条内置规则、3 个构造案例、1 个参数化模块。

@@ -121,6 +121,7 @@ python -m lceda_power_review cli audit `
 - [模型兼容性边界](docs/model-compatibility.md)
 - [Remotion 视频制作简报](docs/video-brief.md)
 - [参赛提交状态](docs/submission-checklist.md)
+- [立项目标完成情况简述](docs/submission-summary.md)
 - [验收条件](docs/acceptance-criteria.md)
 - [实施路线](docs/roadmap.md)
 
