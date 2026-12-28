@@ -1,0 +1,4845 @@
+{
+  "project": "power-review-buck-board",
+  "counts": {
+    "PASS": 13,
+    "FAIL": 1,
+    "UNKNOWN": 0,
+    "NOT_APPLICABLE": 19
+  },
+  "exit_code": 1,
+  "results": [
+    {
+      "rule_id": "PWR-LDO-CURRENT-001",
+      "title": "LDO 输出电流额定值",
+      "category": "power",
+      "stage": "schematic",
+      "severity": "error",
+      "status": "NOT_APPLICABLE",
+      "summary": "工程中没有线性稳压器",
+      "evidence": [],
+      "calculations": [],
+      "missing": [],
+      "remediations": []
+    },
+    {
+      "rule_id": "PWR-LDO-DROPOUT-001",
+      "title": "LDO 最坏压差",
+      "category": "power",
+      "stage": "schematic",
+      "severity": "blocker",
+      "status": "NOT_APPLICABLE",
+      "summary": "工程中没有线性稳压器",
+      "evidence": [],
+      "calculations": [],
+      "missing": [],
+      "remediations": []
+    },
+    {
+      "rule_id": "PWR-LDO-THERMAL-001",
+      "title": "LDO 功耗与结温",
+      "category": "power",
+      "stage": "schematic",
+      "severity": "blocker",
+      "status": "NOT_APPLICABLE",
+      "summary": "工程中没有线性稳压器",
+      "evidence": [],
+      "calculations": [],
+      "missing": [],
+      "remediations": []
+    },
+    {
+      "rule_id": "PWR-INDUCTOR-001",
+      "title": "功率电感电流应力",
+      "category": "power",
+      "stage": "schematic",
+      "severity": "blocker",
+      "status": "NOT_APPLICABLE",
+      "summary": "工程中没有功率电感",
+      "evidence": [],
+      "calculations": [],
+      "missing": [],
+      "remediations": []
+    },
+    {
+      "rule_id": "PWR-DEVICE-STRESS-001",
+      "title": "功率器件电压电流降额",
+      "category": "power",
+      "stage": "schematic",
+      "severity": "blocker",
+      "status": "NOT_APPLICABLE",
+      "summary": "工程中没有开关管、功率二极管或其他待核器件",
+      "evidence": [],
+      "calculations": [],
+      "missing": [],
+      "remediations": []
+    },
+    {
+      "rule_id": "PWR-TRACE-DROP-001",
+      "title": "电源走线压降",
+      "category": "power",
+      "stage": "pcb",
+      "severity": "blocker",
+      "status": "NOT_APPLICABLE",
+      "summary": "没有声明电流预算的走线",
+      "evidence": [],
+      "calculations": [],
+      "missing": [],
+      "remediations": []
+    },
+    {
+      "rule_id": "PWR-VIA-CURRENT-001",
+      "title": "过孔组载流",
+      "category": "power",
+      "stage": "pcb",
+      "severity": "blocker",
+      "status": "NOT_APPLICABLE",
+      "summary": "没有声明电流预算的过孔组",
+      "evidence": [],
+      "calculations": [],
+      "missing": [],
+      "remediations": []
+    },
+    {
+      "rule_id": "USB-CC-001",
+      "title": "Type-C sink CC 下拉",
+      "category": "usb",
+      "stage": "schematic",
+      "severity": "blocker",
+      "status": "NOT_APPLICABLE",
+      "summary": "没有需要检查 CC 下拉的 USB Type-C sink",
+      "evidence": [],
+      "calculations": [],
+      "missing": [],
+      "remediations": []
+    },
+    {
+      "rule_id": "USB-VBUS-RANGE-001",
+      "title": "USB VBUS 输入范围",
+      "category": "usb",
+      "stage": "both",
+      "severity": "error",
+      "status": "NOT_APPLICABLE",
+      "summary": "工程中没有 USB 接口范围声明",
+      "evidence": [],
+      "calculations": [],
+      "missing": [],
+      "remediations": []
+    },
+    {
+      "rule_id": "USB-PAIR-001",
+      "title": "USB 差分对长度差",
+      "category": "usb",
+      "stage": "pcb",
+      "severity": "error",
+      "status": "NOT_APPLICABLE",
+      "summary": "工程中没有 USB 差分对长度声明",
+      "evidence": [],
+      "calculations": [],
+      "missing": [],
+      "remediations": []
+    },
+    {
+      "rule_id": "USB-ESD-PLACEMENT-001",
+      "title": "USB ESD 布局距离",
+      "category": "usb",
+      "stage": "pcb",
+      "severity": "error",
+      "status": "NOT_APPLICABLE",
+      "summary": "工程中没有声明 USB ESD 布局约束",
+      "evidence": [],
+      "calculations": [],
+      "missing": [],
+      "remediations": []
+    },
+    {
+      "rule_id": "USB-OCP-001",
+      "title": "USB 下游总电流与过流限值",
+      "category": "usb",
+      "stage": "schematic",
+      "severity": "blocker",
+      "status": "NOT_APPLICABLE",
+      "summary": "工程中没有 USB Hub 或多口汇总电流声明",
+      "evidence": [],
+      "calculations": [],
+      "missing": [],
+      "remediations": []
+    },
+    {
+      "rule_id": "BOOT-PINMAP-001",
+      "title": "MCU 引脚契约与冲突",
+      "category": "boot",
+      "stage": "schematic",
+      "severity": "blocker",
+      "status": "NOT_APPLICABLE",
+      "summary": "工程中没有 MCU 引脚契约",
+      "evidence": [],
+      "calculations": [],
+      "missing": [],
+      "remediations": []
+    },
+    {
+      "rule_id": "BOOT-STRAP-001",
+      "title": "MCU 启动配置脚偏置",
+      "category": "boot",
+      "stage": "schematic",
+      "severity": "blocker",
+      "status": "NOT_APPLICABLE",
+      "summary": "工程中没有启动配置脚声明",
+      "evidence": [],
+      "calculations": [],
+      "missing": [],
+      "remediations": []
+    },
+    {
+      "rule_id": "LAYOUT-DISTANCE-001",
+      "title": "关键对象最大距离",
+      "category": "layout",
+      "stage": "pcb",
+      "severity": "error",
+      "status": "NOT_APPLICABLE",
+      "summary": "工程中没有最大布局距离约束",
+      "evidence": [],
+      "calculations": [],
+      "missing": [],
+      "remediations": []
+    },
+    {
+      "rule_id": "LAYOUT-ORDERED-PATH-001",
+      "title": "顺序布局路径",
+      "category": "layout",
+      "stage": "pcb",
+      "severity": "error",
+      "status": "NOT_APPLICABLE",
+      "summary": "工程中没有顺序布局路径约束",
+      "evidence": [],
+      "calculations": [],
+      "missing": [],
+      "remediations": []
+    },
+    {
+      "rule_id": "LAYOUT-KEEPOUT-001",
+      "title": "布局禁布区",
+      "category": "layout",
+      "stage": "pcb",
+      "severity": "blocker",
+      "status": "NOT_APPLICABLE",
+      "summary": "工程中没有布局禁布区",
+      "evidence": [],
+      "calculations": [],
+      "missing": [],
+      "remediations": []
+    },
+    {
+      "rule_id": "FAB-TRACE-WIDTH-001",
+      "title": "制造最小线宽",
+      "category": "fabrication",
+      "stage": "pcb",
+      "severity": "blocker",
+      "status": "PASS",
+      "summary": "46 个对象通过",
+      "evidence": [
+        {
+          "trace": "64b8f0416de9b1cf",
+          "width_mm": 0.762,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "4e70e3d0eb7b652f",
+          "width_mm": 0.762,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "abf2ece204c67db6",
+          "width_mm": 0.762,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "2a029df1468e2a76",
+          "width_mm": 0.762,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "0638f3edee50a03d",
+          "width_mm": 0.762,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "ee25be788e4d8a45",
+          "width_mm": 0.762,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "80db46f8aeed3c9c",
+          "width_mm": 0.254,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "e03269a202002fdb",
+          "width_mm": 0.254,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "c041667702632f35",
+          "width_mm": 0.254,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "a99ccb91554110db",
+          "width_mm": 0.254,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "6bf44148ffa0a44b",
+          "width_mm": 0.508,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "5ddd45d0da5af5c8",
+          "width_mm": 0.381,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "a6c30ce0ae2df7b7",
+          "width_mm": 0.381,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "c261c5b78baac746",
+          "width_mm": 0.508,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "3aa6ed917f0f4aa9",
+          "width_mm": 0.381,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "c6e12c2dab14cc10",
+          "width_mm": 0.508,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "4cd375ee4622eefd",
+          "width_mm": 0.635,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "29ab4b7bb66840d8",
+          "width_mm": 0.635,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "052166e173a9ef31",
+          "width_mm": 0.635,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "7086652a2ec5f93c",
+          "width_mm": 0.635,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "a011fb0f46ed2c96",
+          "width_mm": 0.635,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "dacc8fc56c3d319b",
+          "width_mm": 0.635,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "173374aa47c52c4b",
+          "width_mm": 0.254,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "a6ab61e6bb89242e",
+          "width_mm": 1.016,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "341bfbd579f50f0c",
+          "width_mm": 0.381,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "686eac058e67998d",
+          "width_mm": 0.381,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "e891bbb710afbb11",
+          "width_mm": 0.381,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "260cf7fc3f34f493",
+          "width_mm": 0.254,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "9f81aa4c770ac4cf",
+          "width_mm": 0.254,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "0738945bf08c0de8",
+          "width_mm": 0.254,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "9cc9628718b75630",
+          "width_mm": 0.254,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "746c0d9c239f65dc",
+          "width_mm": 0.254,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "a1264bac8bcc59bc",
+          "width_mm": 0.254,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "55079702a4d247dc",
+          "width_mm": 0.762,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "7110a1bb003fbf9c",
+          "width_mm": 0.762,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "ddae9609fb99b583",
+          "width_mm": 0.762,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "1981b7bef679b20b",
+          "width_mm": 0.508,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "49d2dc4cff110918",
+          "width_mm": 0.508,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "771b73efba863f26",
+          "width_mm": 0.508,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "e3e9668dda1d276f",
+          "width_mm": 0.508,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "8cf992caed8a7133",
+          "width_mm": 0.508,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "1620b53db8603ce9",
+          "width_mm": 0.254,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "a5b9dd3d79c24f9b",
+          "width_mm": 0.254,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "60c24970ab7d4433",
+          "width_mm": 0.254,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "4225ace57927eda0",
+          "width_mm": 0.254,
+          "minimum_mm": 0.127
+        },
+        {
+          "trace": "71042be8e72dd401",
+          "width_mm": 0.254,
+          "minimum_mm": 0.127
+        }
+      ],
+      "calculations": [],
+      "missing": [],
+      "remediations": []
+    },
+    {
+      "rule_id": "FAB-CLEARANCE-001",
+      "title": "同层不同网络间距",
+      "category": "fabrication",
+      "stage": "pcb",
+      "severity": "blocker",
+      "status": "PASS",
+      "summary": "453 个对象通过",
+      "evidence": [
+        {
+          "pair": "64b8f0416de9b1cf::6bf44148ffa0a44b",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 1.3665199999999984,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "64b8f0416de9b1cf::5ddd45d0da5af5c8",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 11.786938322182943,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "64b8f0416de9b1cf::a6c30ce0ae2df7b7",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 12.552783969009507,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "64b8f0416de9b1cf::c261c5b78baac746",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 19.313963370561382,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "64b8f0416de9b1cf::3aa6ed917f0f4aa9",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 4.127143700005353,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "64b8f0416de9b1cf::173374aa47c52c4b",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N8",
+          "clearance_mm": 11.314185997589446,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "64b8f0416de9b1cf::a6ab61e6bb89242e",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N8",
+          "clearance_mm": 11.731614632322781,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "64b8f0416de9b1cf::341bfbd579f50f0c",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N8",
+          "clearance_mm": 12.847034168827829,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "64b8f0416de9b1cf::260cf7fc3f34f493",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N9",
+          "clearance_mm": 8.832264883781399,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "64b8f0416de9b1cf::9f81aa4c770ac4cf",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N9",
+          "clearance_mm": 8.832264883781399,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "64b8f0416de9b1cf::0738945bf08c0de8",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N9",
+          "clearance_mm": 9.138529428639087,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "64b8f0416de9b1cf::9cc9628718b75630",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N9",
+          "clearance_mm": 11.323503218847549,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "64b8f0416de9b1cf::55079702a4d247dc",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 16.557808351641768,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "64b8f0416de9b1cf::7110a1bb003fbf9c",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 16.42943529835714,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "64b8f0416de9b1cf::ddae9609fb99b583",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 16.42943529835714,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "64b8f0416de9b1cf::1981b7bef679b20b",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 5.2780638098704795,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "64b8f0416de9b1cf::49d2dc4cff110918",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 5.283601153786256,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "64b8f0416de9b1cf::1620b53db8603ce9",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N12",
+          "clearance_mm": 3.8141844900929422,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "64b8f0416de9b1cf::a5b9dd3d79c24f9b",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N12",
+          "clearance_mm": 3.8141844900929422,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "64b8f0416de9b1cf::60c24970ab7d4433",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N12",
+          "clearance_mm": 3.264224114020797,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "64b8f0416de9b1cf::4225ace57927eda0",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N12",
+          "clearance_mm": 6.189337985916493,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "64b8f0416de9b1cf::71042be8e72dd401",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N12",
+          "clearance_mm": 7.436278702261143,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "4e70e3d0eb7b652f::6bf44148ffa0a44b",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 2.143759999999998,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "4e70e3d0eb7b652f::5ddd45d0da5af5c8",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 12.42220757405291,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "4e70e3d0eb7b652f::a6c30ce0ae2df7b7",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 13.20548341443438,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "4e70e3d0eb7b652f::c261c5b78baac746",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 20.085113791811082,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "4e70e3d0eb7b652f::3aa6ed917f0f4aa9",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 4.846808210539521,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "4e70e3d0eb7b652f::173374aa47c52c4b",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N8",
+          "clearance_mm": 11.976771544501725,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "4e70e3d0eb7b652f::a6ab61e6bb89242e",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N8",
+          "clearance_mm": 12.409058354511757,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "4e70e3d0eb7b652f::341bfbd579f50f0c",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N8",
+          "clearance_mm": 13.398171181584768,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "4e70e3d0eb7b652f::260cf7fc3f34f493",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N9",
+          "clearance_mm": 9.335893132373997,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "4e70e3d0eb7b652f::9f81aa4c770ac4cf",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N9",
+          "clearance_mm": 9.335893132373997,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "4e70e3d0eb7b652f::0738945bf08c0de8",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N9",
+          "clearance_mm": 9.607452337883856,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "4e70e3d0eb7b652f::9cc9628718b75630",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N9",
+          "clearance_mm": 11.789377931900765,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "4e70e3d0eb7b652f::55079702a4d247dc",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 17.28317611440797,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "4e70e3d0eb7b652f::7110a1bb003fbf9c",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 17.198512242138307,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "4e70e3d0eb7b652f::ddae9609fb99b583",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 17.198512242138307,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "4e70e3d0eb7b652f::1981b7bef679b20b",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 5.864625748025803,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "4e70e3d0eb7b652f::49d2dc4cff110918",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 5.870574225231774,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "4e70e3d0eb7b652f::1620b53db8603ce9",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N12",
+          "clearance_mm": 4.3521132852640365,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "4e70e3d0eb7b652f::a5b9dd3d79c24f9b",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N12",
+          "clearance_mm": 4.3521132852640365,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "4e70e3d0eb7b652f::60c24970ab7d4433",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N12",
+          "clearance_mm": 3.870252750310332,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "4e70e3d0eb7b652f::4225ace57927eda0",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N12",
+          "clearance_mm": 6.875496461704305,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "4e70e3d0eb7b652f::71042be8e72dd401",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N12",
+          "clearance_mm": 8.02272376774679,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "abf2ece204c67db6::6bf44148ffa0a44b",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 1.1430000000000005,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "abf2ece204c67db6::5ddd45d0da5af5c8",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 8.506459999999999,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "abf2ece204c67db6::a6c30ce0ae2df7b7",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 8.520662655914157,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "abf2ece204c67db6::c261c5b78baac746",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 9.698279434216417,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "abf2ece204c67db6::3aa6ed917f0f4aa9",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 3.1114999999999995,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "abf2ece204c67db6::173374aa47c52c4b",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N8",
+          "clearance_mm": 7.619999999999998,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "abf2ece204c67db6::a6ab61e6bb89242e",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N8",
+          "clearance_mm": 7.254859527275747,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "abf2ece204c67db6::341bfbd579f50f0c",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N8",
+          "clearance_mm": 10.858499999999998,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "abf2ece204c67db6::260cf7fc3f34f493",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N9",
+          "clearance_mm": 8.569959999999998,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "abf2ece204c67db6::9f81aa4c770ac4cf",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N9",
+          "clearance_mm": 8.569959999999998,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "abf2ece204c67db6::0738945bf08c0de8",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N9",
+          "clearance_mm": 9.143999999999998,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "abf2ece204c67db6::9cc9628718b75630",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N9",
+          "clearance_mm": 10.921999999999997,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "abf2ece204c67db6::55079702a4d247dc",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 9.174076136986873,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "abf2ece204c67db6::7110a1bb003fbf9c",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 7.128370080040605,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "abf2ece204c67db6::ddae9609fb99b583",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 7.128370080040605,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "abf2ece204c67db6::1981b7bef679b20b",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 5.207000000000001,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "abf2ece204c67db6::49d2dc4cff110918",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 5.207000000000001,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "abf2ece204c67db6::1620b53db8603ce9",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N12",
+          "clearance_mm": 4.572,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "abf2ece204c67db6::a5b9dd3d79c24f9b",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N12",
+          "clearance_mm": 4.572,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "abf2ece204c67db6::60c24970ab7d4433",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N12",
+          "clearance_mm": 3.8099999999999996,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "abf2ece204c67db6::4225ace57927eda0",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N12",
+          "clearance_mm": 4.572,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "abf2ece204c67db6::71042be8e72dd401",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N12",
+          "clearance_mm": 6.670040000000001,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "2a029df1468e2a76::6bf44148ffa0a44b",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 6.985000000000001,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "2a029df1468e2a76::5ddd45d0da5af5c8",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 2.156459999999999,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "2a029df1468e2a76::a6c30ce0ae2df7b7",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 2.2033567101023426,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "2a029df1468e2a76::c261c5b78baac746",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 8.752839999999997,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "2a029df1468e2a76::3aa6ed917f0f4aa9",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 5.532120000000001,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "2a029df1468e2a76::173374aa47c52c4b",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N8",
+          "clearance_mm": 1.2699999999999987,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "2a029df1468e2a76::a6ab61e6bb89242e",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N8",
+          "clearance_mm": 0.9601479118772502,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "2a029df1468e2a76::341bfbd579f50f0c",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N8",
+          "clearance_mm": 4.53383681552941,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "2a029df1468e2a76::260cf7fc3f34f493",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N9",
+          "clearance_mm": 3.6414901842515555,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "2a029df1468e2a76::9f81aa4c770ac4cf",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N9",
+          "clearance_mm": 4.8159975358371465,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "2a029df1468e2a76::0738945bf08c0de8",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N9",
+          "clearance_mm": 5.131715241038328,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "2a029df1468e2a76::9cc9628718b75630",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N9",
+          "clearance_mm": 5.1434999999999995,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "2a029df1468e2a76::55079702a4d247dc",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 5.223190807317674,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "2a029df1468e2a76::7110a1bb003fbf9c",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 5.841999999999999,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "2a029df1468e2a76::ddae9609fb99b583",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 5.841999999999999,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "2a029df1468e2a76::1981b7bef679b20b",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 5.461,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "2a029df1468e2a76::49d2dc4cff110918",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 5.461,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "2a029df1468e2a76::1620b53db8603ce9",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N12",
+          "clearance_mm": 4.064000000000001,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "2a029df1468e2a76::a5b9dd3d79c24f9b",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N12",
+          "clearance_mm": 7.101840000000002,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "2a029df1468e2a76::60c24970ab7d4433",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N12",
+          "clearance_mm": 7.101840000000002,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "2a029df1468e2a76::4225ace57927eda0",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N12",
+          "clearance_mm": 4.064000000000001,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "2a029df1468e2a76::71042be8e72dd401",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N12",
+          "clearance_mm": 2.7265251999636693,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "0638f3edee50a03d::6bf44148ffa0a44b",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 7.888289339122544,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "0638f3edee50a03d::5ddd45d0da5af5c8",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 2.156459999999999,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "0638f3edee50a03d::a6c30ce0ae2df7b7",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 2.2033567101023426,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "0638f3edee50a03d::c261c5b78baac746",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 8.97023627328344,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "0638f3edee50a03d::3aa6ed917f0f4aa9",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 5.458111729622399,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "0638f3edee50a03d::173374aa47c52c4b",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N8",
+          "clearance_mm": 1.2699999999999987,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "0638f3edee50a03d::a6ab61e6bb89242e",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N8",
+          "clearance_mm": 0.9601479118772502,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "0638f3edee50a03d::341bfbd579f50f0c",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N8",
+          "clearance_mm": 4.509150198389964,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "0638f3edee50a03d::260cf7fc3f34f493",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N9",
+          "clearance_mm": 3.3302123133042043,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "0638f3edee50a03d::9f81aa4c770ac4cf",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N9",
+          "clearance_mm": 4.454369599294274,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "0638f3edee50a03d::0738945bf08c0de8",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N9",
+          "clearance_mm": 4.791674544573469,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "0638f3edee50a03d::9cc9628718b75630",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N9",
+          "clearance_mm": 4.969955644982897,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "0638f3edee50a03d::55079702a4d247dc",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 5.223190807317674,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "0638f3edee50a03d::7110a1bb003fbf9c",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 5.841999999999999,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "0638f3edee50a03d::ddae9609fb99b583",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 6.147547018437604,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "0638f3edee50a03d::1981b7bef679b20b",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 5.056994353335218,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "0638f3edee50a03d::49d2dc4cff110918",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 5.034280000000001,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "0638f3edee50a03d::1620b53db8603ce9",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N12",
+          "clearance_mm": 3.827463790461179,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "0638f3edee50a03d::a5b9dd3d79c24f9b",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N12",
+          "clearance_mm": 6.693060820073667,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "0638f3edee50a03d::60c24970ab7d4433",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N12",
+          "clearance_mm": 6.786526230976213,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "0638f3edee50a03d::4225ace57927eda0",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N12",
+          "clearance_mm": 3.6372800000000014,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "0638f3edee50a03d::71042be8e72dd401",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N12",
+          "clearance_mm": 2.3161384955416073,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "ee25be788e4d8a45::6bf44148ffa0a44b",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 7.888289339122544,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "ee25be788e4d8a45::5ddd45d0da5af5c8",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 1.3284199999999982,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "ee25be788e4d8a45::a6c30ce0ae2df7b7",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 1.5459034770916928,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "ee25be788e4d8a45::c261c5b78baac746",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 9.387704824227836,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "ee25be788e4d8a45::3aa6ed917f0f4aa9",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 5.458111729622399,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "ee25be788e4d8a45::173374aa47c52c4b",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N8",
+          "clearance_mm": 0.44195999999999724,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "ee25be788e4d8a45::a6ab61e6bb89242e",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N8",
+          "clearance_mm": 0.44371357763023944,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "ee25be788e4d8a45::341bfbd579f50f0c",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N8",
+          "clearance_mm": 3.6812367988155543,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "ee25be788e4d8a45::260cf7fc3f34f493",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N9",
+          "clearance_mm": 2.7934851213961283,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "ee25be788e4d8a45::9f81aa4c770ac4cf",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N9",
+          "clearance_mm": 4.051938846607485,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "ee25be788e4d8a45::0738945bf08c0de8",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N9",
+          "clearance_mm": 4.31940348013298,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "ee25be788e4d8a45::9cc9628718b75630",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N9",
+          "clearance_mm": 4.212250193580842,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "ee25be788e4d8a45::55079702a4d247dc",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 5.4527524938648995,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "ee25be788e4d8a45::7110a1bb003fbf9c",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 6.268719999999998,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "ee25be788e4d8a45::ddae9609fb99b583",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 6.556473045547136,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "ee25be788e4d8a45::1981b7bef679b20b",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 5.056994353335218,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "ee25be788e4d8a45::49d2dc4cff110918",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 5.034280000000001,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "ee25be788e4d8a45::1620b53db8603ce9",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N12",
+          "clearance_mm": 3.827463790461179,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "ee25be788e4d8a45::a5b9dd3d79c24f9b",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N12",
+          "clearance_mm": 6.693060820073667,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "ee25be788e4d8a45::60c24970ab7d4433",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N12",
+          "clearance_mm": 6.786526230976213,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "ee25be788e4d8a45::4225ace57927eda0",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N12",
+          "clearance_mm": 3.6372800000000014,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "ee25be788e4d8a45::71042be8e72dd401",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N12",
+          "clearance_mm": 2.192020000000002,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "80db46f8aeed3c9c::6bf44148ffa0a44b",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 6.556502144143812,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "80db46f8aeed3c9c::5ddd45d0da5af5c8",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 2.5447599466156134,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "80db46f8aeed3c9c::a6c30ce0ae2df7b7",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 3.4393282991374523,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "80db46f8aeed3c9c::c261c5b78baac746",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 12.700697618290983,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "80db46f8aeed3c9c::3aa6ed917f0f4aa9",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 3.701008786154386,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "80db46f8aeed3c9c::173374aa47c52c4b",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N8",
+          "clearance_mm": 2.4460200000000025,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "80db46f8aeed3c9c::a6ab61e6bb89242e",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N8",
+          "clearance_mm": 2.999740000000001,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "80db46f8aeed3c9c::341bfbd579f50f0c",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N8",
+          "clearance_mm": 3.568989682013836,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "80db46f8aeed3c9c::260cf7fc3f34f493",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N9",
+          "clearance_mm": 0.6959600000000008,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "80db46f8aeed3c9c::9f81aa4c770ac4cf",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N9",
+          "clearance_mm": 0.6959600000000008,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "80db46f8aeed3c9c::0738945bf08c0de8",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N9",
+          "clearance_mm": 1.270000000000001,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "80db46f8aeed3c9c::9cc9628718b75630",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N9",
+          "clearance_mm": 3.048,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "80db46f8aeed3c9c::55079702a4d247dc",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 8.33374,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "80db46f8aeed3c9c::7110a1bb003fbf9c",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 9.22274,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "80db46f8aeed3c9c::ddae9609fb99b583",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 9.942043107451758,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "80db46f8aeed3c9c::1981b7bef679b20b",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 2.234090055810696,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "80db46f8aeed3c9c::49d2dc4cff110918",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 1.6028034176802892,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "80db46f8aeed3c9c::1620b53db8603ce9",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N12",
+          "clearance_mm": 2.7939999999999987,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "80db46f8aeed3c9c::a5b9dd3d79c24f9b",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N12",
+          "clearance_mm": 3.3481606218490594,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "80db46f8aeed3c9c::60c24970ab7d4433",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N12",
+          "clearance_mm": 3.873961863389729,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "80db46f8aeed3c9c::4225ace57927eda0",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N12",
+          "clearance_mm": 0.6959599999999972,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "80db46f8aeed3c9c::71042be8e72dd401",
+          "layer": 1,
+          "net_a": "VIN_5V",
+          "net_b": "$1N12",
+          "clearance_mm": 0.6959599999999972,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "e03269a202002fdb::c6e12c2dab14cc10",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 0.8966200000000006,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "e03269a202002fdb::4cd375ee4622eefd",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 2.349500000000001,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "e03269a202002fdb::29ab4b7bb66840d8",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 2.349500000000001,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "e03269a202002fdb::052166e173a9ef31",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 7.84851248039577,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "e03269a202002fdb::7086652a2ec5f93c",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 7.175500000000001,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "e03269a202002fdb::a011fb0f46ed2c96",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 8.856895379189082,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "e03269a202002fdb::dacc8fc56c3d319b",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 14.5415,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "e03269a202002fdb::686eac058e67998d",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "$1N8",
+          "clearance_mm": 5.118337377994303,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "e03269a202002fdb::e891bbb710afbb11",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "$1N8",
+          "clearance_mm": 5.524499999999999,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "e03269a202002fdb::746c0d9c239f65dc",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "$1N9",
+          "clearance_mm": 1.7298034176802906,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "e03269a202002fdb::a1264bac8bcc59bc",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "$1N9",
+          "clearance_mm": 1.270000000000001,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "e03269a202002fdb::771b73efba863f26",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 0.8889999999999996,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "e03269a202002fdb::e3e9668dda1d276f",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 4.952999999999999,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "e03269a202002fdb::8cf992caed8a7133",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 11.049,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "c041667702632f35::c6e12c2dab14cc10",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 2.349362954700346,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "c041667702632f35::4cd375ee4622eefd",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 2.3953063314247336,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "c041667702632f35::29ab4b7bb66840d8",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 3.2472482308521533,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "c041667702632f35::052166e173a9ef31",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 12.77326562055781,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "c041667702632f35::7086652a2ec5f93c",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 14.033499999999998,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "c041667702632f35::a011fb0f46ed2c96",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 14.042409539304783,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "c041667702632f35::dacc8fc56c3d319b",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 10.162851413053117,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "c041667702632f35::686eac058e67998d",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "$1N8",
+          "clearance_mm": 8.378059326460834,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "c041667702632f35::e891bbb710afbb11",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "$1N8",
+          "clearance_mm": 6.615350784489738,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "c041667702632f35::746c0d9c239f65dc",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "$1N9",
+          "clearance_mm": 8.127999999999998,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "c041667702632f35::a1264bac8bcc59bc",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "$1N9",
+          "clearance_mm": 8.127999999999998,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "c041667702632f35::771b73efba863f26",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 5.102106418810417,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "c041667702632f35::e3e9668dda1d276f",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 11.810999999999998,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "c041667702632f35::8cf992caed8a7133",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 6.892453100144387,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a99ccb91554110db::c6e12c2dab14cc10",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 5.828720291961629,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a99ccb91554110db::4cd375ee4622eefd",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 7.175500000000001,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a99ccb91554110db::29ab4b7bb66840d8",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 7.260748146555698,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a99ccb91554110db::052166e173a9ef31",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 11.5043036221205,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a99ccb91554110db::7086652a2ec5f93c",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 12.763499999999999,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a99ccb91554110db::a011fb0f46ed2c96",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 12.77326562055781,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a99ccb91554110db::dacc8fc56c3d319b",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "GND",
+          "clearance_mm": 9.86990177615745,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a99ccb91554110db::686eac058e67998d",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "$1N8",
+          "clearance_mm": 7.11823883349866,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a99ccb91554110db::e891bbb710afbb11",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "$1N8",
+          "clearance_mm": 5.362112662849465,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a99ccb91554110db::746c0d9c239f65dc",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "$1N9",
+          "clearance_mm": 7.697457727989253,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a99ccb91554110db::a1264bac8bcc59bc",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "$1N9",
+          "clearance_mm": 7.697457727989253,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a99ccb91554110db::771b73efba863f26",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 6.945480191742826,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a99ccb91554110db::e3e9668dda1d276f",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 10.540999999999999,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a99ccb91554110db::8cf992caed8a7133",
+          "layer": 2,
+          "net_a": "VIN_5V",
+          "net_b": "3V3",
+          "clearance_mm": 6.4581593050608195,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "6bf44148ffa0a44b::173374aa47c52c4b",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N8",
+          "clearance_mm": 9.214091305370678,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "6bf44148ffa0a44b::a6ab61e6bb89242e",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N8",
+          "clearance_mm": 9.552401776157453,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "6bf44148ffa0a44b::341bfbd579f50f0c",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N8",
+          "clearance_mm": 11.21622366714862,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "6bf44148ffa0a44b::260cf7fc3f34f493",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N9",
+          "clearance_mm": 7.529734479275612,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "6bf44148ffa0a44b::9f81aa4c770ac4cf",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N9",
+          "clearance_mm": 7.529734479275612,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "6bf44148ffa0a44b::0738945bf08c0de8",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N9",
+          "clearance_mm": 7.974017175326451,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "6bf44148ffa0a44b::9cc9628718b75630",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N9",
+          "clearance_mm": 10.091688289068856,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "6bf44148ffa0a44b::55079702a4d247dc",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 14.134723254008518,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "6bf44148ffa0a44b::7110a1bb003fbf9c",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 13.814006055781139,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "6bf44148ffa0a44b::ddae9609fb99b583",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 13.814006055781139,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "6bf44148ffa0a44b::1981b7bef679b20b",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 3.8296842098520734,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "6bf44148ffa0a44b::49d2dc4cff110918",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 3.8323539026213065,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "6bf44148ffa0a44b::1620b53db8603ce9",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N12",
+          "clearance_mm": 2.921015630732235,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "6bf44148ffa0a44b::a5b9dd3d79c24f9b",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N12",
+          "clearance_mm": 2.921015630732235,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "6bf44148ffa0a44b::60c24970ab7d4433",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N12",
+          "clearance_mm": 2.15902031991872,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "6bf44148ffa0a44b::4225ace57927eda0",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N12",
+          "clearance_mm": 4.112718727290349,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "6bf44148ffa0a44b::71042be8e72dd401",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N12",
+          "clearance_mm": 5.819865746135778,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "5ddd45d0da5af5c8::173374aa47c52c4b",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N8",
+          "clearance_mm": 0.6324600000000008,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "5ddd45d0da5af5c8::a6ab61e6bb89242e",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N8",
+          "clearance_mm": 0.2514600000000008,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "5ddd45d0da5af5c8::341bfbd579f50f0c",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N8",
+          "clearance_mm": 1.9724439870113741,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "5ddd45d0da5af5c8::260cf7fc3f34f493",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N9",
+          "clearance_mm": 2.382520000000002,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "5ddd45d0da5af5c8::9f81aa4c770ac4cf",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N9",
+          "clearance_mm": 3.8277800000000015,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "5ddd45d0da5af5c8::0738945bf08c0de8",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N9",
+          "clearance_mm": 3.8673378941125085,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "5ddd45d0da5af5c8::9cc9628718b75630",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N9",
+          "clearance_mm": 2.802386249528979,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "5ddd45d0da5af5c8::55079702a4d247dc",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 4.721445588384601,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "5ddd45d0da5af5c8::7110a1bb003fbf9c",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 5.598073729326849,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "5ddd45d0da5af5c8::ddae9609fb99b583",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 7.162737855251155,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "5ddd45d0da5af5c8::1981b7bef679b20b",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 6.0832999999999995,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "5ddd45d0da5af5c8::49d2dc4cff110918",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 5.741064953987632,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "5ddd45d0da5af5c8::1620b53db8603ce9",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N12",
+          "clearance_mm": 5.441582430387674,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "5ddd45d0da5af5c8::a5b9dd3d79c24f9b",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N12",
+          "clearance_mm": 7.560865950880933,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "5ddd45d0da5af5c8::60c24970ab7d4433",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N12",
+          "clearance_mm": 7.903260128844535,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "5ddd45d0da5af5c8::4225ace57927eda0",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N12",
+          "clearance_mm": 4.242438846607485,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "5ddd45d0da5af5c8::71042be8e72dd401",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N12",
+          "clearance_mm": 2.9839851213961275,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a6c30ce0ae2df7b7::173374aa47c52c4b",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N8",
+          "clearance_mm": 0.6324600000000008,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a6c30ce0ae2df7b7::a6ab61e6bb89242e",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N8",
+          "clearance_mm": 0.2514600000000008,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a6c30ce0ae2df7b7::341bfbd579f50f0c",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N8",
+          "clearance_mm": 0.6350000000000018,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a6c30ce0ae2df7b7::260cf7fc3f34f493",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N9",
+          "clearance_mm": 3.317240000000001,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a6c30ce0ae2df7b7::9f81aa4c770ac4cf",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N9",
+          "clearance_mm": 4.7625,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a6c30ce0ae2df7b7::0738945bf08c0de8",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N9",
+          "clearance_mm": 4.7625,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a6c30ce0ae2df7b7::9cc9628718b75630",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N9",
+          "clearance_mm": 2.6670000000000007,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a6c30ce0ae2df7b7::55079702a4d247dc",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 4.721445588384601,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a6c30ce0ae2df7b7::7110a1bb003fbf9c",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 5.598073729326849,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a6c30ce0ae2df7b7::ddae9609fb99b583",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 7.162737855251155,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a6c30ce0ae2df7b7::1981b7bef679b20b",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 6.909699692801384,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a6c30ce0ae2df7b7::49d2dc4cff110918",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 6.607683639242529,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a6c30ce0ae2df7b7::1620b53db8603ce9",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N12",
+          "clearance_mm": 6.1470250530568755,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a6c30ce0ae2df7b7::a5b9dd3d79c24f9b",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N12",
+          "clearance_mm": 8.421536753967796,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a6c30ce0ae2df7b7::60c24970ab7d4433",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N12",
+          "clearance_mm": 8.731423163957134,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a6c30ce0ae2df7b7::4225ace57927eda0",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N12",
+          "clearance_mm": 5.106160756942676,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a6c30ce0ae2df7b7::71042be8e72dd401",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N12",
+          "clearance_mm": 3.7838450079211814,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "c261c5b78baac746::173374aa47c52c4b",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N8",
+          "clearance_mm": 9.28169415978794,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "c261c5b78baac746::a6ab61e6bb89242e",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N8",
+          "clearance_mm": 6.321458898843132,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "c261c5b78baac746::341bfbd579f50f0c",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N8",
+          "clearance_mm": 11.741893777717836,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "c261c5b78baac746::260cf7fc3f34f493",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N9",
+          "clearance_mm": 13.008246871202276,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "c261c5b78baac746::9f81aa4c770ac4cf",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N9",
+          "clearance_mm": 14.368045800566216,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "c261c5b78baac746::0738945bf08c0de8",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N9",
+          "clearance_mm": 14.563185786639563,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "c261c5b78baac746::9cc9628718b75630",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N9",
+          "clearance_mm": 13.451682589996777,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "c261c5b78baac746::55079702a4d247dc",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 4.083671968425012,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "c261c5b78baac746::7110a1bb003fbf9c",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 2.148839999999998,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "c261c5b78baac746::ddae9609fb99b583",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 1.3665199999999993,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "c261c5b78baac746::1981b7bef679b20b",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 15.0506592335458,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "c261c5b78baac746::49d2dc4cff110918",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 15.0506592335458,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "c261c5b78baac746::1620b53db8603ce9",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N12",
+          "clearance_mm": 13.59962147494166,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "c261c5b78baac746::a5b9dd3d79c24f9b",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N12",
+          "clearance_mm": 16.63375152279339,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "c261c5b78baac746::60c24970ab7d4433",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N12",
+          "clearance_mm": 16.61668,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "c261c5b78baac746::4225ace57927eda0",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N12",
+          "clearance_mm": 13.59962147494166,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "c261c5b78baac746::71042be8e72dd401",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N12",
+          "clearance_mm": 12.456232621480378,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "3aa6ed917f0f4aa9::173374aa47c52c4b",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N8",
+          "clearance_mm": 6.519406728192218,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "3aa6ed917f0f4aa9::a6ab61e6bb89242e",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N8",
+          "clearance_mm": 6.93233344231808,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "3aa6ed917f0f4aa9::341bfbd579f50f0c",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N8",
+          "clearance_mm": 8.328067387246467,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "3aa6ed917f0f4aa9::260cf7fc3f34f493",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N9",
+          "clearance_mm": 4.682807893120183,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "3aa6ed917f0f4aa9::9f81aa4c770ac4cf",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N9",
+          "clearance_mm": 4.682807893120183,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "3aa6ed917f0f4aa9::0738945bf08c0de8",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N9",
+          "clearance_mm": 5.167376376400839,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "3aa6ed917f0f4aa9::9cc9628718b75630",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N9",
+          "clearance_mm": 7.237029215272119,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "3aa6ed917f0f4aa9::55079702a4d247dc",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 11.846063315900588,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "3aa6ed917f0f4aa9::7110a1bb003fbf9c",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 12.13612,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "3aa6ed917f0f4aa9::ddae9609fb99b583",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 12.13612,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "3aa6ed917f0f4aa9::1981b7bef679b20b",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 1.0795000000000008,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "3aa6ed917f0f4aa9::49d2dc4cff110918",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 1.0795190498809397,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "3aa6ed917f0f4aa9::1620b53db8603ce9",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N12",
+          "clearance_mm": 0.44450000000000045,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "3aa6ed917f0f4aa9::a5b9dd3d79c24f9b",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N12",
+          "clearance_mm": 1.3704996114928474,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "3aa6ed917f0f4aa9::60c24970ab7d4433",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N12",
+          "clearance_mm": 1.1887200000000007,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "3aa6ed917f0f4aa9::4225ace57927eda0",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N12",
+          "clearance_mm": 1.3932027282377268,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "3aa6ed917f0f4aa9::71042be8e72dd401",
+          "layer": 1,
+          "net_a": "GND",
+          "net_b": "$1N12",
+          "clearance_mm": 2.9268317687930763,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "c6e12c2dab14cc10::686eac058e67998d",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "$1N8",
+          "clearance_mm": 8.990157080795253,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "c6e12c2dab14cc10::e891bbb710afbb11",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "$1N8",
+          "clearance_mm": 7.9487719450998355,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "c6e12c2dab14cc10::746c0d9c239f65dc",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "$1N9",
+          "clearance_mm": 6.108940574797276,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "c6e12c2dab14cc10::a1264bac8bcc59bc",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "$1N9",
+          "clearance_mm": 5.72320132895369,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "c6e12c2dab14cc10::771b73efba863f26",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 2.4130099391135245,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "c6e12c2dab14cc10::e3e9668dda1d276f",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 9.271002968830718,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "c6e12c2dab14cc10::8cf992caed8a7133",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 12.21547558902048,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "4cd375ee4622eefd::686eac058e67998d",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "$1N8",
+          "clearance_mm": 9.998899661650906,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "4cd375ee4622eefd::e891bbb710afbb11",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "$1N8",
+          "clearance_mm": 9.204801912939436,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "4cd375ee4622eefd::746c0d9c239f65dc",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "$1N9",
+          "clearance_mm": 6.776653439721385,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "4cd375ee4622eefd::a1264bac8bcc59bc",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "$1N9",
+          "clearance_mm": 6.146053618627194,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "4cd375ee4622eefd::771b73efba863f26",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 2.723164929852503,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "4cd375ee4622eefd::e3e9668dda1d276f",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 9.325540820366458,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "4cd375ee4622eefd::8cf992caed8a7133",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 13.66666705197688,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "29ab4b7bb66840d8::686eac058e67998d",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "$1N8",
+          "clearance_mm": 6.603999999999998,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "29ab4b7bb66840d8::e891bbb710afbb11",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "$1N8",
+          "clearance_mm": 8.127999999999998,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "29ab4b7bb66840d8::746c0d9c239f65dc",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "$1N9",
+          "clearance_mm": 3.6195000000000004,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "29ab4b7bb66840d8::a1264bac8bcc59bc",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "$1N9",
+          "clearance_mm": 2.349500000000001,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "29ab4b7bb66840d8::771b73efba863f26",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 0.952500000000001,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "29ab4b7bb66840d8::e3e9668dda1d276f",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 0.952500000000001,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "29ab4b7bb66840d8::8cf992caed8a7133",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 13.6525,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "052166e173a9ef31::686eac058e67998d",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "$1N8",
+          "clearance_mm": 2.704874102731076,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "052166e173a9ef31::e891bbb710afbb11",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "$1N8",
+          "clearance_mm": 4.092135650173807,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "052166e173a9ef31::746c0d9c239f65dc",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "$1N9",
+          "clearance_mm": 4.635500000000001,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "052166e173a9ef31::a1264bac8bcc59bc",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "$1N9",
+          "clearance_mm": 5.864729112974105,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "052166e173a9ef31::771b73efba863f26",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 6.110196790486679,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "052166e173a9ef31::e3e9668dda1d276f",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 0.4445000000000018,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "052166e173a9ef31::8cf992caed8a7133",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 5.608586730782992,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "7086652a2ec5f93c::686eac058e67998d",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "$1N8",
+          "clearance_mm": 3.8100000000000014,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "7086652a2ec5f93c::e891bbb710afbb11",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "$1N8",
+          "clearance_mm": 5.3560453613525185,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "7086652a2ec5f93c::746c0d9c239f65dc",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "$1N9",
+          "clearance_mm": 3.8735000000000017,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "7086652a2ec5f93c::a1264bac8bcc59bc",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "$1N9",
+          "clearance_mm": 5.6515,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "7086652a2ec5f93c::771b73efba863f26",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 1.7145000000000015,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "7086652a2ec5f93c::e3e9668dda1d276f",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 1.7145000000000015,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "7086652a2ec5f93c::8cf992caed8a7133",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 5.939030853931959,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a011fb0f46ed2c96::686eac058e67998d",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "$1N8",
+          "clearance_mm": 3.927919295929539,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a011fb0f46ed2c96::e891bbb710afbb11",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "$1N8",
+          "clearance_mm": 5.333999999999999,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a011fb0f46ed2c96::746c0d9c239f65dc",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "$1N9",
+          "clearance_mm": 5.485189705203807,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a011fb0f46ed2c96::a1264bac8bcc59bc",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "$1N9",
+          "clearance_mm": 6.8819801917428265,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a011fb0f46ed2c96::771b73efba863f26",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 6.416962778036384,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a011fb0f46ed2c96::e3e9668dda1d276f",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 1.7145000000000015,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a011fb0f46ed2c96::8cf992caed8a7133",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 1.7145000000000015,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "dacc8fc56c3d319b::686eac058e67998d",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "$1N8",
+          "clearance_mm": 8.636000000000001,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "dacc8fc56c3d319b::e891bbb710afbb11",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "$1N8",
+          "clearance_mm": 8.636000000000001,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "dacc8fc56c3d319b::746c0d9c239f65dc",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "$1N9",
+          "clearance_mm": 13.2715,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "dacc8fc56c3d319b::a1264bac8bcc59bc",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "$1N9",
+          "clearance_mm": 13.2715,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "dacc8fc56c3d319b::771b73efba863f26",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 15.6845,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "dacc8fc56c3d319b::e3e9668dda1d276f",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 2.984500000000001,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "dacc8fc56c3d319b::8cf992caed8a7133",
+          "layer": 2,
+          "net_a": "GND",
+          "net_b": "3V3",
+          "clearance_mm": 2.984500000000001,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "173374aa47c52c4b::260cf7fc3f34f493",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "$1N9",
+          "clearance_mm": 2.608259946615614,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "173374aa47c52c4b::9f81aa4c770ac4cf",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "$1N9",
+          "clearance_mm": 3.9987367988155604,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "173374aa47c52c4b::0738945bf08c0de8",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "$1N9",
+          "clearance_mm": 4.1625509482400425,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "173374aa47c52c4b::9cc9628718b75630",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "$1N9",
+          "clearance_mm": 3.632489682013836,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "173374aa47c52c4b::55079702a4d247dc",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "3V3",
+          "clearance_mm": 4.699000000000001,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "173374aa47c52c4b::7110a1bb003fbf9c",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "3V3",
+          "clearance_mm": 5.588,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "173374aa47c52c4b::ddae9609fb99b583",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "3V3",
+          "clearance_mm": 6.680693622627132,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "173374aa47c52c4b::1981b7bef679b20b",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "3V3",
+          "clearance_mm": 5.731817003509921,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "173374aa47c52c4b::49d2dc4cff110918",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "3V3",
+          "clearance_mm": 5.489546117560103,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "173374aa47c52c4b::1620b53db8603ce9",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "$1N12",
+          "clearance_mm": 4.8912551227708825,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "173374aa47c52c4b::a5b9dd3d79c24f9b",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "$1N12",
+          "clearance_mm": 7.2841038023099705,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "173374aa47c52c4b::60c24970ab7d4433",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "$1N12",
+          "clearance_mm": 7.549045362831106,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "173374aa47c52c4b::4225ace57927eda0",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "$1N12",
+          "clearance_mm": 3.9987367988155595,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "173374aa47c52c4b::71042be8e72dd401",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "$1N12",
+          "clearance_mm": 2.608259946615612,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a6ab61e6bb89242e::260cf7fc3f34f493",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "$1N9",
+          "clearance_mm": 3.1218282991374524,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a6ab61e6bb89242e::9f81aa4c770ac4cf",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "$1N9",
+          "clearance_mm": 4.533058049364384,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a6ab61e6bb89242e::0738945bf08c0de8",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "$1N9",
+          "clearance_mm": 4.66867570652656,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a6ab61e6bb89242e::9cc9628718b75630",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "$1N9",
+          "clearance_mm": 3.8158925228542646,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a6ab61e6bb89242e::55079702a4d247dc",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "3V3",
+          "clearance_mm": 1.4097000000000002,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a6ab61e6bb89242e::7110a1bb003fbf9c",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "3V3",
+          "clearance_mm": 2.2986999999999993,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a6ab61e6bb89242e::ddae9609fb99b583",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "3V3",
+          "clearance_mm": 4.078648466830154,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a6ab61e6bb89242e::1981b7bef679b20b",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "3V3",
+          "clearance_mm": 6.226462778036382,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a6ab61e6bb89242e::49d2dc4cff110918",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "3V3",
+          "clearance_mm": 6.015565344576176,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a6ab61e6bb89242e::1620b53db8603ce9",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "$1N12",
+          "clearance_mm": 5.289247125162825,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a6ab61e6bb89242e::a5b9dd3d79c24f9b",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "$1N12",
+          "clearance_mm": 7.798571145463825,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a6ab61e6bb89242e::60c24970ab7d4433",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "$1N12",
+          "clearance_mm": 8.036195434632988,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a6ab61e6bb89242e::4225ace57927eda0",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "$1N12",
+          "clearance_mm": 4.533058049364383,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a6ab61e6bb89242e::71042be8e72dd401",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "$1N12",
+          "clearance_mm": 3.1218282991374515,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "341bfbd579f50f0c::260cf7fc3f34f493",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "$1N9",
+          "clearance_mm": 2.802386249528979,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "341bfbd579f50f0c::9f81aa4c770ac4cf",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "$1N9",
+          "clearance_mm": 3.6037993511845032,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "341bfbd579f50f0c::0738945bf08c0de8",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "$1N9",
+          "clearance_mm": 3.6037993511845032,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "341bfbd579f50f0c::9cc9628718b75630",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "$1N9",
+          "clearance_mm": 1.0820400000000017,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "341bfbd579f50f0c::55079702a4d247dc",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "3V3",
+          "clearance_mm": 6.473280550166202,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "341bfbd579f50f0c::7110a1bb003fbf9c",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "3V3",
+          "clearance_mm": 7.269657312540032,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "341bfbd579f50f0c::ddae9609fb99b583",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "3V3",
+          "clearance_mm": 9.486386855597452,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "341bfbd579f50f0c::1981b7bef679b20b",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "3V3",
+          "clearance_mm": 7.066592232265556,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "341bfbd579f50f0c::49d2dc4cff110918",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "3V3",
+          "clearance_mm": 6.518332650696122,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "341bfbd579f50f0c::1620b53db8603ce9",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "$1N12",
+          "clearance_mm": 6.930796668983685,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "341bfbd579f50f0c::a5b9dd3d79c24f9b",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "$1N12",
+          "clearance_mm": 8.279258987804647,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "341bfbd579f50f0c::60c24970ab7d4433",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "$1N12",
+          "clearance_mm": 8.792989618807542,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "341bfbd579f50f0c::4225ace57927eda0",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "$1N12",
+          "clearance_mm": 5.186541101154677,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "341bfbd579f50f0c::71042be8e72dd401",
+          "layer": 1,
+          "net_a": "$1N8",
+          "net_b": "$1N12",
+          "clearance_mm": 4.402750193580842,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "686eac058e67998d::746c0d9c239f65dc",
+          "layer": 2,
+          "net_a": "$1N8",
+          "net_b": "$1N9",
+          "clearance_mm": 2.7304999999999984,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "686eac058e67998d::a1264bac8bcc59bc",
+          "layer": 2,
+          "net_a": "$1N8",
+          "net_b": "$1N9",
+          "clearance_mm": 3.2111807733202484,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "686eac058e67998d::771b73efba863f26",
+          "layer": 2,
+          "net_a": "$1N8",
+          "net_b": "3V3",
+          "clearance_mm": 5.143499999999998,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "686eac058e67998d::e3e9668dda1d276f",
+          "layer": 2,
+          "net_a": "$1N8",
+          "net_b": "3V3",
+          "clearance_mm": 1.5875,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "686eac058e67998d::8cf992caed8a7133",
+          "layer": 2,
+          "net_a": "$1N8",
+          "net_b": "3V3",
+          "clearance_mm": 5.143500000000001,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "e891bbb710afbb11::746c0d9c239f65dc",
+          "layer": 2,
+          "net_a": "$1N8",
+          "net_b": "$1N9",
+          "clearance_mm": 4.254499999999999,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "e891bbb710afbb11::a1264bac8bcc59bc",
+          "layer": 2,
+          "net_a": "$1N8",
+          "net_b": "$1N9",
+          "clearance_mm": 4.254499999999999,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "e891bbb710afbb11::771b73efba863f26",
+          "layer": 2,
+          "net_a": "$1N8",
+          "net_b": "3V3",
+          "clearance_mm": 6.667499999999999,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "e891bbb710afbb11::e3e9668dda1d276f",
+          "layer": 2,
+          "net_a": "$1N8",
+          "net_b": "3V3",
+          "clearance_mm": 3.1114999999999973,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "e891bbb710afbb11::8cf992caed8a7133",
+          "layer": 2,
+          "net_a": "$1N8",
+          "net_b": "3V3",
+          "clearance_mm": 5.143500000000001,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "260cf7fc3f34f493::55079702a4d247dc",
+          "layer": 1,
+          "net_a": "$1N9",
+          "net_b": "3V3",
+          "clearance_mm": 8.38462560941368,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "260cf7fc3f34f493::7110a1bb003fbf9c",
+          "layer": 1,
+          "net_a": "$1N9",
+          "net_b": "3V3",
+          "clearance_mm": 9.268999792840338,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "260cf7fc3f34f493::ddae9609fb99b583",
+          "layer": 1,
+          "net_a": "$1N9",
+          "net_b": "3V3",
+          "clearance_mm": 10.324567569565398,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "260cf7fc3f34f493::1981b7bef679b20b",
+          "layer": 1,
+          "net_a": "$1N9",
+          "net_b": "3V3",
+          "clearance_mm": 3.1958719744491817,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "260cf7fc3f34f493::49d2dc4cff110918",
+          "layer": 1,
+          "net_a": "$1N9",
+          "net_b": "3V3",
+          "clearance_mm": 2.5246933908449454,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "260cf7fc3f34f493::1620b53db8603ce9",
+          "layer": 1,
+          "net_a": "$1N9",
+          "net_b": "$1N12",
+          "clearance_mm": 3.7439599999999995,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "260cf7fc3f34f493::a5b9dd3d79c24f9b",
+          "layer": 1,
+          "net_a": "$1N9",
+          "net_b": "$1N12",
+          "clearance_mm": 4.184457951496218,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "260cf7fc3f34f493::60c24970ab7d4433",
+          "layer": 1,
+          "net_a": "$1N9",
+          "net_b": "$1N12",
+          "clearance_mm": 4.7671707825167635,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "260cf7fc3f34f493::4225ace57927eda0",
+          "layer": 1,
+          "net_a": "$1N9",
+          "net_b": "$1N12",
+          "clearance_mm": 1.645919999999998,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "260cf7fc3f34f493::71042be8e72dd401",
+          "layer": 1,
+          "net_a": "$1N9",
+          "net_b": "$1N12",
+          "clearance_mm": 1.645919999999998,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "9f81aa4c770ac4cf::55079702a4d247dc",
+          "layer": 1,
+          "net_a": "$1N9",
+          "net_b": "3V3",
+          "clearance_mm": 9.822769235715219,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "9f81aa4c770ac4cf::7110a1bb003fbf9c",
+          "layer": 1,
+          "net_a": "$1N9",
+          "net_b": "3V3",
+          "clearance_mm": 10.708300637982203,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "9f81aa4c770ac4cf::ddae9609fb99b583",
+          "layer": 1,
+          "net_a": "$1N9",
+          "net_b": "3V3",
+          "clearance_mm": 11.6394357459342,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "9f81aa4c770ac4cf::1981b7bef679b20b",
+          "layer": 1,
+          "net_a": "$1N9",
+          "net_b": "3V3",
+          "clearance_mm": 3.1958719744491817,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "9f81aa4c770ac4cf::49d2dc4cff110918",
+          "layer": 1,
+          "net_a": "$1N9",
+          "net_b": "3V3",
+          "clearance_mm": 2.5246933908449454,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "9f81aa4c770ac4cf::1620b53db8603ce9",
+          "layer": 1,
+          "net_a": "$1N9",
+          "net_b": "$1N12",
+          "clearance_mm": 3.7439599999999995,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "9f81aa4c770ac4cf::a5b9dd3d79c24f9b",
+          "layer": 1,
+          "net_a": "$1N9",
+          "net_b": "$1N12",
+          "clearance_mm": 4.184457951496218,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "9f81aa4c770ac4cf::60c24970ab7d4433",
+          "layer": 1,
+          "net_a": "$1N9",
+          "net_b": "$1N12",
+          "clearance_mm": 4.7671707825167635,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "9f81aa4c770ac4cf::4225ace57927eda0",
+          "layer": 1,
+          "net_a": "$1N9",
+          "net_b": "$1N12",
+          "clearance_mm": 1.645919999999998,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "9f81aa4c770ac4cf::71042be8e72dd401",
+          "layer": 1,
+          "net_a": "$1N9",
+          "net_b": "$1N12",
+          "clearance_mm": 1.645919999999998,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "0738945bf08c0de8::55079702a4d247dc",
+          "layer": 1,
+          "net_a": "$1N9",
+          "net_b": "3V3",
+          "clearance_mm": 9.89127617673461,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "0738945bf08c0de8::7110a1bb003fbf9c",
+          "layer": 1,
+          "net_a": "$1N9",
+          "net_b": "3V3",
+          "clearance_mm": 10.771430482076655,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "0738945bf08c0de8::ddae9609fb99b583",
+          "layer": 1,
+          "net_a": "$1N9",
+          "net_b": "3V3",
+          "clearance_mm": 11.875639691140888,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "0738945bf08c0de8::1981b7bef679b20b",
+          "layer": 1,
+          "net_a": "$1N9",
+          "net_b": "3V3",
+          "clearance_mm": 3.6350926284138407,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "0738945bf08c0de8::49d2dc4cff110918",
+          "layer": 1,
+          "net_a": "$1N9",
+          "net_b": "3V3",
+          "clearance_mm": 2.921,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "0738945bf08c0de8::1620b53db8603ce9",
+          "layer": 1,
+          "net_a": "$1N9",
+          "net_b": "$1N12",
+          "clearance_mm": 4.318,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "0738945bf08c0de8::a5b9dd3d79c24f9b",
+          "layer": 1,
+          "net_a": "$1N9",
+          "net_b": "$1N12",
+          "clearance_mm": 4.464671968425015,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "0738945bf08c0de8::60c24970ab7d4433",
+          "layer": 1,
+          "net_a": "$1N9",
+          "net_b": "$1N12",
+          "clearance_mm": 5.098844958113396,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "0738945bf08c0de8::4225ace57927eda0",
+          "layer": 1,
+          "net_a": "$1N9",
+          "net_b": "$1N12",
+          "clearance_mm": 2.2199599999999986,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "0738945bf08c0de8::71042be8e72dd401",
+          "layer": 1,
+          "net_a": "$1N9",
+          "net_b": "$1N12",
+          "clearance_mm": 2.2199599999999986,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "9cc9628718b75630::55079702a4d247dc",
+          "layer": 1,
+          "net_a": "$1N9",
+          "net_b": "3V3",
+          "clearance_mm": 8.323980313044181,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "9cc9628718b75630::7110a1bb003fbf9c",
+          "layer": 1,
+          "net_a": "$1N9",
+          "net_b": "3V3",
+          "clearance_mm": 9.15422977629905,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "9cc9628718b75630::ddae9609fb99b583",
+          "layer": 1,
+          "net_a": "$1N9",
+          "net_b": "3V3",
+          "clearance_mm": 11.026124338240852,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "9cc9628718b75630::1981b7bef679b20b",
+          "layer": 1,
+          "net_a": "$1N9",
+          "net_b": "3V3",
+          "clearance_mm": 5.757187354586041,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "9cc9628718b75630::49d2dc4cff110918",
+          "layer": 1,
+          "net_a": "$1N9",
+          "net_b": "3V3",
+          "clearance_mm": 5.072611280610307,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "9cc9628718b75630::1620b53db8603ce9",
+          "layer": 1,
+          "net_a": "$1N9",
+          "net_b": "$1N12",
+          "clearance_mm": 6.176766361795457,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "9cc9628718b75630::a5b9dd3d79c24f9b",
+          "layer": 1,
+          "net_a": "$1N9",
+          "net_b": "$1N12",
+          "clearance_mm": 6.649576083856829,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "9cc9628718b75630::60c24970ab7d4433",
+          "layer": 1,
+          "net_a": "$1N9",
+          "net_b": "$1N12",
+          "clearance_mm": 7.279665691122748,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "9cc9628718b75630::4225ace57927eda0",
+          "layer": 1,
+          "net_a": "$1N9",
+          "net_b": "$1N12",
+          "clearance_mm": 4.117660993444022,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "9cc9628718b75630::71042be8e72dd401",
+          "layer": 1,
+          "net_a": "$1N9",
+          "net_b": "$1N12",
+          "clearance_mm": 3.9979599999999973,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "746c0d9c239f65dc::771b73efba863f26",
+          "layer": 2,
+          "net_a": "$1N9",
+          "net_b": "3V3",
+          "clearance_mm": 2.1589999999999994,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "746c0d9c239f65dc::e3e9668dda1d276f",
+          "layer": 2,
+          "net_a": "$1N9",
+          "net_b": "3V3",
+          "clearance_mm": 1.651,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "746c0d9c239f65dc::8cf992caed8a7133",
+          "layer": 2,
+          "net_a": "$1N9",
+          "net_b": "3V3",
+          "clearance_mm": 9.779,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a1264bac8bcc59bc::771b73efba863f26",
+          "layer": 2,
+          "net_a": "$1N9",
+          "net_b": "3V3",
+          "clearance_mm": 0.8889999999999996,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a1264bac8bcc59bc::e3e9668dda1d276f",
+          "layer": 2,
+          "net_a": "$1N9",
+          "net_b": "3V3",
+          "clearance_mm": 3.428999999999999,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "a1264bac8bcc59bc::8cf992caed8a7133",
+          "layer": 2,
+          "net_a": "$1N9",
+          "net_b": "3V3",
+          "clearance_mm": 9.779,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "55079702a4d247dc::1620b53db8603ce9",
+          "layer": 1,
+          "net_a": "3V3",
+          "net_b": "$1N12",
+          "clearance_mm": 10.221057414330486,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "55079702a4d247dc::a5b9dd3d79c24f9b",
+          "layer": 1,
+          "net_a": "3V3",
+          "net_b": "$1N12",
+          "clearance_mm": 13.011510236158705,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "55079702a4d247dc::60c24970ab7d4433",
+          "layer": 1,
+          "net_a": "3V3",
+          "net_b": "$1N12",
+          "clearance_mm": 13.161003805164443,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "55079702a4d247dc::4225ace57927eda0",
+          "layer": 1,
+          "net_a": "3V3",
+          "net_b": "$1N12",
+          "clearance_mm": 9.822769235715219,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "55079702a4d247dc::71042be8e72dd401",
+          "layer": 1,
+          "net_a": "3V3",
+          "net_b": "$1N12",
+          "clearance_mm": 8.384625609413678,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "7110a1bb003fbf9c::1620b53db8603ce9",
+          "layer": 1,
+          "net_a": "3V3",
+          "net_b": "$1N12",
+          "clearance_mm": 10.668,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "7110a1bb003fbf9c::a5b9dd3d79c24f9b",
+          "layer": 1,
+          "net_a": "3V3",
+          "net_b": "$1N12",
+          "clearance_mm": 13.70584,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "7110a1bb003fbf9c::60c24970ab7d4433",
+          "layer": 1,
+          "net_a": "3V3",
+          "net_b": "$1N12",
+          "clearance_mm": 13.70584,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "7110a1bb003fbf9c::4225ace57927eda0",
+          "layer": 1,
+          "net_a": "3V3",
+          "net_b": "$1N12",
+          "clearance_mm": 10.668,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "7110a1bb003fbf9c::71042be8e72dd401",
+          "layer": 1,
+          "net_a": "3V3",
+          "net_b": "$1N12",
+          "clearance_mm": 9.22274,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "ddae9609fb99b583::1620b53db8603ce9",
+          "layer": 1,
+          "net_a": "3V3",
+          "net_b": "$1N12",
+          "clearance_mm": 10.693947152169573,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "ddae9609fb99b583::a5b9dd3d79c24f9b",
+          "layer": 1,
+          "net_a": "3V3",
+          "net_b": "$1N12",
+          "clearance_mm": 13.7262506492474,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "ddae9609fb99b583::60c24970ab7d4433",
+          "layer": 1,
+          "net_a": "3V3",
+          "net_b": "$1N12",
+          "clearance_mm": 13.70584,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "ddae9609fb99b583::4225ace57927eda0",
+          "layer": 1,
+          "net_a": "3V3",
+          "net_b": "$1N12",
+          "clearance_mm": 10.693947152169573,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "ddae9609fb99b583::71042be8e72dd401",
+          "layer": 1,
+          "net_a": "3V3",
+          "net_b": "$1N12",
+          "clearance_mm": 9.634343405209666,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "1981b7bef679b20b::1620b53db8603ce9",
+          "layer": 1,
+          "net_a": "3V3",
+          "net_b": "$1N12",
+          "clearance_mm": 0.38100000000000045,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "1981b7bef679b20b::a5b9dd3d79c24f9b",
+          "layer": 1,
+          "net_a": "3V3",
+          "net_b": "$1N12",
+          "clearance_mm": 1.1252200000000008,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "1981b7bef679b20b::60c24970ab7d4433",
+          "layer": 1,
+          "net_a": "3V3",
+          "net_b": "$1N12",
+          "clearance_mm": 1.3069996114928473,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "1981b7bef679b20b::4225ace57927eda0",
+          "layer": 1,
+          "net_a": "3V3",
+          "net_b": "$1N12",
+          "clearance_mm": 1.1429999999999991,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "1981b7bef679b20b::71042be8e72dd401",
+          "layer": 1,
+          "net_a": "3V3",
+          "net_b": "$1N12",
+          "clearance_mm": 1.6457162804892052,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "49d2dc4cff110918::1620b53db8603ce9",
+          "layer": 1,
+          "net_a": "3V3",
+          "net_b": "$1N12",
+          "clearance_mm": 0.38100000000000045,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "49d2dc4cff110918::a5b9dd3d79c24f9b",
+          "layer": 1,
+          "net_a": "3V3",
+          "net_b": "$1N12",
+          "clearance_mm": 1.1328400000000018,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "49d2dc4cff110918::60c24970ab7d4433",
+          "layer": 1,
+          "net_a": "3V3",
+          "net_b": "$1N12",
+          "clearance_mm": 1.3138025093207781,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "49d2dc4cff110918::4225ace57927eda0",
+          "layer": 1,
+          "net_a": "3V3",
+          "net_b": "$1N12",
+          "clearance_mm": 1.1429999999999991,
+          "minimum_mm": 0.1016
+        },
+        {
+          "pair": "49d2dc4cff110918::71042be8e72dd401",
+          "layer": 1,
+          "net_a": "3V3",
+          "net_b": "$1N12",
+          "clearance_mm": 1.2475263036254587,
+          "minimum_mm": 0.1016
+        }
+      ],
+      "calculations": [],
+      "missing": [],
+      "remediations": []
+    },
+    {
+      "rule_id": "FAB-VIA-ANNULAR-001",
+      "title": "过孔焊环宽度",
+      "category": "fabrication",
+      "stage": "pcb",
+      "severity": "blocker",
+      "status": "PASS",
+      "summary": "12 个对象通过",
+      "evidence": [
+        {
+          "via": "bfeb7de3cbecb220",
+          "drill_mm": 0.508,
+          "pad_mm": 1.016,
+          "minimum_annular_mm": 0.127
+        },
+        {
+          "via": "721cf67597202e93",
+          "drill_mm": 0.508,
+          "pad_mm": 1.016,
+          "minimum_annular_mm": 0.127
+        },
+        {
+          "via": "2ed0c1a8a79fb4cd",
+          "drill_mm": 0.508,
+          "pad_mm": 1.016,
+          "minimum_annular_mm": 0.127
+        },
+        {
+          "via": "17fecfa38c43b985",
+          "drill_mm": 0.508,
+          "pad_mm": 1.016,
+          "minimum_annular_mm": 0.127
+        },
+        {
+          "via": "a7c0f3f6839f8784",
+          "drill_mm": 0.508,
+          "pad_mm": 1.016,
+          "minimum_annular_mm": 0.127
+        },
+        {
+          "via": "fbd7b4baf3715ab6",
+          "drill_mm": 0.508,
+          "pad_mm": 1.016,
+          "minimum_annular_mm": 0.127
+        },
+        {
+          "via": "44d8425c999f0aa7",
+          "drill_mm": 0.508,
+          "pad_mm": 1.016,
+          "minimum_annular_mm": 0.127
+        },
+        {
+          "via": "f2673932834b83fb",
+          "drill_mm": 0.508,
+          "pad_mm": 1.016,
+          "minimum_annular_mm": 0.127
+        },
+        {
+          "via": "27f99ee9fdec5065",
+          "drill_mm": 0.508,
+          "pad_mm": 1.016,
+          "minimum_annular_mm": 0.127
+        },
+        {
+          "via": "ee51ef043f0d52a7",
+          "drill_mm": 0.508,
+          "pad_mm": 1.016,
+          "minimum_annular_mm": 0.127
+        },
+        {
+          "via": "419c5cd171685297",
+          "drill_mm": 0.508,
+          "pad_mm": 1.016,
+          "minimum_annular_mm": 0.127
+        },
+        {
+          "via": "be513b2148e7c819",
+          "drill_mm": 0.508,
+          "pad_mm": 1.016,
+          "minimum_annular_mm": 0.127
+        }
+      ],
+      "calculations": [
+        {
+          "formula": "(pad_mm - drill_mm) / 2",
+          "annular_ring_mm": 0.254
+        },
+        {
+          "formula": "(pad_mm - drill_mm) / 2",
+          "annular_ring_mm": 0.254
+        },
+        {
+          "formula": "(pad_mm - drill_mm) / 2",
+          "annular_ring_mm": 0.254
+        },
+        {
+          "formula": "(pad_mm - drill_mm) / 2",
+          "annular_ring_mm": 0.254
+        },
+        {
+          "formula": "(pad_mm - drill_mm) / 2",
+          "annular_ring_mm": 0.254
+        },
+        {
+          "formula": "(pad_mm - drill_mm) / 2",
+          "annular_ring_mm": 0.254
+        },
+        {
+          "formula": "(pad_mm - drill_mm) / 2",
+          "annular_ring_mm": 0.254
+        },
+        {
+          "formula": "(pad_mm - drill_mm) / 2",
+          "annular_ring_mm": 0.254
+        },
+        {
+          "formula": "(pad_mm - drill_mm) / 2",
+          "annular_ring_mm": 0.254
+        },
+        {
+          "formula": "(pad_mm - drill_mm) / 2",
+          "annular_ring_mm": 0.254
+        },
+        {
+          "formula": "(pad_mm - drill_mm) / 2",
+          "annular_ring_mm": 0.254
+        },
+        {
+          "formula": "(pad_mm - drill_mm) / 2",
+          "annular_ring_mm": 0.254
+        }
+      ],
+      "missing": [],
+      "remediations": []
+    },
+    {
+      "rule_id": "FAB-BOARD-EDGE-001",
+      "title": "器件和过孔板边净距",
+      "category": "fabrication",
+      "stage": "pcb",
+      "severity": "error",
+      "status": "NOT_APPLICABLE",
+      "summary": "没有带完整坐标、板框和边距要求的对象",
+      "evidence": [],
+      "calculations": [],
+      "missing": [],
+      "remediations": []
+    },
+    {
+      "rule_id": "BUCK-OPERATING-001",
+      "title": "同步 Buck 输入范围、UVLO 与占空比",
+      "category": "buck",
+      "stage": "schematic",
+      "severity": "blocker",
+      "status": "PASS",
+      "summary": "1 个对象通过",
+      "evidence": [
+        {
+          "ref": "U1",
+          "vin_min_v": 4.5,
+          "vin_nom_v": 5.0,
+          "vin_max_v": 5.5,
+          "vout_v": 3.3,
+          "iout_a": 0.5,
+          "fsw_hz": 580000.0,
+          "source": {
+            "card_id": "ti_tps563201_slvsd90b_revb",
+            "manufacturer": "Texas Instruments",
+            "part_number": "TPS563201",
+            "document": "SLVSD90B",
+            "revision": "B",
+            "url": "https://www.ti.com/lit/ds/symlink/tps563201.pdf",
+            "vin_rec_min_v": {
+              "value": 4.5,
+              "unit": "V",
+              "page": 4,
+              "section": "5.3 Recommended Operating Conditions"
+            },
+            "vin_rec_max_v": {
+              "value": 17.0,
+              "unit": "V",
+              "page": 4,
+              "section": "5.3 Recommended Operating Conditions"
+            },
+            "max_recommended_duty_ratio": {
+              "value": 0.75,
+              "unit": "ratio",
+              "page": 19,
+              "section": "7.3 Power Supply Recommendations"
+            }
+          }
+        }
+      ],
+      "calculations": [
+        {
+          "formula": "D = Vout / Vin_min",
+          "duty_max": 0.7333333333333333,
+          "limit": 0.75
+        },
+        {
+          "formula": "Vin_min - max(UVLO_wake)",
+          "uvlo_margin_v": 0.20000000000000018
+        }
+      ],
+      "missing": [],
+      "remediations": []
+    },
+    {
+      "rule_id": "BUCK-FEEDBACK-001",
+      "title": "同步 Buck 反馈分压最坏误差",
+      "category": "buck",
+      "stage": "schematic",
+      "severity": "blocker",
+      "status": "PASS",
+      "summary": "1 个对象通过",
+      "evidence": [
+        {
+          "ref": "U1",
+          "r_top_ohm": 33200.0,
+          "r_bottom_ohm": 10000.0,
+          "resistor_tolerance": 0.01,
+          "target_v": 3.3,
+          "allowed_tolerance": 0.05,
+          "source": {
+            "card_id": "ti_tps563201_slvsd90b_revb",
+            "manufacturer": "Texas Instruments",
+            "part_number": "TPS563201",
+            "document": "SLVSD90B",
+            "revision": "B",
+            "url": "https://www.ti.com/lit/ds/symlink/tps563201.pdf",
+            "vfb_min_v": {
+              "value": 0.749,
+              "unit": "V",
+              "page": 6,
+              "section": "5.5 Electrical Characteristics, VFB threshold, continuous mode"
+            },
+            "vfb_typ_v": {
+              "value": 0.768,
+              "unit": "V",
+              "page": 6,
+              "section": "5.5 Electrical Characteristics, VFB threshold, continuous mode"
+            },
+            "vfb_max_v": {
+              "value": 0.787,
+              "unit": "V",
+              "page": 6,
+              "section": "5.5 Electrical Characteristics, VFB threshold, continuous mode"
+            }
+          }
+        }
+      ],
+      "calculations": [
+        {
+          "formula": "Vout = VFB * (1 + Rtop / Rbottom)",
+          "nominal_v": 3.3177600000000003
+        },
+        {
+          "formula": "worst-case VFB and resistor tolerance",
+          "predicted_min_v": 3.1864388118811884,
+          "predicted_max_v": 3.452624646464647,
+          "allowed_min_v": 3.135,
+          "allowed_max_v": 3.465
+        }
+      ],
+      "missing": [],
+      "remediations": []
+    },
+    {
+      "rule_id": "BUCK-INDUCTOR-001",
+      "title": "同步 Buck 电感纹波与应力",
+      "category": "buck",
+      "stage": "schematic",
+      "severity": "blocker",
+      "status": "PASS",
+      "summary": "1 个对象通过",
+      "evidence": [
+        {
+          "ref": "U1",
+          "inductor": {
+            "inductance_h": 2.2e-06,
+            "rated_rms_current_a": 1.4,
+            "saturation_current_a": 1.2,
+            "dcr_ohm": 0.08,
+            "core_loss_w": 0.005,
+            "ref": "L1"
+          },
+          "fsw_hz": 580000.0,
+          "vin_max_v": 5.5,
+          "vout_v": 3.3,
+          "iout_a": 0.5,
+          "required_saturation_margin": 0.1
+        }
+      ],
+      "calculations": [
+        {
+          "formula": "ΔIL = Vout*(Vin_max-Vout)/(Vin_max*L*fsw)",
+          "duty": 0.6,
+          "ripple_current_a": 1.0344827586206895,
+          "peak_current_a": 1.0172413793103448,
+          "inductor_rms_current_a": 0.5823912328984323
+        },
+        {
+          "formula": "peak*(1+margin) <= Isat",
+          "required_saturation_a": 1.1189655172413793,
+          "saturation_current_a": 1.2,
+          "saturation_margin_a": 0.08103448275862069
+        },
+        {
+          "formula": "IL_rms <= rated_rms",
+          "rms_margin_a": 0.8176087671015676
+        }
+      ],
+      "missing": [],
+      "remediations": []
+    },
+    {
+      "rule_id": "BUCK-CAP-OUTPUT-001",
+      "title": "同步 Buck 输出电容纹波、RMS 与降额",
+      "category": "buck",
+      "stage": "schematic",
+      "severity": "blocker",
+      "status": "PASS",
+      "summary": "1 个对象通过",
+      "evidence": [
+        {
+          "ref": "U1",
+          "output_capacitors": [
+            {
+              "count": 1.0,
+              "effective_capacitance_f": 1.2e-05,
+              "rated_voltage_v": 10.0,
+              "esr_ohm": 0.004,
+              "ripple_current_rms_a": 2.5
+            }
+          ],
+          "max_output_ripple_v": 0.05,
+          "max_voltage_derating_ratio": 0.8,
+          "fsw_hz": 580000.0
+        }
+      ],
+      "calculations": [
+        {
+          "formula": "Ceff=sum(n*Ceff); ESR=1/sum(n/ESR); ΔV=ΔIL*ESR+ΔIL/(8*fsw*Ceff)",
+          "total_effective_capacitance_f": 1.2e-05,
+          "parallel_esr_ohm": 0.004,
+          "output_ripple_v": 0.022717003567181922
+        },
+        {
+          "formula": "Icout_rms=ΔIL/sqrt(12)",
+          "icout_rms_a": 0.29862944958084087,
+          "combined_rating_a": 2.5
+        },
+        {
+          "formula": "Vout/Vrated",
+          "max_voltage_utilization": 0.32999999999999996
+        }
+      ],
+      "missing": [],
+      "remediations": []
+    },
+    {
+      "rule_id": "BUCK-CAP-INPUT-001",
+      "title": "同步 Buck 输入电容 RMS、容值与降额",
+      "category": "buck",
+      "stage": "schematic",
+      "severity": "blocker",
+      "status": "FAIL",
+      "summary": "1 个对象未通过",
+      "evidence": [
+        {
+          "ref": "U1",
+          "input_capacitors": [
+            {
+              "count": 1.0,
+              "effective_capacitance_f": 6e-06,
+              "rated_voltage_v": 16.0,
+              "esr_ohm": 0.005,
+              "ripple_current_rms_a": 2.0
+            }
+          ],
+          "max_voltage_derating_ratio": 0.8,
+          "recommended_min_decoupling_f": 1e-05,
+          "source": {
+            "card_id": "ti_tps563201_slvsd90b_revb",
+            "manufacturer": "Texas Instruments",
+            "part_number": "TPS563201",
+            "document": "SLVSD90B",
+            "revision": "B",
+            "url": "https://www.ti.com/lit/ds/symlink/tps563201.pdf",
+            "input_decoupling_min_f": {
+              "value": 1e-05,
+              "unit": "F",
+              "page": 15,
+              "section": "7.2.2.4 Input Capacitor Selection"
+            }
+          }
+        }
+      ],
+      "calculations": [
+        {
+          "formula": "worst RMS over Vin corners",
+          "vin_v": 5.5,
+          "duty": 0.6,
+          "ripple_current_a": 1.0344827586206895,
+          "peak_current_a": 1.0172413793103448,
+          "inductor_rms_current_a": 0.5823912328984323,
+          "icin_rms_a": 0.38623768350195453
+        },
+        {
+          "formula": "Icin_rms <= sum(cap ripple rating)",
+          "combined_rating_a": 2.0,
+          "margin_a": 1.6137623164980455
+        },
+        {
+          "formula": "Vin_max / Vrated",
+          "max_voltage_utilization": 0.34375
+        },
+        {
+          "formula": "sum(effective capacitance) vs recommendation",
+          "total_effective_f": 6e-06
+        }
+      ],
+      "missing": [
+        "有效输入容值 6.0 µF 低于厂商建议 10.0 µF"
+      ],
+      "remediations": [
+        "增加低 ESR 输入陶瓷电容、提高耐压并复核直流偏压后的有效容值"
+      ]
+    },
+    {
+      "rule_id": "BUCK-LOSS-THERMAL-001",
+      "title": "同步 Buck 损耗、效率与结温",
+      "category": "buck",
+      "stage": "both",
+      "severity": "blocker",
+      "status": "PASS",
+      "summary": "1 个对象通过",
+      "evidence": [
+        {
+          "ref": "U1",
+          "ambient_c": 25.0,
+          "inductor": {
+            "inductance_h": 2.2e-06,
+            "rated_rms_current_a": 1.4,
+            "saturation_current_a": 1.2,
+            "dcr_ohm": 0.08,
+            "core_loss_w": 0.005,
+            "ref": "L1"
+          },
+          "switching_loss_w": 0.03,
+          "mosfet_tempco_per_c": 0.004,
+          "source": {
+            "card_id": "ti_tps563201_slvsd90b_revb",
+            "manufacturer": "Texas Instruments",
+            "part_number": "TPS563201",
+            "document": "SLVSD90B",
+            "revision": "B",
+            "url": "https://www.ti.com/lit/ds/symlink/tps563201.pdf",
+            "rds_on_high_typ_ohm": {
+              "value": 0.095,
+              "unit": "Ω",
+              "page": 6,
+              "section": "5.5 Electrical Characteristics, MOSFET, TA=25°C"
+            },
+            "rds_on_low_typ_ohm": {
+              "value": 0.057,
+              "unit": "Ω",
+              "page": 6,
+              "section": "5.5 Electrical Characteristics, MOSFET, TA=25°C"
+            },
+            "theta_ja_c_per_w": {
+              "value": 92.6,
+              "unit": "°C/W",
+              "page": 5,
+              "section": "5.4 Thermal Information"
+            },
+            "tj_rec_max_c": {
+              "value": 125.0,
+              "unit": "°C",
+              "page": 4,
+              "section": "5.3 Recommended Operating Conditions"
+            },
+            "iq_typ_a": {
+              "value": 0.00012,
+              "unit": "A",
+              "page": 6,
+              "section": "5.5 Electrical Characteristics, IVIN operating non-switching, TPS563201"
+            },
+            "fsw_typ_hz": {
+              "value": 580000.0,
+              "unit": "Hz",
+              "page": 6,
+              "section": "5.5 Electrical Characteristics, FREQUENCY, VIN=12V VO=3.3V IO=1A"
+            }
+          }
+        }
+      ],
+      "calculations": [
+        {
+          "formula": "loss = P_hs + P_ls + P_L_DCR + P_core + P_sw + P_iq + P_ESR",
+          "high_side_conduction_w": 0.019939555559119977,
+          "low_side_conduction_w": 0.007975822223647991,
+          "inductor_dcr_w": 0.02,
+          "inductor_core_w": 0.005,
+          "switching_w": 0.03,
+          "quiescent_w": 0.00066,
+          "output_cap_esr_w": 0.0003567181926278239,
+          "input_cap_esr_w": 0.00074589774078478,
+          "total_loss_w": 0.08467799371618057
+        },
+        {
+          "formula": "Tj = ambient + Ploss * theta_ja; Rds(T) = R25*(1+tempco*(Tj-25))",
+          "junction_temp_c": 32.84118221811832,
+          "recommended_limit_c": 125.0,
+          "temperature_margin_c": 92.15881778188168
+        },
+        {
+          "formula": "eta = Pout / (Pout + Ploss)",
+          "output_power_w": 1.65,
+          "estimated_efficiency": 0.9511851801758459
+        }
+      ],
+      "missing": [],
+      "remediations": []
+    },
+    {
+      "rule_id": "BUCK-CURRENT-LIMIT-001",
+      "title": "同步 Buck 额定输出与最小限流",
+      "category": "buck",
+      "stage": "schematic",
+      "severity": "blocker",
+      "status": "PASS",
+      "summary": "1 个对象通过",
+      "evidence": [
+        {
+          "ref": "U1",
+          "iout_max_a": 0.5,
+          "source": {
+            "card_id": "ti_tps563201_slvsd90b_revb",
+            "manufacturer": "Texas Instruments",
+            "part_number": "TPS563201",
+            "document": "SLVSD90B",
+            "revision": "B",
+            "url": "https://www.ti.com/lit/ds/symlink/tps563201.pdf",
+            "current_limit_min_a": {
+              "value": 3.3,
+              "unit": "A",
+              "page": 6,
+              "section": "5.5 Electrical Characteristics, CURRENT LIMIT"
+            },
+            "current_limit_typ_a": {
+              "value": 4.2,
+              "unit": "A",
+              "page": 6,
+              "section": "5.5 Electrical Characteristics, CURRENT LIMIT"
+            }
+          }
+        }
+      ],
+      "calculations": [
+        {
+          "formula": "minimum current-limit specification - declared DC output current",
+          "margin_a": 2.8
+        }
+      ],
+      "missing": [],
+      "remediations": []
+    },
+    {
+      "rule_id": "BUCK-LAYOUT-HOTLOOP-001",
+      "title": "同步 Buck 输入输出高频环路距离",
+      "category": "buck",
+      "stage": "pcb",
+      "severity": "error",
+      "status": "PASS",
+      "summary": "1 个对象通过",
+      "evidence": [
+        {
+          "ref": "U1",
+          "input_cap_refs": [
+            "CIN1"
+          ],
+          "output_cap_refs": [
+            "COUT1"
+          ],
+          "max_input_cap_distance_mm": 10.0,
+          "max_output_cap_distance_mm": 11.0
+        }
+      ],
+      "calculations": [
+        {
+          "formula": "euclidean(center distance)",
+          "distances_mm": {
+            "CIN1": 9.919856164325207,
+            "COUT1": 10.854238198714178
+          }
+        }
+      ],
+      "missing": [],
+      "remediations": []
+    },
+    {
+      "rule_id": "BUCK-LAYOUT-SW-001",
+      "title": "同步 Buck 开关节点铜面积",
+      "category": "buck",
+      "stage": "pcb",
+      "severity": "error",
+      "status": "PASS",
+      "summary": "1 个对象通过",
+      "evidence": [
+        {
+          "ref": "U1",
+          "switch_net": "$1N8",
+          "max_switch_copper_area_mm2": 5.5,
+          "track_count": 5
+        }
+      ],
+      "calculations": [
+        {
+          "formula": "sum(length_mm * width_mm)",
+          "area_mm2": 4.907598059710563,
+          "limit_mm2": 5.5,
+          "margin_mm2": 0.5924019402894372,
+          "tracks": [
+            {
+              "track": "173374aa47c52c4b",
+              "area_mm2": 0.23741887999999967
+            },
+            {
+              "track": "a6ab61e6bb89242e",
+              "area_mm2": 2.9548328000000006
+            },
+            {
+              "track": "341bfbd579f50f0c",
+              "area_mm2": 0.21677375999999887
+            },
+            {
+              "track": "686eac058e67998d",
+              "area_mm2": 0.8211546197105629
+            },
+            {
+              "track": "e891bbb710afbb11",
+              "area_mm2": 0.6774180000000009
+            }
+          ]
+        }
+      ],
+      "missing": [],
+      "remediations": []
+    },
+    {
+      "rule_id": "BUCK-LAYOUT-FEEDBACK-001",
+      "title": "同步 Buck 反馈铜长度与间距",
+      "category": "buck",
+      "stage": "pcb",
+      "severity": "error",
+      "status": "PASS",
+      "summary": "1 个对象通过",
+      "evidence": [
+        {
+          "ref": "U1",
+          "feedback_net": "$1N12",
+          "switch_net": "$1N8",
+          "max_feedback_trace_length_mm": 9.0,
+          "min_feedback_to_switch_clearance_mm": 1.0,
+          "feedback_track_count": 5,
+          "switch_track_count": 5
+        }
+      ],
+      "calculations": [
+        {
+          "formula": "sum(feedback segment length)",
+          "feedback_length_mm": 8.105140000000002,
+          "limit_mm": 9.0
+        },
+        {
+          "formula": "segment clearance - half widths",
+          "minimum_clearance_mm": 2.608259946615612,
+          "required_mm": 1.0
+        }
+      ],
+      "missing": [],
+      "remediations": []
+    },
+    {
+      "rule_id": "BUCK-LAYOUT-RETURN-001",
+      "title": "同步 Buck 返回路径连续性与瓶颈",
+      "category": "buck",
+      "stage": "pcb",
+      "severity": "blocker",
+      "status": "PASS",
+      "summary": "1 个对象通过",
+      "evidence": [
+        {
+          "ref": "U1",
+          "path": "U1-GND-to-COUT-GND",
+          "net": "GND",
+          "start_mm": [
+            17.86128,
+            -17.45996
+          ],
+          "end_mm": [
+            27.67584,
+            -12.7
+          ],
+          "min_width_mm": 0.3
+        }
+      ],
+      "calculations": [
+        {
+          "formula": "widest-path bottleneck",
+          "bottleneck_mm": 0.381
+        }
+      ],
+      "missing": [],
+      "remediations": []
+    },
+    {
+      "rule_id": "PWR-PROTECTION-COORD-001",
+      "title": "保护器件与负载/故障电流协调",
+      "category": "power",
+      "stage": "schematic",
+      "severity": "blocker",
+      "status": "NOT_APPLICABLE",
+      "summary": "工程中没有负载开关、电子保险丝或保险丝",
+      "evidence": [],
+      "calculations": [],
+      "missing": [],
+      "remediations": []
+    }
+  ]
+}

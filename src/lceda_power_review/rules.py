@@ -345,6 +345,8 @@ def _inductor_stress(project: dict[str, Any]) -> RuleResult:
         saturation = as_float(params.get("saturation_current_a"))
         rms = as_float(params.get("rms_current_a"))
         rated_rms = as_float(params.get("rated_rms_current_a"))
+        if peak is None and rms is None:
+            continue
         evidence = {
             "ref": ref,
             "peak_current_a": peak,

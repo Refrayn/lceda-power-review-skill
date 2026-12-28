@@ -16,6 +16,32 @@ def _first_number(value: Any) -> float | None:
     return float(match.group(0)) if match else None
 
 
+def _quantity(value: Any, unit: str) -> float | None:
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        return float(value)
+    if not isinstance(value, str):
+        return None
+    match = re.search(
+        rf"(-?\d+(?:\.\d+)?)\s*(p|n|µ|u|m|k|M)?\s*{re.escape(unit)}",
+        value,
+    )
+    if not match:
+        return None
+    number = float(match.group(1))
+    prefix = match.group(2) or ""
+    scale = {
+        "p": 1e-12,
+        "n": 1e-9,
+        "µ": 1e-6,
+        "u": 1e-6,
+        "m": 1e-3,
+        "k": 1e3,
+        "M": 1e6,
+        "": 1.0,
+    }[prefix]
+    return number * scale
+
+
 def _infer_kind(reference: str, props: dict[str, Any]) -> str:
     identity = " ".join(
         str(props.get(key, ""))
@@ -23,10 +49,18 @@ def _infer_kind(reference: str, props: dict[str, Any]) -> str:
     ).upper()
     if "AMS1117" in identity or "LDO" in identity or "稳压" in identity:
         return "ldo"
+    if any(code in identity for code in ("TPS563201", "TPS563208")):
+        return "buck"
+    if reference.upper().startswith("F"):
+        return "fuse"
     if reference.upper().startswith("L"):
         return "inductor"
     if reference.upper().startswith("C"):
         return "capacitor"
+    if reference.upper().startswith("R"):
+        return "resistor"
+    if reference.upper().startswith("D"):
+        return "diode"
     return "component"
 
 
@@ -65,6 +99,24 @@ def normalize_snapshot(
                     nets["gnd"] = net_name
                 elif pin_name in {"EN", "ENABLE"}:
                     nets["en"] = net_name
+        elif kind == "buck":
+            for number, pin in pins.items():
+                pin_name = str(pin.get("name", number)).upper()
+                net_name = pin.get("net")
+                if not net_name:
+                    continue
+                if pin_name in {"VIN", "IN"}:
+                    nets["vin"] = net_name
+                elif pin_name == "SW":
+                    nets["sw"] = net_name
+                elif pin_name in {"VFB", "FB", "FEEDBACK"}:
+                    nets["vfb"] = net_name
+                elif pin_name in {"VBST", "BOOT", "BST"}:
+                    nets["vbst"] = net_name
+                elif pin_name in {"EN", "ENABLE"}:
+                    nets["en"] = net_name
+                elif pin_name in {"GND", "AGND", "PGND", "VSS"}:
+                    nets["gnd"] = net_name
         else:
             nets = raw_pin_nets
         pin_list = [
@@ -85,26 +137,57 @@ def normalize_snapshot(
             params["rated_output_a"] = output_current
         if dropout is not None:
             params["dropout_v"] = dropout
+        if kind == "inductor":
+            inductance = _quantity(props.get("Value"), "H")
+            rated_current = _quantity(props.get("Current Rating"), "A")
+            saturation = _quantity(props.get("Current - Saturation(Isat)"), "A")
+            dcr = _quantity(props.get("DC Resistance(DCR)"), "Ω")
+            for key, value in (
+                ("inductance_h", inductance),
+                ("rated_rms_current_a", rated_current),
+                ("saturation_current_a", saturation),
+                ("dcr_ohm", dcr),
+            ):
+                if value is not None:
+                    params[key] = value
+        elif kind == "capacitor":
+            capacitance = _quantity(props.get("Value"), "F")
+            rated_voltage = _quantity(props.get("Voltage Rating"), "V")
+            if capacitance is not None:
+                params["capacitance_f"] = capacitance
+            if rated_voltage is not None:
+                params["rated_voltage_v"] = rated_voltage
+        elif kind == "resistor":
+            resistance = _quantity(props.get("Value"), "Ω")
+            if resistance is not None:
+                params["resistance_ohm"] = resistance
+            tolerance_text = props.get("Tolerance")
+            if isinstance(tolerance_text, str):
+                tolerance = _first_number(tolerance_text)
+                if tolerance is not None:
+                    params["tolerance"] = tolerance / 100.0
         params.update(intent.get("component_params", {}).get(reference, {}))
-        components.append(
-            {
-                "ref": reference,
-                "kind": kind,
-                "value": props.get("Manufacturer Part")
-                or props.get("Value")
-                or props.get("DeviceName"),
-                "nets": nets,
-                "raw_pin_nets": raw_pin_nets,
-                "pins": pin_list,
-                "params": params,
-                "source": {
-                    "supplierPart": props.get("Supplier Part"),
-                    "supplierFootprint": props.get("Supplier Footprint"),
-                    "datasheet": props.get("Datasheet"),
-                    "uniqueId": props.get("Unique ID"),
-                },
-            }
-        )
+        component = {
+            "ref": reference,
+            "kind": kind,
+            "value": props.get("Manufacturer Part")
+            or props.get("Value")
+            or props.get("DeviceName"),
+            "manufacturer_part": props.get("Manufacturer Part"),
+            "nets": nets,
+            "raw_pin_nets": raw_pin_nets,
+            "pins": pin_list,
+            "params": params,
+            "source": {
+                "supplierPart": props.get("Supplier Part"),
+                "supplierFootprint": props.get("Supplier Footprint"),
+                "datasheet": props.get("Datasheet"),
+                "uniqueId": props.get("Unique ID"),
+            },
+        }
+        if reference in intent.get("evidence_card_ids", {}):
+            component["evidence_card_id"] = intent["evidence_card_ids"][reference]
+        components.append(component)
 
     fabrication = dict(intent.get("fabrication", {}))
     physical_tracks: list[dict[str, Any]] = []

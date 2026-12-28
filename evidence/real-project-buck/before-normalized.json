@@ -1,0 +1,2266 @@
+{
+  "project": {
+    "name": "power-review-buck-board",
+    "stage": "both",
+    "source": "lceda-pro-cli"
+  },
+  "environment": {
+    "ambient_c": 25
+  },
+  "nets": [
+    {
+      "name": "VIN_5V",
+      "voltage_min_v": 4.5,
+      "voltage_nominal_v": 5.0,
+      "voltage_max_v": 5.5
+    },
+    {
+      "name": "3V3",
+      "voltage_nominal_v": 3.3
+    },
+    {
+      "name": "GND",
+      "voltage_nominal_v": 0.0
+    }
+  ],
+  "components": [
+    {
+      "ref": "U1",
+      "kind": "buck",
+      "value": "TPS563201DDCR",
+      "manufacturer_part": "TPS563201DDCR",
+      "nets": {
+        "gnd": "GND",
+        "sw": "$1N8",
+        "vin": "VIN_5V",
+        "vfb": "$1N12",
+        "en": "VIN_5V",
+        "vbst": "$1N9"
+      },
+      "raw_pin_nets": {
+        "GND": "GND",
+        "SW": "$1N8",
+        "VIN": "VIN_5V",
+        "VFB": "$1N12",
+        "EN": "VIN_5V",
+        "VBST": "$1N9"
+      },
+      "pins": [
+        {
+          "number": "1",
+          "name": "GND",
+          "net": "GND"
+        },
+        {
+          "number": "2",
+          "name": "SW",
+          "net": "$1N8"
+        },
+        {
+          "number": "3",
+          "name": "VIN",
+          "net": "VIN_5V"
+        },
+        {
+          "number": "4",
+          "name": "VFB",
+          "net": "$1N12"
+        },
+        {
+          "number": "5",
+          "name": "EN",
+          "net": "VIN_5V"
+        },
+        {
+          "number": "6",
+          "name": "VBST",
+          "net": "$1N9"
+        }
+      ],
+      "params": {
+        "output_voltage_v": 3.3,
+        "rated_output_a": 3.0,
+        "output_current_a": 0.5,
+        "output_voltage_tolerance": 0.05,
+        "required_saturation_margin": 0.1,
+        "mosfet_tempco_per_c": 0.004,
+        "switching_loss_w": 0.03,
+        "max_output_ripple_v": 0.05,
+        "max_voltage_derating_ratio": 0.8,
+        "layout": {
+          "max_input_cap_distance_mm": 10.0,
+          "max_output_cap_distance_mm": 11.0,
+          "max_switch_copper_area_mm2": 5.5,
+          "max_feedback_trace_length_mm": 9.0,
+          "min_feedback_to_switch_clearance_mm": 1.0,
+          "return_paths": [
+            {
+              "name": "U1-GND-to-COUT-GND",
+              "net": "GND",
+              "start_mm": [
+                17.86128,
+                -17.45996
+              ],
+              "end_mm": [
+                27.67584,
+                -12.7
+              ],
+              "min_width_mm": 0.3
+            }
+          ]
+        }
+      },
+      "source": {
+        "supplierPart": "C116592",
+        "supplierFootprint": "SOT-23-THIN-6",
+        "datasheet": "https://www.ti.com/cn/lit/ds/symlink/tps563201.pdf",
+        "uniqueId": "gge1"
+      },
+      "evidence_card_id": "ti_tps563201_slvsd90b_revb"
+    },
+    {
+      "ref": "L1",
+      "kind": "inductor",
+      "value": "MPIT3010-2R2M-LF",
+      "manufacturer_part": "MPIT3010-2R2M-LF",
+      "nets": {
+        "1": "$1N8",
+        "2": "3V3"
+      },
+      "raw_pin_nets": {
+        "1": "$1N8",
+        "2": "3V3"
+      },
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "$1N8"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "3V3"
+        }
+      ],
+      "params": {
+        "inductance_h": 2.2e-06,
+        "rated_rms_current_a": 1.4,
+        "saturation_current_a": 1.2,
+        "dcr_ohm": 0.08,
+        "core_loss_w": 0.005
+      },
+      "source": {
+        "supplierPart": "C281241",
+        "supplierFootprint": "SMD,3x3mm",
+        "datasheet": "https://item.szlcsc.com/datasheet/MPIT3010-2R2M-LF/267574.html",
+        "uniqueId": "gge2"
+      }
+    },
+    {
+      "ref": "CIN1",
+      "kind": "capacitor",
+      "value": "CC0805X5R16V106KN",
+      "manufacturer_part": "CC0805X5R16V106KN",
+      "nets": {
+        "1": "VIN_5V",
+        "2": "GND"
+      },
+      "raw_pin_nets": {
+        "1": "VIN_5V",
+        "2": "GND"
+      },
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "VIN_5V"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "GND"
+        }
+      ],
+      "params": {
+        "capacitance_f": 9.999999999999999e-06,
+        "rated_voltage_v": 16.0,
+        "effective_capacitance_f": 6e-06,
+        "esr_ohm": 0.005,
+        "ripple_current_rms_a": 2.0
+      },
+      "source": {
+        "supplierPart": "C53084528",
+        "supplierFootprint": "0805",
+        "datasheet": "https://item.szlcsc.com/datasheet/CC0805X5R16V106KN/56048993.html",
+        "uniqueId": "gge3"
+      }
+    },
+    {
+      "ref": "COUT1",
+      "kind": "capacitor",
+      "value": "CC0805X7S10V226MN",
+      "manufacturer_part": "CC0805X7S10V226MN",
+      "nets": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "raw_pin_nets": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "3V3"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "GND"
+        }
+      ],
+      "params": {
+        "capacitance_f": 2.2e-05,
+        "rated_voltage_v": 10.0,
+        "effective_capacitance_f": 1.2e-05,
+        "esr_ohm": 0.004,
+        "ripple_current_rms_a": 2.5
+      },
+      "source": {
+        "supplierPart": "C54916829",
+        "supplierFootprint": "0805",
+        "datasheet": "https://item.szlcsc.com/datasheet/CC0805X7S10V226MN/58452336.html",
+        "uniqueId": "gge4"
+      }
+    },
+    {
+      "ref": "R1",
+      "kind": "resistor",
+      "value": "RMC060333.2K1%N",
+      "manufacturer_part": "RMC060333.2K1%N",
+      "nets": {
+        "1": "$1N12",
+        "2": "3V3"
+      },
+      "raw_pin_nets": {
+        "1": "$1N12",
+        "2": "3V3"
+      },
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "$1N12"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "3V3"
+        }
+      ],
+      "params": {
+        "resistance_ohm": 33200.0,
+        "tolerance": 0.01
+      },
+      "source": {
+        "supplierPart": "C325687",
+        "supplierFootprint": "0603",
+        "datasheet": "https://item.szlcsc.com/datasheet/RMC060333.2K1%2525N/305892.html",
+        "uniqueId": "gge5"
+      }
+    },
+    {
+      "ref": "R2",
+      "kind": "resistor",
+      "value": "0603 ±1% 10K",
+      "manufacturer_part": "0603 ±1% 10K",
+      "nets": {
+        "1": "$1N12",
+        "2": "GND"
+      },
+      "raw_pin_nets": {
+        "1": "$1N12",
+        "2": "GND"
+      },
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "$1N12"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "GND"
+        }
+      ],
+      "params": {
+        "resistance_ohm": 10000.0,
+        "tolerance": 0.01
+      },
+      "source": {
+        "supplierPart": "C2889366",
+        "supplierFootprint": "0603",
+        "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20210902/777BF6DFB3B29B13210374B07BC23D84.pdf",
+        "uniqueId": "gge6"
+      }
+    },
+    {
+      "ref": "CBOOT1",
+      "kind": "capacitor",
+      "value": "CC0603KRX7R9BB104",
+      "manufacturer_part": "CC0603KRX7R9BB104",
+      "nets": {
+        "1": "$1N9",
+        "2": "$1N8"
+      },
+      "raw_pin_nets": {
+        "1": "$1N9",
+        "2": "$1N8"
+      },
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "net": "$1N9"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "net": "$1N8"
+        }
+      ],
+      "params": {
+        "capacitance_f": 1.0000000000000001e-07,
+        "rated_voltage_v": 50.0
+      },
+      "source": {
+        "supplierPart": "C14663",
+        "supplierFootprint": "0603",
+        "datasheet": "https://item.szlcsc.com/datasheet/CC0603KRX7R9BB104/15331.html",
+        "uniqueId": "gge7"
+      }
+    }
+  ],
+  "interfaces": {},
+  "mcu": [],
+  "fabrication": {
+    "copper_thickness_mm": 0.035,
+    "min_trace_width_mm": 0.127,
+    "min_clearance_mm": 0.1016,
+    "min_via_annular_ring_mm": 0.127
+  },
+  "pcb": {
+    "board": {},
+    "placements": [
+      {
+        "ref": "CBOOT1",
+        "x_mm": 16.510507999999998,
+        "y_mm": -19.81218796,
+        "rotation": 0
+      },
+      {
+        "ref": "CIN1",
+        "x_mm": 8.8901778,
+        "y_mm": -10.16,
+        "rotation": 0
+      },
+      {
+        "ref": "COUT1",
+        "x_mm": 26.6748514,
+        "y_mm": -12.7,
+        "rotation": 0
+      },
+      {
+        "ref": "L1",
+        "x_mm": 22.853243599999995,
+        "y_mm": -16.50937516,
+        "rotation": 0
+      },
+      {
+        "ref": "R1",
+        "x_mm": 11.4313462,
+        "y_mm": -14.22431496,
+        "rotation": 0
+      },
+      {
+        "ref": "R2",
+        "x_mm": 11.4313462,
+        "y_mm": -12.700340359999998,
+        "rotation": 0
+      },
+      {
+        "ref": "U1",
+        "x_mm": 16.51127,
+        "y_mm": -16.509999999999998,
+        "rotation": 0
+      }
+    ],
+    "keepout_zones": []
+  },
+  "layout_constraints": [],
+  "traces": [
+    {
+      "id": "64b8f0416de9b1cf",
+      "net": "VIN_5V",
+      "layer": 1,
+      "width_mm": 0.762,
+      "length_mm": 0.7772399999999999,
+      "points": [
+        [
+          7.88924,
+          -10.16
+        ],
+        [
+          7.112,
+          -10.16
+        ]
+      ]
+    },
+    {
+      "id": "4e70e3d0eb7b652f",
+      "net": "VIN_5V",
+      "layer": 1,
+      "width_mm": 0.762,
+      "length_mm": 1.7780000000000005,
+      "points": [
+        [
+          7.112,
+          -10.16
+        ],
+        [
+          7.112,
+          -8.382
+        ]
+      ]
+    },
+    {
+      "id": "abf2ece204c67db6",
+      "net": "VIN_5V",
+      "layer": 1,
+      "width_mm": 0.762,
+      "length_mm": 11.176,
+      "points": [
+        [
+          7.112,
+          -8.382
+        ],
+        [
+          18.288,
+          -8.382
+        ]
+      ]
+    },
+    {
+      "id": "2a029df1468e2a76",
+      "net": "VIN_5V",
+      "layer": 1,
+      "width_mm": 0.762,
+      "length_mm": 6.35,
+      "points": [
+        [
+          18.288,
+          -8.382
+        ],
+        [
+          18.288,
+          -14.732
+        ]
+      ]
+    },
+    {
+      "id": "0638f3edee50a03d",
+      "net": "VIN_5V",
+      "layer": 1,
+      "width_mm": 0.762,
+      "length_mm": 0.42671999999999954,
+      "points": [
+        [
+          18.288,
+          -14.732
+        ],
+        [
+          17.86128,
+          -14.732
+        ]
+      ]
+    },
+    {
+      "id": "ee25be788e4d8a45",
+      "net": "VIN_5V",
+      "layer": 1,
+      "width_mm": 0.762,
+      "length_mm": 0.8280400000000014,
+      "points": [
+        [
+          17.86128,
+          -14.732
+        ],
+        [
+          17.86128,
+          -15.56004
+        ]
+      ]
+    },
+    {
+      "id": "80db46f8aeed3c9c",
+      "net": "VIN_5V",
+      "layer": 1,
+      "width_mm": 0.254,
+      "length_mm": 1.6992599999999989,
+      "points": [
+        [
+          15.161259999999999,
+          -16.509999999999998
+        ],
+        [
+          13.462,
+          -16.509999999999998
+        ]
+      ]
+    },
+    {
+      "id": "e03269a202002fdb",
+      "net": "VIN_5V",
+      "layer": 2,
+      "width_mm": 0.254,
+      "length_mm": 6.857999999999999,
+      "points": [
+        [
+          13.462,
+          -16.509999999999998
+        ],
+        [
+          13.462,
+          -9.652
+        ]
+      ]
+    },
+    {
+      "id": "c041667702632f35",
+      "net": "VIN_5V",
+      "layer": 2,
+      "width_mm": 0.254,
+      "length_mm": 4.8260000000000005,
+      "points": [
+        [
+          13.462,
+          -9.652
+        ],
+        [
+          18.288,
+          -9.652
+        ]
+      ]
+    },
+    {
+      "id": "a99ccb91554110db",
+      "net": "VIN_5V",
+      "layer": 2,
+      "width_mm": 0.254,
+      "length_mm": 1.2699999999999996,
+      "points": [
+        [
+          18.288,
+          -9.652
+        ],
+        [
+          18.288,
+          -10.921999999999999
+        ]
+      ]
+    },
+    {
+      "id": "6bf44148ffa0a44b",
+      "net": "GND",
+      "layer": 1,
+      "width_mm": 0.508,
+      "length_mm": 0.7772400000000008,
+      "points": [
+        [
+          9.890759999999998,
+          -10.16
+        ],
+        [
+          10.668,
+          -10.16
+        ]
+      ]
+    },
+    {
+      "id": "5ddd45d0da5af5c8",
+      "net": "GND",
+      "layer": 1,
+      "width_mm": 0.381,
+      "length_mm": 0.9347199999999987,
+      "points": [
+        [
+          17.86128,
+          -17.45996
+        ],
+        [
+          18.796,
+          -17.45996
+        ]
+      ]
+    },
+    {
+      "id": "a6c30ce0ae2df7b7",
+      "net": "GND",
+      "layer": 1,
+      "width_mm": 0.381,
+      "length_mm": 5.400040000000001,
+      "points": [
+        [
+          18.796,
+          -17.45996
+        ],
+        [
+          18.796,
+          -22.86
+        ]
+      ]
+    },
+    {
+      "id": "c261c5b78baac746",
+      "net": "GND",
+      "layer": 1,
+      "width_mm": 0.508,
+      "length_mm": 0.7721600000000031,
+      "points": [
+        [
+          27.675839999999997,
+          -12.7
+        ],
+        [
+          28.448,
+          -12.7
+        ]
+      ]
+    },
+    {
+      "id": "3aa6ed917f0f4aa9",
+      "net": "GND",
+      "layer": 1,
+      "width_mm": 0.381,
+      "length_mm": 0.6349999999999998,
+      "points": [
+        [
+          12.184379999999999,
+          -12.7
+        ],
+        [
+          12.184379999999999,
+          -12.065
+        ]
+      ]
+    },
+    {
+      "id": "c6e12c2dab14cc10",
+      "net": "GND",
+      "layer": 2,
+      "width_mm": 0.508,
+      "length_mm": 1.5163799999999998,
+      "points": [
+        [
+          12.184379999999999,
+          -12.065
+        ],
+        [
+          10.668,
+          -12.065
+        ]
+      ]
+    },
+    {
+      "id": "4cd375ee4622eefd",
+      "net": "GND",
+      "layer": 2,
+      "width_mm": 0.635,
+      "length_mm": 1.9049999999999994,
+      "points": [
+        [
+          10.668,
+          -10.16
+        ],
+        [
+          10.668,
+          -12.065
+        ]
+      ]
+    },
+    {
+      "id": "29ab4b7bb66840d8",
+      "net": "GND",
+      "layer": 2,
+      "width_mm": 0.635,
+      "length_mm": 12.065,
+      "points": [
+        [
+          10.668,
+          -12.065
+        ],
+        [
+          10.668,
+          -24.13
+        ]
+      ]
+    },
+    {
+      "id": "052166e173a9ef31",
+      "net": "GND",
+      "layer": 2,
+      "width_mm": 0.635,
+      "length_mm": 1.2699999999999996,
+      "points": [
+        [
+          18.796,
+          -22.86
+        ],
+        [
+          18.796,
+          -24.13
+        ]
+      ]
+    },
+    {
+      "id": "7086652a2ec5f93c",
+      "net": "GND",
+      "layer": 2,
+      "width_mm": 0.635,
+      "length_mm": 8.128,
+      "points": [
+        [
+          10.668,
+          -24.13
+        ],
+        [
+          18.796,
+          -24.13
+        ]
+      ]
+    },
+    {
+      "id": "a011fb0f46ed2c96",
+      "net": "GND",
+      "layer": 2,
+      "width_mm": 0.635,
+      "length_mm": 9.652000000000001,
+      "points": [
+        [
+          18.796,
+          -24.13
+        ],
+        [
+          28.448,
+          -24.13
+        ]
+      ]
+    },
+    {
+      "id": "dacc8fc56c3d319b",
+      "net": "GND",
+      "layer": 2,
+      "width_mm": 0.635,
+      "length_mm": 11.43,
+      "points": [
+        [
+          28.448,
+          -24.13
+        ],
+        [
+          28.448,
+          -12.7
+        ]
+      ]
+    },
+    {
+      "id": "173374aa47c52c4b",
+      "net": "$1N8",
+      "layer": 1,
+      "width_mm": 0.254,
+      "length_mm": 0.9347199999999987,
+      "points": [
+        [
+          17.86128,
+          -16.509999999999998
+        ],
+        [
+          18.796,
+          -16.509999999999998
+        ]
+      ]
+    },
+    {
+      "id": "a6ab61e6bb89242e",
+      "net": "$1N8",
+      "layer": 1,
+      "width_mm": 1.016,
+      "length_mm": 2.9083000000000006,
+      "points": [
+        [
+          18.796,
+          -16.509999999999998
+        ],
+        [
+          21.7043,
+          -16.509999999999998
+        ]
+      ]
+    },
+    {
+      "id": "341bfbd579f50f0c",
+      "net": "$1N8",
+      "layer": 1,
+      "width_mm": 0.381,
+      "length_mm": 0.568959999999997,
+      "points": [
+        [
+          17.21104,
+          -19.811999999999998
+        ],
+        [
+          17.779999999999998,
+          -19.811999999999998
+        ]
+      ]
+    },
+    {
+      "id": "686eac058e67998d",
+      "net": "$1N8",
+      "layer": 2,
+      "width_mm": 0.381,
+      "length_mm": 2.1552614690565957,
+      "points": [
+        [
+          17.779999999999998,
+          -19.811999999999998
+        ],
+        [
+          19.304,
+          -18.288
+        ]
+      ]
+    },
+    {
+      "id": "e891bbb710afbb11",
+      "net": "$1N8",
+      "layer": 2,
+      "width_mm": 0.381,
+      "length_mm": 1.7780000000000022,
+      "points": [
+        [
+          19.304,
+          -18.288
+        ],
+        [
+          19.304,
+          -16.509999999999998
+        ]
+      ]
+    },
+    {
+      "id": "260cf7fc3f34f493",
+      "net": "$1N9",
+      "layer": 1,
+      "width_mm": 0.254,
+      "length_mm": 1.4452599999999993,
+      "points": [
+        [
+          15.161259999999999,
+          -17.45996
+        ],
+        [
+          13.716,
+          -17.45996
+        ]
+      ]
+    },
+    {
+      "id": "9f81aa4c770ac4cf",
+      "net": "$1N9",
+      "layer": 1,
+      "width_mm": 0.254,
+      "length_mm": 0.5740400000000001,
+      "points": [
+        [
+          13.716,
+          -17.45996
+        ],
+        [
+          13.716,
+          -18.034
+        ]
+      ]
+    },
+    {
+      "id": "0738945bf08c0de8",
+      "net": "$1N9",
+      "layer": 1,
+      "width_mm": 0.254,
+      "length_mm": 0.25399999999999956,
+      "points": [
+        [
+          13.716,
+          -18.034
+        ],
+        [
+          13.462,
+          -18.034
+        ]
+      ]
+    },
+    {
+      "id": "9cc9628718b75630",
+      "net": "$1N9",
+      "layer": 1,
+      "width_mm": 0.254,
+      "length_mm": 1.0794999999999995,
+      "points": [
+        [
+          15.811499999999999,
+          -19.811999999999998
+        ],
+        [
+          14.732,
+          -19.811999999999998
+        ]
+      ]
+    },
+    {
+      "id": "746c0d9c239f65dc",
+      "net": "$1N9",
+      "layer": 2,
+      "width_mm": 0.254,
+      "length_mm": 1.7779999999999987,
+      "points": [
+        [
+          14.732,
+          -19.811999999999998
+        ],
+        [
+          14.732,
+          -18.034
+        ]
+      ]
+    },
+    {
+      "id": "a1264bac8bcc59bc",
+      "net": "$1N9",
+      "layer": 2,
+      "width_mm": 0.254,
+      "length_mm": 1.2699999999999996,
+      "points": [
+        [
+          14.732,
+          -18.034
+        ],
+        [
+          13.462,
+          -18.034
+        ]
+      ]
+    },
+    {
+      "id": "55079702a4d247dc",
+      "net": "3V3",
+      "layer": 1,
+      "width_mm": 0.762,
+      "length_mm": 0.8889999999999993,
+      "points": [
+        [
+          24.003,
+          -16.509999999999998
+        ],
+        [
+          24.892,
+          -16.509999999999998
+        ]
+      ]
+    },
+    {
+      "id": "7110a1bb003fbf9c",
+      "net": "3V3",
+      "layer": 1,
+      "width_mm": 0.762,
+      "length_mm": 3.8099999999999987,
+      "points": [
+        [
+          24.892,
+          -16.509999999999998
+        ],
+        [
+          24.892,
+          -12.7
+        ]
+      ]
+    },
+    {
+      "id": "ddae9609fb99b583",
+      "net": "3V3",
+      "layer": 1,
+      "width_mm": 0.762,
+      "length_mm": 0.7823199999999986,
+      "points": [
+        [
+          24.892,
+          -12.7
+        ],
+        [
+          25.674319999999998,
+          -12.7
+        ]
+      ]
+    },
+    {
+      "id": "1981b7bef679b20b",
+      "net": "3V3",
+      "layer": 1,
+      "width_mm": 0.508,
+      "length_mm": 0.00762000000000107,
+      "points": [
+        [
+          12.184379999999999,
+          -14.224
+        ],
+        [
+          12.192,
+          -14.224
+        ]
+      ]
+    },
+    {
+      "id": "49d2dc4cff110918",
+      "net": "3V3",
+      "layer": 1,
+      "width_mm": 0.508,
+      "length_mm": 0.7619999999999987,
+      "points": [
+        [
+          12.192,
+          -14.224
+        ],
+        [
+          12.192,
+          -14.985999999999999
+        ]
+      ]
+    },
+    {
+      "id": "771b73efba863f26",
+      "net": "3V3",
+      "layer": 2,
+      "width_mm": 0.508,
+      "length_mm": 6.857999999999999,
+      "points": [
+        [
+          12.192,
+          -14.985999999999999
+        ],
+        [
+          12.192,
+          -21.843999999999998
+        ]
+      ]
+    },
+    {
+      "id": "e3e9668dda1d276f",
+      "net": "3V3",
+      "layer": 2,
+      "width_mm": 0.508,
+      "length_mm": 12.7,
+      "points": [
+        [
+          12.192,
+          -21.843999999999998
+        ],
+        [
+          24.892,
+          -21.843999999999998
+        ]
+      ]
+    },
+    {
+      "id": "8cf992caed8a7133",
+      "net": "3V3",
+      "layer": 2,
+      "width_mm": 0.508,
+      "length_mm": 9.143999999999998,
+      "points": [
+        [
+          24.892,
+          -21.843999999999998
+        ],
+        [
+          24.892,
+          -12.7
+        ]
+      ]
+    },
+    {
+      "id": "1620b53db8603ce9",
+      "net": "$1N12",
+      "layer": 1,
+      "width_mm": 0.254,
+      "length_mm": 3.037840000000001,
+      "points": [
+        [
+          10.678159999999998,
+          -13.462
+        ],
+        [
+          13.716,
+          -13.462
+        ]
+      ]
+    },
+    {
+      "id": "a5b9dd3d79c24f9b",
+      "net": "$1N12",
+      "layer": 1,
+      "width_mm": 0.254,
+      "length_mm": 0.7620000000000005,
+      "points": [
+        [
+          10.678159999999998,
+          -14.224
+        ],
+        [
+          10.678159999999998,
+          -13.462
+        ]
+      ]
+    },
+    {
+      "id": "60c24970ab7d4433",
+      "net": "$1N12",
+      "layer": 1,
+      "width_mm": 0.254,
+      "length_mm": 0.7620000000000005,
+      "points": [
+        [
+          10.678159999999998,
+          -13.462
+        ],
+        [
+          10.678159999999998,
+          -12.7
+        ]
+      ]
+    },
+    {
+      "id": "4225ace57927eda0",
+      "net": "$1N12",
+      "layer": 1,
+      "width_mm": 0.254,
+      "length_mm": 2.098040000000001,
+      "points": [
+        [
+          13.716,
+          -13.462
+        ],
+        [
+          13.716,
+          -15.56004
+        ]
+      ]
+    },
+    {
+      "id": "71042be8e72dd401",
+      "net": "$1N12",
+      "layer": 1,
+      "width_mm": 0.254,
+      "length_mm": 1.4452599999999993,
+      "points": [
+        [
+          13.716,
+          -15.56004
+        ],
+        [
+          15.161259999999999,
+          -15.56004
+        ]
+      ]
+    }
+  ],
+  "vias": [
+    {
+      "id": "bfeb7de3cbecb220",
+      "net": "VIN_5V",
+      "count": 1,
+      "drill_mm": 0.508,
+      "pad_mm": 1.016,
+      "x_mm": 13.462,
+      "y_mm": -16.509999999999998
+    },
+    {
+      "id": "721cf67597202e93",
+      "net": "VIN_5V",
+      "count": 1,
+      "drill_mm": 0.508,
+      "pad_mm": 1.016,
+      "x_mm": 18.288,
+      "y_mm": -10.921999999999999
+    },
+    {
+      "id": "2ed0c1a8a79fb4cd",
+      "net": "GND",
+      "count": 1,
+      "drill_mm": 0.508,
+      "pad_mm": 1.016,
+      "x_mm": 10.668,
+      "y_mm": -10.16
+    },
+    {
+      "id": "17fecfa38c43b985",
+      "net": "GND",
+      "count": 1,
+      "drill_mm": 0.508,
+      "pad_mm": 1.016,
+      "x_mm": 18.796,
+      "y_mm": -22.86
+    },
+    {
+      "id": "a7c0f3f6839f8784",
+      "net": "GND",
+      "count": 1,
+      "drill_mm": 0.508,
+      "pad_mm": 1.016,
+      "x_mm": 28.448,
+      "y_mm": -12.7
+    },
+    {
+      "id": "fbd7b4baf3715ab6",
+      "net": "GND",
+      "count": 1,
+      "drill_mm": 0.508,
+      "pad_mm": 1.016,
+      "x_mm": 12.184379999999999,
+      "y_mm": -12.065
+    },
+    {
+      "id": "44d8425c999f0aa7",
+      "net": "$1N8",
+      "count": 1,
+      "drill_mm": 0.508,
+      "pad_mm": 1.016,
+      "x_mm": 17.779999999999998,
+      "y_mm": -19.811999999999998
+    },
+    {
+      "id": "f2673932834b83fb",
+      "net": "$1N8",
+      "count": 1,
+      "drill_mm": 0.508,
+      "pad_mm": 1.016,
+      "x_mm": 19.304,
+      "y_mm": -16.509999999999998
+    },
+    {
+      "id": "27f99ee9fdec5065",
+      "net": "$1N9",
+      "count": 1,
+      "drill_mm": 0.508,
+      "pad_mm": 1.016,
+      "x_mm": 14.732,
+      "y_mm": -19.811999999999998
+    },
+    {
+      "id": "ee51ef043f0d52a7",
+      "net": "$1N9",
+      "count": 1,
+      "drill_mm": 0.508,
+      "pad_mm": 1.016,
+      "x_mm": 13.462,
+      "y_mm": -18.034
+    },
+    {
+      "id": "419c5cd171685297",
+      "net": "3V3",
+      "count": 1,
+      "drill_mm": 0.508,
+      "pad_mm": 1.016,
+      "x_mm": 12.192,
+      "y_mm": -14.985999999999999
+    },
+    {
+      "id": "be513b2148e7c819",
+      "net": "3V3",
+      "count": 1,
+      "drill_mm": 0.508,
+      "pad_mm": 1.016,
+      "x_mm": 24.892,
+      "y_mm": -12.7
+    }
+  ],
+  "requirements": [],
+  "provenance": {
+    "capturedAt": "2026-12-28T15:25:20.117547+00:00",
+    "tool": "lceda-pro",
+    "cliExecutable": "D:\\lceda-pro\\lceda-pro.EXE",
+    "doctor": {
+      "endpoint": "JLCEDAPro2f760989",
+      "connected": true,
+      "bridgeVersion": "4.1.128.eafc08c8",
+      "versionMatch": true,
+      "resultChannel": true
+    },
+    "sessionId": "b53e39ec-eceb-4c47-b618-8ce07cc8b0cf",
+    "projectUuid": "291ca442d31d84efb483f72fc0ab7ec921e42659817d327ba8e281961e19a4b3",
+    "projectDirectory": "D:\\Document\\work\\嘉立创ai热身赛\\examples\\eprj3\\power-review-buck-board",
+    "projectTreeSha256": "6950ec90a71b17dd8c8749bc4c44bdbce4ce69c71d81e3daec03e6f5f128f314",
+    "drc": {
+      "passed": true
+    },
+    "bomCsvPresent": true,
+    "physicalTrackCount": 46,
+    "physicalTracks": [
+      {
+        "id": "64b8f0416de9b1cf",
+        "net": "VIN_5V",
+        "layer": 1,
+        "width_mm": 0.762,
+        "length_mm": 0.7772399999999999,
+        "points": [
+          [
+            7.88924,
+            -10.16
+          ],
+          [
+            7.112,
+            -10.16
+          ]
+        ]
+      },
+      {
+        "id": "4e70e3d0eb7b652f",
+        "net": "VIN_5V",
+        "layer": 1,
+        "width_mm": 0.762,
+        "length_mm": 1.7780000000000005,
+        "points": [
+          [
+            7.112,
+            -10.16
+          ],
+          [
+            7.112,
+            -8.382
+          ]
+        ]
+      },
+      {
+        "id": "abf2ece204c67db6",
+        "net": "VIN_5V",
+        "layer": 1,
+        "width_mm": 0.762,
+        "length_mm": 11.176,
+        "points": [
+          [
+            7.112,
+            -8.382
+          ],
+          [
+            18.288,
+            -8.382
+          ]
+        ]
+      },
+      {
+        "id": "2a029df1468e2a76",
+        "net": "VIN_5V",
+        "layer": 1,
+        "width_mm": 0.762,
+        "length_mm": 6.35,
+        "points": [
+          [
+            18.288,
+            -8.382
+          ],
+          [
+            18.288,
+            -14.732
+          ]
+        ]
+      },
+      {
+        "id": "0638f3edee50a03d",
+        "net": "VIN_5V",
+        "layer": 1,
+        "width_mm": 0.762,
+        "length_mm": 0.42671999999999954,
+        "points": [
+          [
+            18.288,
+            -14.732
+          ],
+          [
+            17.86128,
+            -14.732
+          ]
+        ]
+      },
+      {
+        "id": "ee25be788e4d8a45",
+        "net": "VIN_5V",
+        "layer": 1,
+        "width_mm": 0.762,
+        "length_mm": 0.8280400000000014,
+        "points": [
+          [
+            17.86128,
+            -14.732
+          ],
+          [
+            17.86128,
+            -15.56004
+          ]
+        ]
+      },
+      {
+        "id": "80db46f8aeed3c9c",
+        "net": "VIN_5V",
+        "layer": 1,
+        "width_mm": 0.254,
+        "length_mm": 1.6992599999999989,
+        "points": [
+          [
+            15.161259999999999,
+            -16.509999999999998
+          ],
+          [
+            13.462,
+            -16.509999999999998
+          ]
+        ]
+      },
+      {
+        "id": "e03269a202002fdb",
+        "net": "VIN_5V",
+        "layer": 2,
+        "width_mm": 0.254,
+        "length_mm": 6.857999999999999,
+        "points": [
+          [
+            13.462,
+            -16.509999999999998
+          ],
+          [
+            13.462,
+            -9.652
+          ]
+        ]
+      },
+      {
+        "id": "c041667702632f35",
+        "net": "VIN_5V",
+        "layer": 2,
+        "width_mm": 0.254,
+        "length_mm": 4.8260000000000005,
+        "points": [
+          [
+            13.462,
+            -9.652
+          ],
+          [
+            18.288,
+            -9.652
+          ]
+        ]
+      },
+      {
+        "id": "a99ccb91554110db",
+        "net": "VIN_5V",
+        "layer": 2,
+        "width_mm": 0.254,
+        "length_mm": 1.2699999999999996,
+        "points": [
+          [
+            18.288,
+            -9.652
+          ],
+          [
+            18.288,
+            -10.921999999999999
+          ]
+        ]
+      },
+      {
+        "id": "6bf44148ffa0a44b",
+        "net": "GND",
+        "layer": 1,
+        "width_mm": 0.508,
+        "length_mm": 0.7772400000000008,
+        "points": [
+          [
+            9.890759999999998,
+            -10.16
+          ],
+          [
+            10.668,
+            -10.16
+          ]
+        ]
+      },
+      {
+        "id": "5ddd45d0da5af5c8",
+        "net": "GND",
+        "layer": 1,
+        "width_mm": 0.381,
+        "length_mm": 0.9347199999999987,
+        "points": [
+          [
+            17.86128,
+            -17.45996
+          ],
+          [
+            18.796,
+            -17.45996
+          ]
+        ]
+      },
+      {
+        "id": "a6c30ce0ae2df7b7",
+        "net": "GND",
+        "layer": 1,
+        "width_mm": 0.381,
+        "length_mm": 5.400040000000001,
+        "points": [
+          [
+            18.796,
+            -17.45996
+          ],
+          [
+            18.796,
+            -22.86
+          ]
+        ]
+      },
+      {
+        "id": "c261c5b78baac746",
+        "net": "GND",
+        "layer": 1,
+        "width_mm": 0.508,
+        "length_mm": 0.7721600000000031,
+        "points": [
+          [
+            27.675839999999997,
+            -12.7
+          ],
+          [
+            28.448,
+            -12.7
+          ]
+        ]
+      },
+      {
+        "id": "3aa6ed917f0f4aa9",
+        "net": "GND",
+        "layer": 1,
+        "width_mm": 0.381,
+        "length_mm": 0.6349999999999998,
+        "points": [
+          [
+            12.184379999999999,
+            -12.7
+          ],
+          [
+            12.184379999999999,
+            -12.065
+          ]
+        ]
+      },
+      {
+        "id": "c6e12c2dab14cc10",
+        "net": "GND",
+        "layer": 2,
+        "width_mm": 0.508,
+        "length_mm": 1.5163799999999998,
+        "points": [
+          [
+            12.184379999999999,
+            -12.065
+          ],
+          [
+            10.668,
+            -12.065
+          ]
+        ]
+      },
+      {
+        "id": "4cd375ee4622eefd",
+        "net": "GND",
+        "layer": 2,
+        "width_mm": 0.635,
+        "length_mm": 1.9049999999999994,
+        "points": [
+          [
+            10.668,
+            -10.16
+          ],
+          [
+            10.668,
+            -12.065
+          ]
+        ]
+      },
+      {
+        "id": "29ab4b7bb66840d8",
+        "net": "GND",
+        "layer": 2,
+        "width_mm": 0.635,
+        "length_mm": 12.065,
+        "points": [
+          [
+            10.668,
+            -12.065
+          ],
+          [
+            10.668,
+            -24.13
+          ]
+        ]
+      },
+      {
+        "id": "052166e173a9ef31",
+        "net": "GND",
+        "layer": 2,
+        "width_mm": 0.635,
+        "length_mm": 1.2699999999999996,
+        "points": [
+          [
+            18.796,
+            -22.86
+          ],
+          [
+            18.796,
+            -24.13
+          ]
+        ]
+      },
+      {
+        "id": "7086652a2ec5f93c",
+        "net": "GND",
+        "layer": 2,
+        "width_mm": 0.635,
+        "length_mm": 8.128,
+        "points": [
+          [
+            10.668,
+            -24.13
+          ],
+          [
+            18.796,
+            -24.13
+          ]
+        ]
+      },
+      {
+        "id": "a011fb0f46ed2c96",
+        "net": "GND",
+        "layer": 2,
+        "width_mm": 0.635,
+        "length_mm": 9.652000000000001,
+        "points": [
+          [
+            18.796,
+            -24.13
+          ],
+          [
+            28.448,
+            -24.13
+          ]
+        ]
+      },
+      {
+        "id": "dacc8fc56c3d319b",
+        "net": "GND",
+        "layer": 2,
+        "width_mm": 0.635,
+        "length_mm": 11.43,
+        "points": [
+          [
+            28.448,
+            -24.13
+          ],
+          [
+            28.448,
+            -12.7
+          ]
+        ]
+      },
+      {
+        "id": "173374aa47c52c4b",
+        "net": "$1N8",
+        "layer": 1,
+        "width_mm": 0.254,
+        "length_mm": 0.9347199999999987,
+        "points": [
+          [
+            17.86128,
+            -16.509999999999998
+          ],
+          [
+            18.796,
+            -16.509999999999998
+          ]
+        ]
+      },
+      {
+        "id": "a6ab61e6bb89242e",
+        "net": "$1N8",
+        "layer": 1,
+        "width_mm": 1.016,
+        "length_mm": 2.9083000000000006,
+        "points": [
+          [
+            18.796,
+            -16.509999999999998
+          ],
+          [
+            21.7043,
+            -16.509999999999998
+          ]
+        ]
+      },
+      {
+        "id": "341bfbd579f50f0c",
+        "net": "$1N8",
+        "layer": 1,
+        "width_mm": 0.381,
+        "length_mm": 0.568959999999997,
+        "points": [
+          [
+            17.21104,
+            -19.811999999999998
+          ],
+          [
+            17.779999999999998,
+            -19.811999999999998
+          ]
+        ]
+      },
+      {
+        "id": "686eac058e67998d",
+        "net": "$1N8",
+        "layer": 2,
+        "width_mm": 0.381,
+        "length_mm": 2.1552614690565957,
+        "points": [
+          [
+            17.779999999999998,
+            -19.811999999999998
+          ],
+          [
+            19.304,
+            -18.288
+          ]
+        ]
+      },
+      {
+        "id": "e891bbb710afbb11",
+        "net": "$1N8",
+        "layer": 2,
+        "width_mm": 0.381,
+        "length_mm": 1.7780000000000022,
+        "points": [
+          [
+            19.304,
+            -18.288
+          ],
+          [
+            19.304,
+            -16.509999999999998
+          ]
+        ]
+      },
+      {
+        "id": "260cf7fc3f34f493",
+        "net": "$1N9",
+        "layer": 1,
+        "width_mm": 0.254,
+        "length_mm": 1.4452599999999993,
+        "points": [
+          [
+            15.161259999999999,
+            -17.45996
+          ],
+          [
+            13.716,
+            -17.45996
+          ]
+        ]
+      },
+      {
+        "id": "9f81aa4c770ac4cf",
+        "net": "$1N9",
+        "layer": 1,
+        "width_mm": 0.254,
+        "length_mm": 0.5740400000000001,
+        "points": [
+          [
+            13.716,
+            -17.45996
+          ],
+          [
+            13.716,
+            -18.034
+          ]
+        ]
+      },
+      {
+        "id": "0738945bf08c0de8",
+        "net": "$1N9",
+        "layer": 1,
+        "width_mm": 0.254,
+        "length_mm": 0.25399999999999956,
+        "points": [
+          [
+            13.716,
+            -18.034
+          ],
+          [
+            13.462,
+            -18.034
+          ]
+        ]
+      },
+      {
+        "id": "9cc9628718b75630",
+        "net": "$1N9",
+        "layer": 1,
+        "width_mm": 0.254,
+        "length_mm": 1.0794999999999995,
+        "points": [
+          [
+            15.811499999999999,
+            -19.811999999999998
+          ],
+          [
+            14.732,
+            -19.811999999999998
+          ]
+        ]
+      },
+      {
+        "id": "746c0d9c239f65dc",
+        "net": "$1N9",
+        "layer": 2,
+        "width_mm": 0.254,
+        "length_mm": 1.7779999999999987,
+        "points": [
+          [
+            14.732,
+            -19.811999999999998
+          ],
+          [
+            14.732,
+            -18.034
+          ]
+        ]
+      },
+      {
+        "id": "a1264bac8bcc59bc",
+        "net": "$1N9",
+        "layer": 2,
+        "width_mm": 0.254,
+        "length_mm": 1.2699999999999996,
+        "points": [
+          [
+            14.732,
+            -18.034
+          ],
+          [
+            13.462,
+            -18.034
+          ]
+        ]
+      },
+      {
+        "id": "55079702a4d247dc",
+        "net": "3V3",
+        "layer": 1,
+        "width_mm": 0.762,
+        "length_mm": 0.8889999999999993,
+        "points": [
+          [
+            24.003,
+            -16.509999999999998
+          ],
+          [
+            24.892,
+            -16.509999999999998
+          ]
+        ]
+      },
+      {
+        "id": "7110a1bb003fbf9c",
+        "net": "3V3",
+        "layer": 1,
+        "width_mm": 0.762,
+        "length_mm": 3.8099999999999987,
+        "points": [
+          [
+            24.892,
+            -16.509999999999998
+          ],
+          [
+            24.892,
+            -12.7
+          ]
+        ]
+      },
+      {
+        "id": "ddae9609fb99b583",
+        "net": "3V3",
+        "layer": 1,
+        "width_mm": 0.762,
+        "length_mm": 0.7823199999999986,
+        "points": [
+          [
+            24.892,
+            -12.7
+          ],
+          [
+            25.674319999999998,
+            -12.7
+          ]
+        ]
+      },
+      {
+        "id": "1981b7bef679b20b",
+        "net": "3V3",
+        "layer": 1,
+        "width_mm": 0.508,
+        "length_mm": 0.00762000000000107,
+        "points": [
+          [
+            12.184379999999999,
+            -14.224
+          ],
+          [
+            12.192,
+            -14.224
+          ]
+        ]
+      },
+      {
+        "id": "49d2dc4cff110918",
+        "net": "3V3",
+        "layer": 1,
+        "width_mm": 0.508,
+        "length_mm": 0.7619999999999987,
+        "points": [
+          [
+            12.192,
+            -14.224
+          ],
+          [
+            12.192,
+            -14.985999999999999
+          ]
+        ]
+      },
+      {
+        "id": "771b73efba863f26",
+        "net": "3V3",
+        "layer": 2,
+        "width_mm": 0.508,
+        "length_mm": 6.857999999999999,
+        "points": [
+          [
+            12.192,
+            -14.985999999999999
+          ],
+          [
+            12.192,
+            -21.843999999999998
+          ]
+        ]
+      },
+      {
+        "id": "e3e9668dda1d276f",
+        "net": "3V3",
+        "layer": 2,
+        "width_mm": 0.508,
+        "length_mm": 12.7,
+        "points": [
+          [
+            12.192,
+            -21.843999999999998
+          ],
+          [
+            24.892,
+            -21.843999999999998
+          ]
+        ]
+      },
+      {
+        "id": "8cf992caed8a7133",
+        "net": "3V3",
+        "layer": 2,
+        "width_mm": 0.508,
+        "length_mm": 9.143999999999998,
+        "points": [
+          [
+            24.892,
+            -21.843999999999998
+          ],
+          [
+            24.892,
+            -12.7
+          ]
+        ]
+      },
+      {
+        "id": "1620b53db8603ce9",
+        "net": "$1N12",
+        "layer": 1,
+        "width_mm": 0.254,
+        "length_mm": 3.037840000000001,
+        "points": [
+          [
+            10.678159999999998,
+            -13.462
+          ],
+          [
+            13.716,
+            -13.462
+          ]
+        ]
+      },
+      {
+        "id": "a5b9dd3d79c24f9b",
+        "net": "$1N12",
+        "layer": 1,
+        "width_mm": 0.254,
+        "length_mm": 0.7620000000000005,
+        "points": [
+          [
+            10.678159999999998,
+            -14.224
+          ],
+          [
+            10.678159999999998,
+            -13.462
+          ]
+        ]
+      },
+      {
+        "id": "60c24970ab7d4433",
+        "net": "$1N12",
+        "layer": 1,
+        "width_mm": 0.254,
+        "length_mm": 0.7620000000000005,
+        "points": [
+          [
+            10.678159999999998,
+            -13.462
+          ],
+          [
+            10.678159999999998,
+            -12.7
+          ]
+        ]
+      },
+      {
+        "id": "4225ace57927eda0",
+        "net": "$1N12",
+        "layer": 1,
+        "width_mm": 0.254,
+        "length_mm": 2.098040000000001,
+        "points": [
+          [
+            13.716,
+            -13.462
+          ],
+          [
+            13.716,
+            -15.56004
+          ]
+        ]
+      },
+      {
+        "id": "71042be8e72dd401",
+        "net": "$1N12",
+        "layer": 1,
+        "width_mm": 0.254,
+        "length_mm": 1.4452599999999993,
+        "points": [
+          [
+            13.716,
+            -15.56004
+          ],
+          [
+            15.161259999999999,
+            -15.56004
+          ]
+        ]
+      }
+    ],
+    "pcbComponents": [
+      {
+        "id": "de5391a472c44c20",
+        "designator": "CBOOT1",
+        "xMil": 650.02,
+        "yMil": -780.0074,
+        "rotation": 0,
+        "layer": 1,
+        "pads": [
+          {
+            "net": "$1N8",
+            "xMil": 677.6,
+            "yMil": -780
+          },
+          {
+            "net": "$1N9",
+            "xMil": 622.5,
+            "yMil": -780
+          }
+        ]
+      },
+      {
+        "id": "c31d971f7eef76b1",
+        "designator": "CIN1",
+        "xMil": 350.007,
+        "yMil": -400,
+        "rotation": 0,
+        "layer": 1,
+        "pads": [
+          {
+            "net": "GND",
+            "xMil": 389.4,
+            "yMil": -400
+          },
+          {
+            "net": "VIN_5V",
+            "xMil": 310.6,
+            "yMil": -400
+          }
+        ]
+      },
+      {
+        "id": "30538862fedcc5ef",
+        "designator": "COUT1",
+        "xMil": 1050.191,
+        "yMil": -500,
+        "rotation": 0,
+        "layer": 1,
+        "pads": [
+          {
+            "net": "GND",
+            "xMil": 1089.6,
+            "yMil": -500
+          },
+          {
+            "net": "3V3",
+            "xMil": 1010.8,
+            "yMil": -500
+          }
+        ]
+      },
+      {
+        "id": "877445d135dc26bc",
+        "designator": "L1",
+        "xMil": 899.7339999999999,
+        "yMil": -649.9754,
+        "rotation": 0,
+        "layer": 1,
+        "pads": [
+          {
+            "net": "3V3",
+            "xMil": 945,
+            "yMil": -650
+          },
+          {
+            "net": "$1N8",
+            "xMil": 854.5,
+            "yMil": -650
+          }
+        ]
+      },
+      {
+        "id": "a31ca073414d86ba",
+        "designator": "R1",
+        "xMil": 450.053,
+        "yMil": -560.0124,
+        "rotation": 0,
+        "layer": 1,
+        "pads": [
+          {
+            "net": "3V3",
+            "xMil": 479.7,
+            "yMil": -560
+          },
+          {
+            "net": "$1N12",
+            "xMil": 420.4,
+            "yMil": -560
+          }
+        ]
+      },
+      {
+        "id": "3aaf76f5d59e6bf6",
+        "designator": "R2",
+        "xMil": 450.053,
+        "yMil": -500.0134,
+        "rotation": 0,
+        "layer": 1,
+        "pads": [
+          {
+            "net": "GND",
+            "xMil": 479.7,
+            "yMil": -500
+          },
+          {
+            "net": "$1N12",
+            "xMil": 420.4,
+            "yMil": -500
+          }
+        ]
+      },
+      {
+        "id": "43caa8987eb936c5",
+        "designator": "U1",
+        "xMil": 650.05,
+        "yMil": -650,
+        "rotation": 0,
+        "layer": 1,
+        "pads": [
+          {
+            "net": "VIN_5V",
+            "xMil": 703.2,
+            "yMil": -612.6
+          },
+          {
+            "net": "$1N8",
+            "xMil": 703.2,
+            "yMil": -650
+          },
+          {
+            "net": "GND",
+            "xMil": 703.2,
+            "yMil": -687.4
+          },
+          {
+            "net": "$1N9",
+            "xMil": 596.9,
+            "yMil": -687.4
+          },
+          {
+            "net": "VIN_5V",
+            "xMil": 596.9,
+            "yMil": -650
+          },
+          {
+            "net": "$1N12",
+            "xMil": 596.9,
+            "yMil": -612.6
+          }
+        ]
+      }
+    ]
+  }
+}

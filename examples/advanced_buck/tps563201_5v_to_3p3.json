@@ -1,0 +1,132 @@
+{
+  "project": {
+    "name": "tps563201-5v-to-3p3",
+    "stage": "both",
+    "note": "构造的同步 Buck 最坏工况和物理布局回归夹具；器件常数来自 TI SLVSD90B Rev. B 证据卡。"
+  },
+  "environment": {
+    "ambient_c": 25
+  },
+  "fabrication": {
+    "min_trace_width_mm": 0.127,
+    "copper_thickness_mm": 0.035
+  },
+  "nets": [
+    {"name": "VIN_5V", "voltage_min_v": 4.5, "voltage_nominal_v": 5.0, "voltage_max_v": 5.5},
+    {"name": "3V3", "voltage_nominal_v": 3.3}
+  ],
+  "components": [
+    {
+      "ref": "U1",
+      "kind": "buck",
+      "value": "TPS563201DDCR",
+      "manufacturer_part": "TPS563201DDCR",
+      "evidence_card_id": "ti_tps563201_slvsd90b_revb",
+      "nets": {"vin": "VIN_5V", "vout": "3V3", "sw": "SW", "gnd": "GND"},
+      "params": {
+        "output_current_a": 2.0,
+        "output_voltage_tolerance": 0.05,
+        "required_saturation_margin": 0.1,
+        "mosfet_tempco_per_c": 0.004,
+        "switching_loss_w": 0.06,
+        "max_output_ripple_v": 0.05,
+        "max_voltage_derating_ratio": 0.8,
+        "feedback": {
+          "top_ohm": 33200,
+          "bottom_ohm": 10000,
+          "resistor_tolerance": 0.01
+        },
+        "inductor": {
+          "inductance_h": 2.2e-6,
+          "dcr_ohm": 0.02,
+          "core_loss_w": 0.03,
+          "saturation_current_a": 5.0,
+          "rated_rms_current_a": 4.0
+        },
+        "output_capacitors": [
+          {
+            "count": 4,
+            "effective_capacitance_f": 15e-6,
+            "rated_voltage_v": 10,
+            "esr_ohm": 0.006,
+            "ripple_current_rms_a": 2.5
+          }
+        ],
+        "input_capacitors": [
+          {
+            "count": 2,
+            "effective_capacitance_f": 6e-6,
+            "rated_voltage_v": 16,
+            "esr_ohm": 0.005,
+            "ripple_current_rms_a": 3.0
+          }
+        ],
+        "layout": {
+          "input_cap_refs": ["CIN1", "CIN2"],
+          "output_cap_refs": ["COUT1", "COUT2"],
+          "max_input_cap_distance_mm": 4.0,
+          "max_output_cap_distance_mm": 10.0,
+          "switch_net": "SW",
+          "feedback_net": "VFB",
+          "max_switch_copper_area_mm2": 2.0,
+          "max_feedback_trace_length_mm": 6.0,
+          "min_feedback_to_switch_clearance_mm": 1.5,
+          "return_paths": [
+            {
+              "name": "U1-to-CIN1-GND",
+              "net": "GND",
+              "start_mm": [0, 0],
+              "end_mm": [8, 0],
+              "min_width_mm": 0.8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "ref": "F1",
+      "kind": "fuse",
+      "params": {
+        "normal_current_a": 2.2,
+        "hold_current_a": 3.0,
+        "fault_current_min_a": 7.0,
+        "trip_current_max_a": 6.0,
+        "max_voltage_v": 5.5,
+        "rated_voltage_v": 24.0,
+        "current_derating_ratio": 0.8
+      }
+    }
+  ],
+  "pcb": {
+    "placements": [
+      {"ref": "U1", "x_mm": 13.2, "y_mm": -7.6},
+      {"ref": "CIN1", "x_mm": 11.0, "y_mm": -5.2},
+      {"ref": "CIN2", "x_mm": 11.0, "y_mm": -10.0},
+      {"ref": "COUT1", "x_mm": 20.0, "y_mm": -7.6},
+      {"ref": "COUT2", "x_mm": 19.0, "y_mm": -5.0}
+    ]
+  },
+  "traces": [
+    {
+      "id": "SW1",
+      "net": "SW",
+      "layer": 1,
+      "width_mm": 0.6,
+      "points": [[6, 0], [8, 0]]
+    },
+    {
+      "id": "FB1",
+      "net": "VFB",
+      "layer": 1,
+      "width_mm": 0.2,
+      "points": [[10, 5], [15, 5]]
+    },
+    {
+      "id": "GND-RET",
+      "net": "GND",
+      "layer": 1,
+      "width_mm": 1.0,
+      "points": [[0, 0], [4, 0], [8, 0]]
+    }
+  ]
+}

@@ -1,11 +1,11 @@
 {
-  "name": "Power Review Real Board",
+  "name": "Power Review Buck Board",
   "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
   "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
-  "created_at": "2026-12-28 19:22:50",
-  "updated_at": "2026-12-28 19:22:50",
+  "created_at": "2026-12-28 22:40:19",
+  "updated_at": "2026-12-28 22:40:19",
   "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
-  "content": "LCEDA Power Review Skill competition-created verification board",
+  "content": "Competition-created TPS563201 synchronous buck verification board",
   "archive": false,
   "cbb_project": 0,
   "thumb": "",
@@ -13,53 +13,53 @@
   "g_ticket": 1,
   "boards": [],
   "block_symbol_attrs_groups": {},
-  "default_sheet": "6250162c664e4e86",
+  "default_sheet": "12745e1253b3270c",
   "branch_uuid": "",
   "pcb_count": 0,
   "format": "folder",
   "profile": {
     "boards": {
-      "252bf544aeb85b87": {
-        "uuid": "252bf544aeb85b87",
+      "742292776c8bba1a": {
+        "uuid": "742292776c8bba1a",
         "title": "Board1",
         "zIndex": 1
       }
     },
     "schematics": {
-      "6ac8c19fc8db799b": {
-        "uuid": "6ac8c19fc8db799b",
+      "2d107aa0216d96df": {
+        "uuid": "2d107aa0216d96df",
         "name": "Schematic1",
-        "board": "252bf544aeb85b87",
+        "board": "742292776c8bba1a",
         "source": "",
-        "version": "1798458439817",
-        "updateTime": 1798458439817
+        "version": "1798471833185",
+        "updateTime": 1798471833185
       }
     },
     "sheets": {
-      "9795365b94ce9b78": {
-        "uuid": "9795365b94ce9b78",
+      "f1d4c475f409bd0e": {
+        "uuid": "f1d4c475f409bd0e",
         "title": "P1",
-        "schematic_uuid": "6ac8c19fc8db799b",
+        "schematic_uuid": "2d107aa0216d96df",
         "zIndex": 1,
         "source": "",
-        "version": "1798458439817",
-        "updateTime": 1798458439817
+        "version": "1798471833185",
+        "updateTime": 1798471833185
       }
     },
     "pcbs": {
-      "3ae023e9f7266747": {
-        "uuid": "3ae023e9f7266747",
+      "c34343bec22398dc": {
+        "uuid": "c34343bec22398dc",
         "title": "PCB1",
-        "board": "252bf544aeb85b87",
+        "board": "742292776c8bba1a",
         "parent_uuid": "",
         "source": "",
-        "version": "1798459693847",
-        "updateTime": 1798459693847
+        "version": "1798471837948",
+        "updateTime": 1798471837948
       }
     },
     "panels": {
-      "21341cc0ee1eea48": {
-        "uuid": "21341cc0ee1eea48",
+      "d7e12ac42928d48b": {
+        "uuid": "d7e12ac42928d48b",
         "title": "Panel1",
         "zIndex": null
       }
@@ -72,7 +72,7 @@
     "simulations": {}
   },
   "config": {
-    "defaultSheet": "6250162c664e4e86",
+    "defaultSheet": "12745e1253b3270c",
     "settings": {
       "UNIVERSAL": {
         "dataType": "UNIVERSAL",

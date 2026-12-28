@@ -43,7 +43,7 @@
 
 画面依次出现：
 
-- AMS1117 压差、功耗和结温；
+- TPS563201 Buck 的反馈最坏容差、损耗和自热结温；
 - 电感峰值/有效值电流；
 - 走线压降和过孔组载流；
 - 未知参数不能默认为通过。
@@ -67,7 +67,7 @@
 画面必须来自仓库实际命令或由真实终端输出排版，不要手写与程序不一致的结果。
 
 1. 正常 5V→3.3V 案例：显示通过计数和退出码。
-2. AMS1117 过载案例：显示电流、压差、结温失败和建议。
+2. TPS563201 Buck 深度案例：显示证据卡来源、纹波/损耗/结温与布局约束。
 3. 铜/过孔案例：显示压降、载流、线宽、间距、焊环、板边失败。
 
 建议先录取：
@@ -75,11 +75,11 @@
 ```powershell
 $env:PYTHONPATH = "src"
 python -m lceda_power_review audit examples/cases/case1_normal_5v_to_3v3.json
-python -m lceda_power_review audit examples/cases/case2_ams1117_overload.json
+python -m lceda_power_review audit examples/advanced_buck/tps563201_5v_to_3p3.json
 python -m lceda_power_review audit examples/cases/case3_copper_via_underrated.json
 ```
 
-当前基础版的真实回归数字是 28 项测试通过。最终版如测试数量或输出变化，必须重新运行并更新旁白，不能沿用旧数字。
+当前 0.3.0 的真实回归数字是 51 项测试通过。最终版如测试数量或输出变化，必须重新运行并更新旁白，不能沿用旧数字。
 
 ### 55–68 秒：七个基础方向
 

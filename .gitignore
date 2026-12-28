@@ -17,6 +17,7 @@ Thumbs.db
 # Local runs and generated review evidence
 .power-review/
 reports/local/
+/work/
 *.log
 
 # Local environment and secrets

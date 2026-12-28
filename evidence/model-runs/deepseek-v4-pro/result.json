@@ -1,5 +1,5 @@
 {
-  "skill_sha256": "90b86d5e25db437561977b065346602f13673cba9e837dbf8249548fb55cc1f8",
+  "skill_sha256": "6034f25bf97ef6695209a64d773f23a906617e6f572c6a04c909872729a9cc41",
   "runs": [
     {
       "case": "case1_normal_5v_to_3v3",
@@ -46,17 +46,27 @@
         "FAB-BOARD-EDGE-001",
         "REQ-001"
       ]
+    },
+    {
+      "case": "tps563201_5v_to_3p3",
+      "exit_code": 0,
+      "counts": {
+        "PASS": 13,
+        "FAIL": 0,
+        "UNKNOWN": 0,
+        "NOT_APPLICABLE": 20
+      },
+      "key_fail_ids": []
     }
   ],
   "tests": {
     "exit_code": 0,
     "passed": 7
   },
-  "workflow_conclusion": "SKILL 先用 power-review cli doctor 确认唯一存活的 lceda-pro 会话，再据此建立 intent.json，运行 cli audit 读取工程并对各规则做确定性数值计算，把 FAIL 转成受控修改计划，仅在用户批准后写入，最后重新读取复验并核对官方 DRC。",
-  "unknown_conclusion": "UNKNOWN 表示缺少可追溯的关键事实（电压、电流、热阻、额定值、最高结温等）而无法判定，它不是通过；退出码 2 表示证据不足，0 才表示既无 FAIL 也无 UNKNOWN。",
+  "workflow_conclusion": "0.3.0 SKILL 以页级器件证据卡（含制造商、文档号/修订、页码与章节）绑定关键器件，CLI 提取真实网表/BOM 与几何后由规则引擎从网表识别 Buck 拓扑（输入/输出/自举电容、电感、反馈上下电阻），按「确认 CLI 与工程 → 建立证据与设计意图 → 提取真实事实 → 拓扑理解 → 解释并规划修改 → 重新读取复验」的流程工作；其 Buck 深度模型覆盖输入范围/UVLO/占空比/限流、反馈分压最坏输出、电感纹波与应力、输入输出电容、损耗效率与结温，以及热环路、SW 铜面积、VFB 长度/间距与返回路径瓶颈等布局约束。",
+  "unknown_conclusion": "UNKNOWN 表示关键参数（缺数据手册出处或用户未声明的输入）无法核实，因此不等于通过；只有既无 FAIL 也无 UNKNOWN 时进程退出码才为 0。",
   "limitations": [
-    "三个案例均为 examples/cases 下的构造 JSON 夹具，只验证规则引擎，不代表对真实 .eprj3 工程的热签核。",
-    "本任务未运行 power-review cli doctor / cli audit 对真实工程的读取与写入路径，也未取得官方 PCB DRC 结果。",
-    "本任务没有调用外部模型 API 能力或 EDA 图形界面；所有数值与规则状态均来自本地命令行引擎。"
+    "四个审计输入均为仓库内置构造夹具与声明模型输入，不代表供应商保证或实际测量结果。",
+    "本任务未调用外部模型 API，也未使用 lceda-pro CLI 的 EDA 图形界面或真实 .eprj3 工程，仅运行了本地审计引擎与单元测试。"
   ]
 }

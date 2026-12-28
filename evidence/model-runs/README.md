@@ -6,20 +6,20 @@
 
 - `compatibility-prompt.txt`；
 - `schema.json`；
-- `SKILL.md`（SHA-256：`90b86d5e25db437561977b065346602f13673cba9e837dbf8249548fb55cc1f8`）；
-- 三个构造案例和真实 CLI 快照回归测试；
+- `SKILL.md` 0.3.0（SHA-256：`6034f25bf97ef6695209a64d773f23a906617e6f572c6a04c909872729a9cc41`）；
+- 三个基础案例、一个 TPS563201 同步 Buck 深度案例和真实 Buck CLI 快照回归测试；
 - 独立仓库副本，避免运行过程改变公开工作区。
 
 任务要求模型读取 Skill，实际执行命令，并根据进程退出码和 JSON 报告输出结构化结果。
 
 ## 结果对照
 
-| 模型别名 | 厂商 | 案例 1 | 案例 2 | 案例 3 | 真实证据测试 | 结论 |
-|---|---|---:|---:|---:|---:|---|
-| `deepseek-flash` | DeepSeek | exit 0；25 PASS | exit 1；4 FAIL | exit 1；7 FAIL | 7/7，exit 0 | 与确定性执行一致 |
-| `deepseek-v4-pro` | DeepSeek | exit 0；25 PASS | exit 1；4 FAIL | exit 1；7 FAIL | 7/7，exit 0 | 与确定性执行一致 |
+| 模型别名 | 厂商 | 基础案例 1 | 基础案例 2 | 基础案例 3 | TPS563201 Buck | 真实证据测试 |
+|---|---|---:|---:|---:|---:|---:|
+| `deepseek-flash` | DeepSeek | exit 0；25 PASS | exit 1；4 FAIL | exit 1；7 FAIL | exit 0；13 PASS | 7/7，exit 0 |
+| `deepseek-v4-pro` | DeepSeek | exit 0；25 PASS | exit 1；4 FAIL | exit 1；7 FAIL | exit 0；13 PASS | 7/7，exit 0 |
 
-两份结果都正确解释：`UNKNOWN` 不等于通过，`FAIL` 来自确定性规则，修改需要用户批准，构造夹具不代表真实热签核。
+两份结果都正确解释证据卡、拓扑推断、Buck 最坏工况与损耗热模型、`UNKNOWN` 和受控修改边界。构造夹具与声明模型输入不被表述为供应商保证或实测。
 
 ## 赛事厂商口径
 

@@ -1,0 +1,86 @@
+{
+  "name": "power-review-buck-board",
+  "environment": {
+    "ambient_c": 25
+  },
+  "nets": [
+    {
+      "name": "VIN_5V",
+      "voltage_min_v": 4.5,
+      "voltage_nominal_v": 5.0,
+      "voltage_max_v": 5.5
+    },
+    {
+      "name": "3V3",
+      "voltage_nominal_v": 3.3
+    },
+    {
+      "name": "GND",
+      "voltage_nominal_v": 0.0
+    }
+  ],
+  "evidence_card_ids": {
+    "U1": "ti_tps563201_slvsd90b_revb"
+  },
+  "component_params": {
+    "U1": {
+      "output_voltage_v": 3.3,
+      "output_current_a": 0.5,
+      "output_voltage_tolerance": 0.05,
+      "required_saturation_margin": 0.1,
+      "mosfet_tempco_per_c": 0.004,
+      "switching_loss_w": 0.03,
+      "max_output_ripple_v": 0.05,
+      "max_voltage_derating_ratio": 0.8,
+      "layout": {
+        "max_input_cap_distance_mm": 10.0,
+        "max_output_cap_distance_mm": 11.0,
+        "max_switch_copper_area_mm2": 5.5,
+        "max_feedback_trace_length_mm": 9.0,
+        "min_feedback_to_switch_clearance_mm": 1.0,
+        "return_paths": [
+          {
+            "name": "U1-GND-to-COUT-GND",
+            "net": "GND",
+            "start_mm": [
+              17.86128,
+              -17.45996
+            ],
+            "end_mm": [
+              27.67584,
+              -12.7
+            ],
+            "min_width_mm": 0.3
+          }
+        ]
+      }
+    },
+    "L1": {
+      "core_loss_w": 0.005
+    },
+    "CIN1": {
+      "effective_capacitance_f": 1.2e-05,
+      "esr_ohm": 0.005,
+      "ripple_current_rms_a": 2.0
+    },
+    "COUT1": {
+      "effective_capacitance_f": 1.2e-05,
+      "esr_ohm": 0.004,
+      "ripple_current_rms_a": 2.5
+    }
+  },
+  "fabrication": {
+    "copper_thickness_mm": 0.035,
+    "min_trace_width_mm": 0.127,
+    "min_clearance_mm": 0.1016,
+    "min_via_annular_ring_mm": 0.127
+  },
+  "declared_inputs": [
+    "TPS563201 的额定值、热阻、反馈基准和电流限值来自德州仪器 SLVSD90B Rev. B 证据卡。",
+    "输入/输出电容的有效容值、ESR 与纹波电流额定，以及 MOSFET 温度系数、开关损耗和磁芯损耗，是本验证工况的声明模型输入，不声称为供应商保证值。",
+    "修复记录：原始 CIN1 为 10 µF/16 V、声明有效容值 6 µF；发现低于 TI 建议后替换为 22 µF/25 V，声明有效容值 12 µF。",
+    "5 V 输入范围、0.5 A 输出、5% 输出容差、50 mV 输出纹波和布局约束是设计验证条件。",
+    "0.5 A 输出用于匹配所选 MPIT3010-2R2M-LF 的 1.2 A 饱和与 1.4 A 温升电流额定。"
+  ],
+  "requirements": []
+}

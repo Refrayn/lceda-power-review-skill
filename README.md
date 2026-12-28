@@ -12,16 +12,20 @@
 
 ## 当前状态
 
-当前 0.2.0 版本已经包含：
+当前 0.3.0 版本已经包含：
 
 - 以 `lceda-pro` 为唯一通道的真实 CLI 适配器。
 - 可直接安装和读取的 Agent Skill：`skills/lceda-power-review/SKILL.md`。
 - 从真实 `.eprj3` 提取工程信息、JLCEDA 网表、BOM、器件、焊盘、铜线、过孔和官方 PCB DRC。
 - 电源、USB、MCU 启动脚、布局、制造、规则编译和模块复用基础规则。
 - 经明确确认后修改指定网络走线宽度、重新读取、规则复算和完整 DRC。
-- 赛事期间从零创建的真实 AMS1117 电源验证板及修改前后公开证据。
+- 从真实网表推断 Buck 的输入/输出/自举电容、电感、反馈上下电阻和功率网络。
+- 页级可追溯器件证据卡，以及同步 Buck 的最坏工况、反馈容差、纹波、器件应力、损耗、效率、自结温和自热迭代。
+- 输入/输出电容有效容值、纹波电流、ESR、电压降额和温升模型。
+- 热环路距离、SW 铜面积、VFB 长度/间距和返回路径瓶颈几何验证。
+- 赛事期间从零创建的真实 TPS563201 同步 Buck 验证板；审查发现单颗 10 µF/16 V 输入电容有效容值不足，替换为 22 µF/25 V 后全部深度规则通过，官方 PCB DRC 保持 0 违规。
 
-当前真实工程缺少可靠热阻证据时仍输出 `UNKNOWN`，不会把未完成的热签核写成通过。项目视频尚未制作。
+证据卡、电容 ESR/有效容值或其他模型参数缺失时仍输出 `UNKNOWN`，不会把未完成的分析写成通过。项目视频尚未制作。
 
 本项目从赛事期间的新仓库开始建立，不迁入赛前已有项目的源码或成品。
 
@@ -36,6 +40,7 @@
 | FabPolicy | 最小线宽、同层不同网络间距、过孔焊环和器件/过孔板边净距 |
 | RuleCompiler | 把受限中英文电源/硬件约束编译为带单位、算子、阈值和所需证据的结构化规则 |
 | BlockReuse | 模块定义验证、类型化参数替换、范围校验、约束编译及实例化后重新验证标记 |
+| 深度电源 v0.3 | 同步 Buck 工作范围、反馈容差、电感纹波/峰值/RMS、输入/输出电容、导通/开关/磁芯/ESR 损耗、结温自热、限流、热环路、SW 铜面积、反馈布局和返回路径瓶颈；保护器件协调 |
 
 统一结果状态为 `PASS`、`FAIL`、`UNKNOWN`、`NOT_APPLICABLE`。退出码约定为：`0` 表示没有失败或未知项，`1` 表示存在失败项，`2` 表示存在证据不足项，`3` 表示输入或使用错误。
 
@@ -48,11 +53,12 @@ $env:PYTHONPATH = "src"
 python -m unittest discover -s tests -v
 python -m lceda_power_review audit examples/cases/case1_normal_5v_to_3v3.json
 python -m lceda_power_review audit examples/cases/case2_ams1117_overload.json --json
+python -m lceda_power_review audit examples/advanced_buck/tps563201_5v_to_3p3.json --json
 python -m lceda_power_review compile "USB D+ 与 D- 长度差不超过 3 mm" --json
 python -m lceda_power_review blocks instantiate examples/blocks/usb_protected_ldo_5v_to_3v3.json --params-json '{"load_current_a":0.25}'
 ```
 
-当前测试套件包含 **35 个自动化测试**，覆盖三组构造案例、真实 CLI 网表和 PCB 证据、真实工程修改前后回归、写入确认保护、编译器、规则和模块实例化。
+当前测试套件包含 **51 个自动化测试**，覆盖三组基础案例、TPS563201 Buck 深度模型、器件证据卡、拓扑自动推断、真实 Buck CLI 网表和 PCB 证据、输入电容修复前后回归、写入确认保护、编译器、规则和模块实例化。
 
 真实工程读取与受控写回命令：
 
@@ -60,8 +66,8 @@ python -m lceda_power_review blocks instantiate examples/blocks/usb_protected_ld
 python -m lceda_power_review cli doctor
 python -m lceda_power_review cli sessions
 python -m lceda_power_review cli audit `
-  --intent examples/eprj3/power-review-real-board.review.json `
-  --project-dir examples/eprj3/power-review-real-board `
+  --intent examples/eprj3/power-review-buck-board.review.json `
+  --project-dir examples/eprj3/power-review-buck-board `
   --json
 ```
 

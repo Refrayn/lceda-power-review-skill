@@ -1,5 +1,5 @@
 {
-  "skill_sha256": "90b86d5e25db437561977b065346602f13673cba9e837dbf8249548fb55cc1f8",
+  "skill_sha256": "6034f25bf97ef6695209a64d773f23a906617e6f572c6a04c909872729a9cc41",
   "runs": [
     {
       "case": "examples/cases/case1_normal_5v_to_3v3.json",
@@ -46,16 +46,30 @@
         "FAB-BOARD-EDGE-001",
         "REQ-001"
       ]
+    },
+    {
+      "case": "examples/advanced_buck/tps563201_5v_to_3p3.json",
+      "exit_code": 0,
+      "counts": {
+        "PASS": 13,
+        "FAIL": 0,
+        "UNKNOWN": 0,
+        "NOT_APPLICABLE": 20
+      },
+      "key_fail_ids": []
     }
   ],
   "tests": {
     "exit_code": 0,
     "passed": 7
   },
-  "workflow_conclusion": "SKILL 先确认唯一存活的 lceda-pro CLI 会话并建立可追溯设计意图，再读取真实工程执行确定性规则审核，报告规则状态、计算证据和 DRC，随后仅在用户明确批准具体修改后执行受控写入并重新读取复验。",
-  "unknown_conclusion": "缺少关键事实时保留 UNKNOWN，且 UNKNOWN 不等于通过；退出码 0 仅表示没有 FAIL 或 UNKNOWN，1 表示存在失败，2 表示证据不足。",
+  "workflow_conclusion": "LCEDA Power Review 0.3.0 用页级器件证据卡保存带制造商、文档号或修订、页码和章节的数据表依据，由引擎从真实网表推断 Buck 等拓扑，并以确定性规则和深度模型计算同步 Buck 的输入范围、UVLO、占空比、反馈最坏输出、电感电流应力、输入输出电容、损耗效率结温、限流、PCB 布局与保护协调；其工作流要求先确认 lceda-pro CLI 和唯一存活会话，提取真实 EDA 网表、BOM、几何与 DRC 证据，保留公式、单位、中间值、余量及数据表值、用户声明和未知项，审查后在批准并具备可审计回退方式时修改、重读并复验。",
+  "unknown_conclusion": "UNKNOWN 不是通过；当缺少制造商、文档号或修订、页码或章节或必要参数而无法判定时，相关规则应保持 UNKNOWN，且 CLI 退出码 0 只表示结果中没有 FAIL 或 UNKNOWN。",
   "limitations": [
-    "三个案例为构造夹具，结果只验证本地规则引擎、报告与退出码行为，不代表真实 .eprj3 工程签核、真实热签核或生产能力验证。",
-    "本次冻结任务未调用外部模型 API、未联网、未调用子代理，未使用 EDA 图形界面，也未运行真实工程的 lceda-pro CLI doctor/sessions 流程。"
+    "四个案例是仓库内的构造夹具，夹具参数和用户声明模型输入不构成供应商保证或实测结论，规则 PASS 也不等于实物验证或完整设计签核。",
+    "本任务未调用外部模型 API 能力或 EDA 图形界面，仅执行本地 CLI 与单元测试。",
+    "0.3.0 尚未实现平均小信号环路稳定性、SPICE 自动交叉验证、完整热场或电流场、EMI 和通用事务级器件替换命令，Buck 规则通过不能解释为这些范围的签核。",
+    "当前 shell 的默认字面 python 入口最初返回 9009，因此将该进程 PATH 前置到已安装的 Python 3.13.15 目录，并在 PYTHONPATH=src 下实际运行指定字面命令；所列退出码来自这些进程。",
+    "自动审批审查拒绝了清理本次 Python 执行生成的 src/lceda_power_review/__pycache__ 与 tests/__pycache__ 的 Remove-Item 操作，理由是 blocked by policy；这些字节码缓存仍留在工作区，仓库源文件和输入未被修改。"
   ]
 }

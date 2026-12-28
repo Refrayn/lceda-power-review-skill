@@ -9,8 +9,10 @@ from .compiler import (
     compile_requirement,
     evaluate_compiled_requirement,
 )
+from .advanced_rules import ADVANCED_KINDS, ADVANCED_RULES
 from .core import AuditReport, RuleResult, Status, project_name
 from .rules import BUILTIN_RULES
+from .topology import enrich_project_with_topology
 
 
 class ProjectFormatError(ValueError):
@@ -98,6 +100,7 @@ def audit_project(
     stage: str | None = None,
 ) -> AuditReport:
     validate_project(project)
+    project = enrich_project_with_topology(project)
     if stage not in {None, "schematic", "pcb"}:
         raise ProjectFormatError("stage 只能是 schematic、pcb 或省略")
     results: list[RuleResult] = []
@@ -105,6 +108,14 @@ def audit_project(
         if stage and spec.stage not in {stage, "both"}:
             continue
         results.append(spec.evaluator(project))
+    has_advanced = any(
+        item.get("kind") in ADVANCED_KINDS for item in project.get("components", [])
+    )
+    if has_advanced:
+        for spec in ADVANCED_RULES:
+            if stage and spec.stage not in {stage, "both"}:
+                continue
+            results.append(spec.evaluator(project))
     compiled_results, _ = _compile_project_requirements(project)
     results.extend(compiled_results)
     return AuditReport(project_name=project_name(project), results=results)
