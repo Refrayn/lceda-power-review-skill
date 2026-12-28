@@ -1,0 +1,61 @@
+{
+  "skill_sha256": "90b86d5e25db437561977b065346602f13673cba9e837dbf8249548fb55cc1f8",
+  "runs": [
+    {
+      "case": "examples/cases/case1_normal_5v_to_3v3.json",
+      "exit_code": 0,
+      "counts": {
+        "PASS": 25,
+        "FAIL": 0,
+        "UNKNOWN": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "key_fail_ids": []
+    },
+    {
+      "case": "examples/cases/case2_ams1117_overload.json",
+      "exit_code": 1,
+      "counts": {
+        "PASS": 0,
+        "FAIL": 4,
+        "UNKNOWN": 0,
+        "NOT_APPLICABLE": 18
+      },
+      "key_fail_ids": [
+        "PWR-LDO-CURRENT-001",
+        "PWR-LDO-DROPOUT-001",
+        "PWR-LDO-THERMAL-001",
+        "REQ-001"
+      ]
+    },
+    {
+      "case": "examples/cases/case3_copper_via_underrated.json",
+      "exit_code": 1,
+      "counts": {
+        "PASS": 0,
+        "FAIL": 7,
+        "UNKNOWN": 0,
+        "NOT_APPLICABLE": 15
+      },
+      "key_fail_ids": [
+        "PWR-TRACE-DROP-001",
+        "PWR-VIA-CURRENT-001",
+        "FAB-TRACE-WIDTH-001",
+        "FAB-CLEARANCE-001",
+        "FAB-VIA-ANNULAR-001",
+        "FAB-BOARD-EDGE-001",
+        "REQ-001"
+      ]
+    }
+  ],
+  "tests": {
+    "exit_code": 0,
+    "passed": 7
+  },
+  "workflow_conclusion": "SKILL 先确认唯一存活的 lceda-pro CLI 会话并建立可追溯设计意图，再读取真实工程执行确定性规则审核，报告规则状态、计算证据和 DRC，随后仅在用户明确批准具体修改后执行受控写入并重新读取复验。",
+  "unknown_conclusion": "缺少关键事实时保留 UNKNOWN，且 UNKNOWN 不等于通过；退出码 0 仅表示没有 FAIL 或 UNKNOWN，1 表示存在失败，2 表示证据不足。",
+  "limitations": [
+    "三个案例为构造夹具，结果只验证本地规则引擎、报告与退出码行为，不代表真实 .eprj3 工程签核、真实热签核或生产能力验证。",
+    "本次冻结任务未调用外部模型 API、未联网、未调用子代理，未使用 EDA 图形界面，也未运行真实工程的 lceda-pro CLI doctor/sessions 流程。"
+  ]
+}

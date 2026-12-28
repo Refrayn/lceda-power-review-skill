@@ -1,0 +1,62 @@
+{
+  "skill_sha256": "90b86d5e25db437561977b065346602f13673cba9e837dbf8249548fb55cc1f8",
+  "runs": [
+    {
+      "case": "case1_normal_5v_to_3v3",
+      "exit_code": 0,
+      "counts": {
+        "PASS": 25,
+        "FAIL": 0,
+        "UNKNOWN": 0,
+        "NOT_APPLICABLE": 0
+      },
+      "key_fail_ids": []
+    },
+    {
+      "case": "case2_ams1117_overload",
+      "exit_code": 1,
+      "counts": {
+        "PASS": 0,
+        "FAIL": 4,
+        "UNKNOWN": 0,
+        "NOT_APPLICABLE": 18
+      },
+      "key_fail_ids": [
+        "PWR-LDO-CURRENT-001",
+        "PWR-LDO-DROPOUT-001",
+        "PWR-LDO-THERMAL-001",
+        "REQ-001"
+      ]
+    },
+    {
+      "case": "case3_copper_via_underrated",
+      "exit_code": 1,
+      "counts": {
+        "PASS": 0,
+        "FAIL": 7,
+        "UNKNOWN": 0,
+        "NOT_APPLICABLE": 15
+      },
+      "key_fail_ids": [
+        "PWR-TRACE-DROP-001",
+        "PWR-VIA-CURRENT-001",
+        "FAB-TRACE-WIDTH-001",
+        "FAB-CLEARANCE-001",
+        "FAB-VIA-ANNULAR-001",
+        "FAB-BOARD-EDGE-001",
+        "REQ-001"
+      ]
+    }
+  ],
+  "tests": {
+    "exit_code": 0,
+    "passed": 7
+  },
+  "workflow_conclusion": "SKILL 先用 power-review cli doctor 确认唯一存活的 lceda-pro 会话，再据此建立 intent.json，运行 cli audit 读取工程并对各规则做确定性数值计算，把 FAIL 转成受控修改计划，仅在用户批准后写入，最后重新读取复验并核对官方 DRC。",
+  "unknown_conclusion": "UNKNOWN 表示缺少可追溯的关键事实（电压、电流、热阻、额定值、最高结温等）而无法判定，它不是通过；退出码 2 表示证据不足，0 才表示既无 FAIL 也无 UNKNOWN。",
+  "limitations": [
+    "三个案例均为 examples/cases 下的构造 JSON 夹具，只验证规则引擎，不代表对真实 .eprj3 工程的热签核。",
+    "本任务未运行 power-review cli doctor / cli audit 对真实工程的读取与写入路径，也未取得官方 PCB DRC 结果。",
+    "本任务没有调用外部模型 API 能力或 EDA 图形界面；所有数值与规则状态均来自本地命令行引擎。"
+  ]
+}

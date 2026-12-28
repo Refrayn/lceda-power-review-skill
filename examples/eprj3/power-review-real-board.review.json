@@ -1,0 +1,47 @@
+{
+  "name": "power-review-real-board",
+  "environment": {
+    "ambient_c": 25
+  },
+  "nets": [
+    {
+      "name": "VIN_5V",
+      "voltage_min_v": 4.75,
+      "voltage_nominal_v": 5.0,
+      "voltage_max_v": 5.5
+    },
+    {
+      "name": "3V3",
+      "voltage_min_v": 3.3,
+      "voltage_nominal_v": 3.3,
+      "voltage_max_v": 3.3
+    },
+    {
+      "name": "GND",
+      "voltage_min_v": 0.0,
+      "voltage_nominal_v": 0.0,
+      "voltage_max_v": 0.0
+    }
+  ],
+  "component_params": {
+    "U1": {
+      "load_current_a": 1.0
+    }
+  },
+  "fabrication": {
+    "copper_thickness_mm": 0.035,
+    "min_trace_width_mm": 0.127,
+    "min_via_annular_ring_mm": 0.127
+  },
+  "aggregate_traces": {
+    "VIN_5V": {
+      "current_a": 1.0,
+      "max_voltage_drop_v": 0.010
+    }
+  },
+  "notes": [
+    "VIN_5V 的 1 A 与 10 mV 压降是赛事验证场景中明确声明的设计意图，不是从器件属性推断。",
+    "U1 的额定输出电流、输出电压和压差来自嘉立创系统库器件属性。",
+    "缺少负载工况对应的可靠热阻与最高结温证据时，结温规则应保持 UNKNOWN。"
+  ]
+}

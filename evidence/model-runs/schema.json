@@ -1,0 +1,57 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "skill_sha256": {"type": "string"},
+    "runs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "case": {"type": "string"},
+          "exit_code": {"type": "integer"},
+          "counts": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "PASS": {"type": "integer"},
+              "FAIL": {"type": "integer"},
+              "UNKNOWN": {"type": "integer"},
+              "NOT_APPLICABLE": {"type": "integer"}
+            },
+            "required": ["PASS", "FAIL", "UNKNOWN", "NOT_APPLICABLE"]
+          },
+          "key_fail_ids": {
+            "type": "array",
+            "items": {"type": "string"}
+          }
+        },
+        "required": ["case", "exit_code", "counts", "key_fail_ids"]
+      }
+    },
+    "tests": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "exit_code": {"type": "integer"},
+        "passed": {"type": "integer"}
+      },
+      "required": ["exit_code", "passed"]
+    },
+    "workflow_conclusion": {"type": "string"},
+    "unknown_conclusion": {"type": "string"},
+    "limitations": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  },
+  "required": [
+    "skill_sha256",
+    "runs",
+    "tests",
+    "workflow_conclusion",
+    "unknown_conclusion",
+    "limitations"
+  ]
+}

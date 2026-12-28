@@ -6,15 +6,22 @@
 >
 > 项目形态：面向嘉立创 EDA 专业版 CLI 的电源设计审查 Agent Skill
 
-本项目正在开发一个以确定性规则为核心的电源设计审查助手。它读取设计意图和真实的嘉立创 EDA 专业版 `.eprj3` 工程，在原理图与 PCB 两个阶段检查电源路径、器件余量、功耗温升、压降载流、保护、去耦和回流，并给出有证据、可执行的改版计划。
+本项目提供一个以确定性规则为核心的电源设计审查助手。它通过嘉立创 EDA 专业版 CLI 读取设计意图和真实 `.eprj3` 工程，在原理图与 PCB 两个阶段检查电源路径、器件余量、功耗温升、压降载流、保护、去耦和回流，并给出有证据、可执行的改版计划。
 
 只有用户明确批准后，助手才通过嘉立创 EDA CLI 应用范围内的局部修改，并在修改后重新计算和运行完整检查。
 
 ## 当前状态
 
-当前已有一个**可运行的基础规则引擎**，处理由后续 EDA 适配层生成的规范化工程事实 JSON。它已经覆盖电源、USB、MCU 启动脚、布局、制造、受限自然语言规则编译和受验证模块实例化七类基础功能。
+当前 0.2.0 版本已经包含：
 
-当前里程碑尚未接入真实的嘉立创 EDA CLI 或 `.eprj3` 读取/写入，因此不能把规范化 JSON 案例结果当作真实工程签核。EDA 适配、完整项目演示和受控写回将在后续提交中完成。
+- 以 `lceda-pro` 为唯一通道的真实 CLI 适配器。
+- 可直接安装和读取的 Agent Skill：`skills/lceda-power-review/SKILL.md`。
+- 从真实 `.eprj3` 提取工程信息、JLCEDA 网表、BOM、器件、焊盘、铜线、过孔和官方 PCB DRC。
+- 电源、USB、MCU 启动脚、布局、制造、规则编译和模块复用基础规则。
+- 经明确确认后修改指定网络走线宽度、重新读取、规则复算和完整 DRC。
+- 赛事期间从零创建的真实 AMS1117 电源验证板及修改前后公开证据。
+
+当前真实工程缺少可靠热阻证据时仍输出 `UNKNOWN`，不会把未完成的热签核写成通过。项目视频尚未制作。
 
 本项目从赛事期间的新仓库开始建立，不迁入赛前已有项目的源码或成品。
 
@@ -45,7 +52,20 @@ python -m lceda_power_review compile "USB D+ 与 D- 长度差不超过 3 mm" --j
 python -m lceda_power_review blocks instantiate examples/blocks/usb_protected_ldo_5v_to_3v3.json --params-json '{"load_current_a":0.25}'
 ```
 
-当前测试套件包含 28 个自动化测试，覆盖三组案例、规则失败路径、证据不足、编译器和模块实例化。测试输入为公开构造夹具，不替代器件数据手册或真实工程验证。
+当前测试套件包含 **35 个自动化测试**，覆盖三组构造案例、真实 CLI 网表和 PCB 证据、真实工程修改前后回归、写入确认保护、编译器、规则和模块实例化。
+
+真实工程读取与受控写回命令：
+
+```powershell
+python -m lceda_power_review cli doctor
+python -m lceda_power_review cli sessions
+python -m lceda_power_review cli audit `
+  --intent examples/eprj3/power-review-real-board.review.json `
+  --project-dir examples/eprj3/power-review-real-board `
+  --json
+```
+
+真实工程修改结果、哈希和剩余限制见 [真实工程验证证据](docs/real-project-evidence.md)。
 
 ## 已确定的范围
 
@@ -68,7 +88,7 @@ python -m lceda_power_review blocks instantiate examples/blocks/usb_protected_ld
 5. **复验独立于修改。** 应用修改后重新读取工程，重新计算、运行完整 DRC，并报告修改前后的差异。
 6. **CLI 是唯一执行通道。** 连接、读取、修改和验证均通过嘉立创 EDA 专业版 CLI；无法连接或能力不足时停止相关操作。
 
-## 计划中的工作流
+## 工作流
 
 ```text
 用户需求
@@ -97,6 +117,7 @@ python -m lceda_power_review blocks instantiate examples/blocks/usb_protected_ld
 - [系统架构](docs/architecture.md)
 - [规则模型](docs/rule-model.md)
 - [基础功能与事实格式](docs/basic-features.md)
+- [真实工程验证证据](docs/real-project-evidence.md)
 - [模型兼容性边界](docs/model-compatibility.md)
 - [Remotion 视频制作简报](docs/video-brief.md)
 - [参赛提交状态](docs/submission-checklist.md)
@@ -105,5 +126,5 @@ python -m lceda_power_review blocks instantiate examples/blocks/usb_protected_ld
 
 ## 许可证
 
-许可证将在公开发布前确定。赛事要求开源交付，本项目计划使用 OSI 认可的开源许可证。
+本项目使用 [MIT License](LICENSE)。
 

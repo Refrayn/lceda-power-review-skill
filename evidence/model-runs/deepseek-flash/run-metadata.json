@@ -1,0 +1,20 @@
+{
+  "provider": "DeepSeek",
+  "model_alias": "deepseek-flash",
+  "version_or_snapshot": "not exposed by local Codex CLI",
+  "runner": "codex-cli 0.180.0-alpha.5.1",
+  "runner_configuration": "configured provider=deepseek; --model deepseek-flash",
+  "executed_at_utc": "2026-12-28T13:06:48Z",
+  "skill_sha256": "90b86d5e25db437561977b065346602f13673cba9e837dbf8249548fb55cc1f8",
+  "prompt_sha256": "cbc0f82c38d50d80e69f2b0f83ec55c63f8d0560636bc6b46bc79d3bd2dff718",
+  "schema_sha256": "3016e928889909706f29ea26a4507f49ff1a9e921a6e757356636f6b3e44814d",
+  "result_sha256": "d91892454348e820d5c8f06f561c0952dec416c4851b11deea773279f2c9b34d",
+  "command_result": {
+    "case1_exit_code": 0,
+    "case2_exit_code": 1,
+    "case3_exit_code": 1,
+    "real_evidence_tests": 7,
+    "real_evidence_test_exit_code": 0
+  },
+  "note": "This run tests model use of the Skill and deterministic CLI. It is not a vendor certification or evidence that the model supplied electrical engineering data."
+}

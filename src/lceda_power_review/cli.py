@@ -7,8 +7,10 @@ from pathlib import Path
 from typing import Any, Sequence
 
 from .blocks import BlockError, instantiate_block, load_block
+from .cli_adapter import CliAdapterError, LcedaCli
 from .compiler import CompileError, compile_requirement
 from .engine import ProjectFormatError, audit_project, load_project
+from .normalize import normalize_snapshot
 
 
 def _json_dump(payload: Any) -> None:
@@ -73,6 +75,43 @@ def _build_parser() -> argparse.ArgumentParser:
         help="参数 JSON 字符串或 JSON 文件路径",
     )
     instantiate.add_argument("--output", "-o", help="写入实例化结果 JSON")
+
+    live = subparsers.add_parser(
+        "cli", help="通过官方 lceda-pro CLI 读取或受控修改真实工程"
+    )
+    live_commands = live.add_subparsers(dest="cli_command", required=True)
+    live_commands.add_parser("doctor", help="检查 CLI 与编辑器连接")
+    live_commands.add_parser("sessions", help="列出存活编辑器会话")
+
+    probe = live_commands.add_parser(
+        "probe", help="提取真实工程、网表、BOM、PCB 与 DRC 证据"
+    )
+    probe.add_argument("--session", help="存活会话 ID；仅一个会话时可省略")
+    probe.add_argument("--project-dir", help="本地 .eprj3 目录，用于树哈希")
+    probe.add_argument("--output", "-o", help="保存原始证据 JSON")
+
+    live_audit = live_commands.add_parser(
+        "audit", help="读取真实工程并按设计意图运行规则"
+    )
+    live_audit.add_argument("--intent", required=True, help="设计意图补充 JSON")
+    live_audit.add_argument("--session", help="存活会话 ID")
+    live_audit.add_argument("--project-dir", help="本地 .eprj3 目录")
+    live_audit.add_argument("--json", action="store_true", help="输出审计 JSON")
+    live_audit.add_argument("--normalized-output", help="保存归一化事实 JSON")
+    live_audit.add_argument("--snapshot-output", help="保存 CLI 原始证据 JSON")
+
+    apply_width = live_commands.add_parser(
+        "apply-width", help="经用户确认后修改某一网络的全部铜线宽度并运行 DRC"
+    )
+    apply_width.add_argument("--session", help="存活会话 ID")
+    apply_width.add_argument("--net", required=True)
+    apply_width.add_argument("--width-mil", required=True, type=float)
+    apply_width.add_argument(
+        "--confirm",
+        action="store_true",
+        help="确认已获得用户对这次具体修改的批准",
+    )
+    apply_width.add_argument("--json", action="store_true")
     return parser
 
 
@@ -125,8 +164,72 @@ def main(argv: Sequence[str] | None = None) -> int:
                 else:
                     print(rendered)
                 return 0
+
+        if args.command == "cli":
+            cli = LcedaCli()
+            if args.cli_command == "doctor":
+                _json_dump(cli.doctor())
+                return 0
+            if args.cli_command == "sessions":
+                _json_dump(cli.sessions())
+                return 0
+            session = cli.select_session(args.session)
+            if args.cli_command == "probe":
+                snapshot = cli.probe_project(
+                    session, project_dir=args.project_dir
+                )
+                rendered = json.dumps(snapshot, ensure_ascii=False, indent=2)
+                if args.output:
+                    Path(args.output).write_text(rendered + "\n", encoding="utf-8")
+                    print(f"已写入：{args.output}")
+                else:
+                    print(rendered)
+                return 0
+            if args.cli_command == "audit":
+                intent = json.loads(Path(args.intent).read_text(encoding="utf-8"))
+                snapshot = cli.probe_project(
+                    session, project_dir=args.project_dir
+                )
+                normalized = normalize_snapshot(snapshot, intent)
+                report = audit_project(normalized)
+                if args.snapshot_output:
+                    Path(args.snapshot_output).write_text(
+                        json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n",
+                        encoding="utf-8",
+                    )
+                if args.normalized_output:
+                    Path(args.normalized_output).write_text(
+                        json.dumps(normalized, ensure_ascii=False, indent=2) + "\n",
+                        encoding="utf-8",
+                    )
+                if args.json:
+                    _json_dump(
+                        {
+                            "provenance": normalized["provenance"],
+                            "report": report.to_dict(),
+                        }
+                    )
+                else:
+                    print(_audit_text(report))
+                return report.exit_code
+            if args.cli_command == "apply-width":
+                result = cli.apply_trace_width(
+                    session,
+                    net=args.net,
+                    width_mil=args.width_mil,
+                    confirmed=args.confirm,
+                )
+                _json_dump(result)
+                return 0 if result.get("drcPassed") else 1
         parser.error("未知命令")
-    except (BlockError, CompileError, ProjectFormatError) as exc:
+    except (
+        BlockError,
+        CliAdapterError,
+        CompileError,
+        ProjectFormatError,
+        json.JSONDecodeError,
+        OSError,
+    ) as exc:
         print(f"错误：{exc}", file=sys.stderr)
         return 3
     return 0
