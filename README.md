@@ -97,6 +97,9 @@ python -m lceda_power_review blocks instantiate examples/blocks/usb_protected_ld
 - [系统架构](docs/architecture.md)
 - [规则模型](docs/rule-model.md)
 - [基础功能与事实格式](docs/basic-features.md)
+- [模型兼容性边界](docs/model-compatibility.md)
+- [Remotion 视频制作简报](docs/video-brief.md)
+- [参赛提交状态](docs/submission-checklist.md)
 - [验收条件](docs/acceptance-criteria.md)
 - [实施路线](docs/roadmap.md)
 
