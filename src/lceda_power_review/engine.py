@@ -110,7 +110,7 @@ def audit_project(
         results.append(spec.evaluator(project))
     has_advanced = any(
         item.get("kind") in ADVANCED_KINDS for item in project.get("components", [])
-    )
+    ) or bool(project.get("hold_up"))
     if has_advanced:
         for spec in ADVANCED_RULES:
             if stage and spec.stage not in {stage, "both"}:

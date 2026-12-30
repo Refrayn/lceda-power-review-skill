@@ -39,6 +39,7 @@
       },
       "required": ["exit_code", "passed"]
     },
+    "repair_candidate_count": {"type": "integer"},
     "workflow_conclusion": {"type": "string"},
     "unknown_conclusion": {"type": "string"},
     "limitations": {
@@ -50,6 +51,7 @@
     "skill_sha256",
     "runs",
     "tests",
+    "repair_candidate_count",
     "workflow_conclusion",
     "unknown_conclusion",
     "limitations"

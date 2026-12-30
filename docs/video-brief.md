@@ -79,7 +79,7 @@ python -m lceda_power_review audit examples/advanced_buck/tps563201_5v_to_3p3.js
 python -m lceda_power_review audit examples/cases/case3_copper_via_underrated.json
 ```
 
-当前 0.3.0 的真实回归数字是 51 项测试通过。最终版如测试数量或输出变化，必须重新运行并更新旁白，不能沿用旧数字。
+当前 0.4.0 的真实回归数字是 57 项测试通过。最终版如测试数量或输出变化，必须重新运行并更新旁白，不能沿用旧数字。
 
 ### 55–68 秒：七个基础方向
 

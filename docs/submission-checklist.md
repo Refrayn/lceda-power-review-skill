@@ -22,10 +22,11 @@ https://github.com/Refrayn/lceda-power-review-skill
 
 当前可如实粘贴的版本见 [立项目标完成情况简述](submission-summary.md)。核心表述为：
 
-- 已完成七类基础和 11 条同步 Buck 深度规则。
+- 已完成七类基础和 12 条同步 Buck 深度规则。
 - 已实现页级证据卡、拓扑自动推断、最坏工况、损耗/自热、输入输出电容、限流和 PCB 物理布局/返回路径分析。
-- 51 项自动化测试通过。
+- 57 项自动化测试通过。
 - 已完成真实嘉立创 EDA CLI、赛事期间新建 TPS563201 Buck `.eprj3`、官方 DRC、输入电容替换和修改后复验。
+- 已完成多工况容差、启动浪涌/掉电保持和自动修复候选枚举。
 - 已完成 Agent Skill 和 DeepSeek 两个模型别名对 TPS563201 Buck 案例的同任务实测。
 - 尚缺其他模型厂商实测、视频、SPICE/环路稳定性和完整热场数据。
 
@@ -33,7 +34,7 @@ https://github.com/Refrayn/lceda-power-review-skill
 
 只填写 **DeepSeek**。不填写 OpenAI、Kimi / Moonshot 或其他厂商。
 
-真实记录：`deepseek-flash` 与 `deepseek-v4-pro` 使用相同冻结提示、0.3.0 Skill 哈希、四个案例和真实 Buck CLI 快照测试，TPS563201 案例均为 13 PASS/退出码 0；基础案例及失败集合一致。两个模型属于同一厂商，只计一次。版本快照未由本地运行器暴露。
+真实记录：`deepseek-flash` 与 `deepseek-v4-pro` 使用相同冻结提示、0.4.0 Skill 哈希、四个案例、修复候选命令和真实 Buck CLI 快照测试，TPS563201 案例均为 16 PASS/退出码 0，铜线案例均生成 2 个修复候选；基础案例及失败集合一致。两个模型属于同一厂商，只计一次。版本快照未由本地运行器暴露。
 
 ## 5. 统一参赛话题确认
 

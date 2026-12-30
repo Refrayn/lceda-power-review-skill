@@ -1,5 +1,5 @@
 {
-  "skill_sha256": "6034f25bf97ef6695209a64d773f23a906617e6f572c6a04c909872729a9cc41",
+  "skill_sha256": "0c8ae43b2b1b11f5c9dcbd83222b7e7909737b045103d9c9b5fe43a56ce90f22",
   "runs": [
     {
       "case": "examples/cases/case1_normal_5v_to_3v3.json",
@@ -51,7 +51,7 @@
       "case": "examples/advanced_buck/tps563201_5v_to_3p3.json",
       "exit_code": 0,
       "counts": {
-        "PASS": 13,
+        "PASS": 16,
         "FAIL": 0,
         "UNKNOWN": 0,
         "NOT_APPLICABLE": 20
@@ -63,13 +63,14 @@
     "exit_code": 0,
     "passed": 7
   },
-  "workflow_conclusion": "LCEDA Power Review 0.3.0 用页级器件证据卡保存带制造商、文档号或修订、页码和章节的数据表依据，由引擎从真实网表推断 Buck 等拓扑，并以确定性规则和深度模型计算同步 Buck 的输入范围、UVLO、占空比、反馈最坏输出、电感电流应力、输入输出电容、损耗效率结温、限流、PCB 布局与保护协调；其工作流要求先确认 lceda-pro CLI 和唯一存活会话，提取真实 EDA 网表、BOM、几何与 DRC 证据，保留公式、单位、中间值、余量及数据表值、用户声明和未知项，审查后在批准并具备可审计回退方式时修改、重读并复验。",
-  "unknown_conclusion": "UNKNOWN 不是通过；当缺少制造商、文档号或修订、页码或章节或必要参数而无法判定时，相关规则应保持 UNKNOWN，且 CLI 退出码 0 只表示结果中没有 FAIL 或 UNKNOWN。",
+  "repair_candidate_count": 2,
+  "workflow_conclusion": "LCEDA Power Review 0.4.0 用经校验的页级器件证据卡保存带制造商、文档号/修订、页码、章节和单位的依据，由引擎从真实网表自动推断 Buck、输入/输出/自举电容、电感、反馈电阻及中间网络，并以确定性规则和同步 Buck 深度模型计算输入范围、UVLO、占空比、反馈最坏输出、电感与电容应力、损耗、效率、自热结温、限流、PCB 布局、保护协调、多工况容差包络、软启动浪涌 I²t 与掉电保持时间。工作流要求先确认 lceda-pro CLI 和唯一存活会话，提取真实网表、BOM、几何与 DRC，报告公式、单位、中间值、余量和来源，并确定性枚举 E96 反馈分压、增加输入电容、标准铜宽、并联过孔和掉电储能候选；候选仅为计划，只有经用户批准且具备受控命令的低风险修改才可写入，之后必须重新读取并复验。",
+  "unknown_conclusion": "UNKNOWN 不是通过；缺少制造商、文档号/修订、页码、章节或其他必要参数，或证据存在冲突而无法判定时，相关规则保持 UNKNOWN，且退出码 0 只表示没有 FAIL 或 UNKNOWN。",
   "limitations": [
-    "四个案例是仓库内的构造夹具，夹具参数和用户声明模型输入不构成供应商保证或实测结论，规则 PASS 也不等于实物验证或完整设计签核。",
-    "本任务未调用外部模型 API 能力或 EDA 图形界面，仅执行本地 CLI 与单元测试。",
-    "0.3.0 尚未实现平均小信号环路稳定性、SPICE 自动交叉验证、完整热场或电流场、EMI 和通用事务级器件替换命令，Buck 规则通过不能解释为这些范围的签核。",
-    "当前 shell 的默认字面 python 入口最初返回 9009，因此将该进程 PATH 前置到已安装的 Python 3.13.15 目录，并在 PYTHONPATH=src 下实际运行指定字面命令；所列退出码来自这些进程。",
-    "自动审批审查拒绝了清理本次 Python 执行生成的 src/lceda_power_review/__pycache__ 与 tests/__pycache__ 的 Remove-Item 操作，理由是 blocked by policy；这些字节码缓存仍留在工作区，仓库源文件和输入未被修改。"
+    "四个案例是仓库内构造夹具；夹具参数、证据卡输入和声明模型输入不代表供应商保证、实测结果或完整设计签核，Buck 规则 PASS 不能解释为未实现范围的验证。",
+    "本任务未调用外部模型 API 能力或嘉立创 EDA 图形界面，仅执行本地确定性 Python 模块与单元测试，未进行真实 EDA 会话操作或工程写入。",
+    "0.4.0 尚未实现平均小信号环路稳定性、SPICE 自动交叉验证、完整热场或电流场、EMI 求解和通用事务级器件替换命令。",
+    "当前 shell 的默认字面 python 入口最初返回 9009，因此将该进程 PATH 前置到已安装的 Python 3.13.15 目录，并在 PYTHONPATH=src 下实际运行指定命令；所列退出码来自这些实际进程。",
+    "为保持只读，Python 命令额外设置了 PYTHONDONTWRITEBYTECODE=1，本任务未执行任何仓库写入操作。"
   ]
 }

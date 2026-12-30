@@ -53,8 +53,9 @@ class RealBuckEvidenceTests(unittest.TestCase):
         normalized, report = self.audit_snapshot("before")
         by_id = {item.rule_id: item for item in report.results}
         self.assertEqual(report.exit_code, 1)
-        self.assertEqual(report.counts()["FAIL"], 1)
+        self.assertEqual(report.counts()["FAIL"], 2)
         self.assertEqual(by_id["BUCK-CAP-INPUT-001"].status, Status.FAIL)
+        self.assertEqual(by_id["BUCK-WORST-CASE-001"].status, Status.FAIL)
         self.assertEqual(by_id["BUCK-LOSS-THERMAL-001"].status, Status.PASS)
         self.assertEqual(by_id["BUCK-OPERATING-001"].status, Status.PASS)
         self.assertTrue(normalized["provenance"]["drc"]["passed"])
@@ -63,7 +64,7 @@ class RealBuckEvidenceTests(unittest.TestCase):
         normalized, report = self.audit_snapshot("after")
         by_id = {item.rule_id: item for item in report.results}
         advanced = [item for item in report.results if item.rule_id.startswith("BUCK-")]
-        self.assertEqual(len(advanced), 11)
+        self.assertEqual(len(advanced), 12)
         self.assertTrue(all(item.status is Status.PASS for item in advanced))
         self.assertEqual(report.exit_code, 0)
         self.assertEqual(report.counts()["FAIL"], 0)

@@ -6,7 +6,7 @@
 
 - `compatibility-prompt.txt`；
 - `schema.json`；
-- `SKILL.md` 0.3.0（SHA-256：`6034f25bf97ef6695209a64d773f23a906617e6f572c6a04c909872729a9cc41`）；
+- `SKILL.md` 0.4.0（SHA-256：`0c8ae43b2b1b11f5c9dcbd83222b7e7909737b045103d9c9b5fe43a56ce90f22`）；
 - 三个基础案例、一个 TPS563201 同步 Buck 深度案例和真实 Buck CLI 快照回归测试；
 - 独立仓库副本，避免运行过程改变公开工作区。
 
@@ -16,10 +16,10 @@
 
 | 模型别名 | 厂商 | 基础案例 1 | 基础案例 2 | 基础案例 3 | TPS563201 Buck | 真实证据测试 |
 |---|---|---:|---:|---:|---:|---:|
-| `deepseek-flash` | DeepSeek | exit 0；25 PASS | exit 1；4 FAIL | exit 1；7 FAIL | exit 0；13 PASS | 7/7，exit 0 |
-| `deepseek-v4-pro` | DeepSeek | exit 0；25 PASS | exit 1；4 FAIL | exit 1；7 FAIL | exit 0；13 PASS | 7/7，exit 0 |
+| `deepseek-flash` | DeepSeek | exit 0；25 PASS | exit 1；4 FAIL | exit 1；7 FAIL | exit 0；16 PASS | 7/7，exit 0 |
+| `deepseek-v4-pro` | DeepSeek | exit 0；25 PASS | exit 1；4 FAIL | exit 1；7 FAIL | exit 0；16 PASS | 7/7，exit 0 |
 
-两份结果都正确解释证据卡、拓扑推断、Buck 最坏工况与损耗热模型、`UNKNOWN` 和受控修改边界。构造夹具与声明模型输入不被表述为供应商保证或实测。
+两份结果都正确解释证据卡、拓扑推断、Buck 多工况/容差、浪涌/掉电保持、修复候选、`UNKNOWN` 和受控修改边界；铜线案例均读出 2 个修复候选。构造夹具与声明模型输入不被表述为供应商保证或实测。
 
 ## 赛事厂商口径
 

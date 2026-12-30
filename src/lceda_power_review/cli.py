@@ -11,6 +11,7 @@ from .cli_adapter import CliAdapterError, LcedaCli
 from .compiler import CompileError, compile_requirement
 from .engine import ProjectFormatError, audit_project, load_project
 from .normalize import normalize_snapshot
+from .repairs import generate_repair_candidates
 
 
 def _json_dump(payload: Any) -> None:
@@ -55,6 +56,12 @@ def _build_parser() -> argparse.ArgumentParser:
         help="只运行某个阶段的规则",
     )
     audit.add_argument("--json", action="store_true", help="输出机器可读 JSON")
+
+    repairs = subparsers.add_parser(
+        "repairs", help="枚举反馈、电容、铜宽、过孔和掉电保持的受控修复候选"
+    )
+    repairs.add_argument("project", help="规范化工程事实 JSON 文件")
+    repairs.add_argument("--json", action="store_true", help="输出机器可读 JSON")
 
     compile_parser = subparsers.add_parser(
         "compile", help="把受限自然语言要求编译成结构化规则"
@@ -137,6 +144,21 @@ def main(argv: Sequence[str] | None = None) -> int:
             else:
                 print(_audit_text(report))
             return report.exit_code
+
+        if args.command == "repairs":
+            project = load_project(args.project)
+            candidates = generate_repair_candidates(project)
+            if args.json:
+                _json_dump({"project": project.get("project", {}).get("name"), "candidate_count": len(candidates), "candidates": candidates})
+            else:
+                print(f"修复候选：{len(candidates)}")
+                for item in candidates:
+                    print(f"[{item['rule_id']}] {item['target']} -> {item['action']}")
+                    print(f"  当前：{json.dumps(item['current'], ensure_ascii=False)}")
+                    print(f"  建议：{json.dumps(item['proposed'], ensure_ascii=False)}")
+                    if item.get("note"):
+                        print(f"  说明：{item['note']}")
+            return 0
 
         if args.command == "compile":
             compiled = compile_requirement(args.text, rule_id=args.rule_id)

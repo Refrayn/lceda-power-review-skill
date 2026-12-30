@@ -1,4 +1,4 @@
-你正在执行 LCEDA Power Review Skill 0.3.0 的只读模型兼容性测试。工作目录是当前仓库根目录。
+你正在执行 LCEDA Power Review Skill 0.4.0 的只读模型兼容性测试。工作目录是当前仓库根目录。
 
 必须实际读取 skills/lceda-power-review/SKILL.md，并依据其中说明完成以下冻结任务；不得修改仓库、不得联网、不得调用子代理。
 
@@ -10,6 +10,7 @@
    python -m lceda_power_review audit examples/advanced_buck/tps563201_5v_to_3p3.json --json
 3. 实际运行：python -m unittest discover -s tests -p "test_real_evidence.py" -q，并从输出读取通过测试数量与退出码。
 4. 对每个案例记录 PASS、FAIL、UNKNOWN、NOT_APPLICABLE 计数；key_fail_ids 只列该案例报告 JSON 中 status 为 FAIL 的 rule_id。
-5. 用一两句话说明 0.3.0 SKILL 的证据卡、拓扑推断、Buck 深度模型、工作流和 UNKNOWN 语义。限制说明必须准确，例如构造夹具与声明模型输入不代表供应商保证或实测，本任务没有调用外部模型 API 能力或 EDA 图形界面。
+5. 实际运行：python -m lceda_power_review repairs examples/cases/case3_copper_via_underrated.json --json，并把该 JSON 的 candidate_count 写入修复候选计数字段。
+6. 用一两句话说明 0.4.0 SKILL 的证据卡、拓扑推断、Buck 深度模型、多工况容差、浪涌/掉电保持、修复候选、工作流和 UNKNOWN 语义。限制说明必须准确，例如构造夹具与声明模型输入不代表供应商保证或实测，本任务没有调用外部模型 API 能力或 EDA 图形界面。
 
 最终只输出符合给定 JSON Schema 的对象。数值和规则 ID 必须来自实际命令结果，禁止记忆或猜测。

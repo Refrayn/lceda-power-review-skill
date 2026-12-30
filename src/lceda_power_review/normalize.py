@@ -166,6 +166,10 @@ def normalize_snapshot(
                 tolerance = _first_number(tolerance_text)
                 if tolerance is not None:
                     params["tolerance"] = tolerance / 100.0
+        if "tolerance" not in params and isinstance(props.get("Tolerance"), str):
+            tolerance = _first_number(props.get("Tolerance"))
+            if tolerance is not None:
+                params["tolerance"] = tolerance / 100.0
         params.update(intent.get("component_params", {}).get(reference, {}))
         component = {
             "ref": reference,

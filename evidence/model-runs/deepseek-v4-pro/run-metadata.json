@@ -4,19 +4,20 @@
   "version_or_snapshot": "not exposed by local Codex CLI",
   "runner": "codex-cli 0.180.0-alpha.5.1",
   "runner_configuration": "configured provider=deepseek; --model deepseek-v4-pro",
-  "executed_at_utc": "2026-12-28T15:51:15Z",
-  "skill_sha256": "6034f25bf97ef6695209a64d773f23a906617e6f572c6a04c909872729a9cc41",
-  "prompt_sha256": "e0d26bc3b46c093dced71a5ac93e0f4fc9c40d7bedc4422bbe1dff2410ded791",
-  "schema_sha256": "8f69f4d94ea98f66536cedead8947d474ae7390a8483d4a663ad83df35c0a0d8",
-  "result_sha256": "89e8d65bb032daa39a12700148ff7a23f9c52bb0b7be222939590cd99e1e4154",
+  "executed_at_utc": "2026-12-30T11:11:21Z",
+  "skill_sha256": "0c8ae43b2b1b11f5c9dcbd83222b7e7909737b045103d9c9b5fe43a56ce90f22",
+  "prompt_sha256": "d23bf190714c8d03ce08f2a004c743a7669dde4d70b5bbfd7dd8fba90c000e06",
+  "schema_sha256": "00fe47586e3df29b826a269fe936f919038f891340bfe0d12813f1e03e7aea01",
+  "result_sha256": "7a830445c5a3cda884ffb58f8db84a55db124da7254b995e16c60ac473e81a25",
   "command_result": {
     "case1_exit_code": 0,
     "case2_exit_code": 1,
     "case3_exit_code": 1,
     "buck_case_exit_code": 0,
-    "buck_case_passes": 13,
+    "buck_case_passes": 16,
     "real_evidence_tests": 7,
-    "real_evidence_test_exit_code": 0
+    "real_evidence_test_exit_code": 0,
+    "repair_candidates": 2
   },
   "note": "This run tests model use of the Skill and deterministic CLI. It is not a vendor certification or evidence that the model supplied electrical engineering data."
 }

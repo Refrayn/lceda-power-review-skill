@@ -8,6 +8,7 @@ from lceda_power_review.core import Status
 from lceda_power_review.engine import audit_project
 from lceda_power_review.evidence import EvidenceError, EvidenceRegistry, parse_evidence_card
 from lceda_power_review.topology import enrich_project_with_topology
+from lceda_power_review.repairs import generate_repair_candidates
 
 from helpers import ROOT, load_json
 
@@ -46,8 +47,17 @@ class BaselineBuckTests(unittest.TestCase):
     def test_complete_buck_fixture_passes_all_advanced_rules(self) -> None:
         report = audit_project(buck_project())
         by_id = {item.rule_id: item for item in report.results}
-        advanced = [item for item in report.results if item.rule_id.startswith("BUCK-") or item.rule_id == "PWR-PROTECTION-COORD-001"]
-        self.assertEqual(len(advanced), 12)
+        advanced = [
+            item
+            for item in report.results
+            if item.rule_id.startswith("BUCK-")
+            or item.rule_id in {
+                "PWR-PROTECTION-COORD-001",
+                "PWR-INRUSH-ENERGY-001",
+                "PWR-HOLDUP-001",
+            }
+        ]
+        self.assertEqual(len(advanced), 15)
         self.assertTrue(all(item.status is Status.PASS for item in advanced))
         self.assertEqual(report.exit_code, 0)
         inductor = by_id["BUCK-INDUCTOR-001"].calculations[0]
@@ -166,6 +176,52 @@ class ProtectionTests(unittest.TestCase):
         project["components"][1]["params"]["normal_current_a"] = 2.8
         project["components"][1]["params"]["trip_current_max_a"] = 8.0
         self.assertIs(results_by_id(project)["PWR-PROTECTION-COORD-001"].status, Status.FAIL)
+
+    def test_inrush_energy_can_fail_when_soft_start_is_too_fast(self) -> None:
+        project = buck_project()
+        project["components"][2]["params"]["inrush_model"]["soft_start_time_s"] = 0.0002
+        result = results_by_id(project)["PWR-INRUSH-ENERGY-001"]
+        self.assertIs(result.status, Status.FAIL)
+
+    def test_hold_up_can_fail_when_energy_is_insufficient(self) -> None:
+        project = buck_project()
+        project["hold_up"][0]["capacitance_effective_f"] = 50e-6
+        self.assertIs(results_by_id(project)["PWR-HOLDUP-001"].status, Status.FAIL)
+
+
+class WorstCaseAndRepairTests(unittest.TestCase):
+    def test_worst_case_uses_declared_thermal_and_component_tolerances(self) -> None:
+        project = buck_project()
+        project["components"][0]["params"]["ambient_range_c"] = [25, 125]
+        result = results_by_id(project)["BUCK-WORST-CASE-001"]
+        self.assertIs(result.status, Status.FAIL)
+        self.assertTrue(any("结温" in item for item in result.missing))
+
+    def test_worst_case_missing_inductor_tolerance_is_unknown(self) -> None:
+        project = buck_project()
+        project["components"][0]["params"]["inductor"].pop("tolerance")
+        self.assertIs(results_by_id(project)["BUCK-WORST-CASE-001"].status, Status.UNKNOWN)
+
+    def test_repair_planner_enumerates_e96_feedback_candidate(self) -> None:
+        project = buck_project()
+        project["components"][0]["params"]["feedback"]["top_ohm"] = 54900
+        candidates = generate_repair_candidates(project)
+        feedback = [item for item in candidates if item["rule_id"] == "BUCK-FEEDBACK-001"]
+        self.assertEqual(len(feedback), 1)
+        self.assertLess(feedback[0]["proposed"]["top_ohm"], 54900)
+        self.assertEqual(feedback[0]["proposed"]["bottom_ohm"], 10000)
+
+    def test_repair_planner_suggests_input_capacitor_and_copper_changes(self) -> None:
+        project = buck_project()
+        input_cap = project["components"][0]["params"]["input_capacitors"][0]
+        input_cap["count"] = 1
+        input_cap["effective_capacitance_f"] = 6e-6
+        copper = load_json(ROOT / "examples" / "cases" / "case3_copper_via_underrated.json")
+        cap_actions = {item["action"] for item in generate_repair_candidates(project)}
+        copper_actions = {item["action"] for item in generate_repair_candidates(copper)}
+        self.assertIn("add_or_upgrade_input_capacitor", cap_actions)
+        self.assertIn("widen_copper_trace", copper_actions)
+        self.assertIn("add_parallel_vias", copper_actions)
 
     def test_load_switch_limit_above_fault_current_fails(self) -> None:
         project = buck_project()

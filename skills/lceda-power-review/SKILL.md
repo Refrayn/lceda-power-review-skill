@@ -74,6 +74,8 @@ python -m lceda_power_review cli audit `
 - Rds(on) 温度系数自热迭代、结温余量和效率。
 - 电容热环路、SW 铜面积、VFB 长度/间距和跨层返回路径瓶颈。
 - 保护器件与负载/故障电流协调。
+- 输入/负载/温度、VFB、反馈电阻、电感与电容容差的确定性 corner 包络。
+- 软启动平均电流、启动 I²t、掉电可用能量和保持时间。
 
 ### 5. 解释并规划修改
 
@@ -96,6 +98,14 @@ python -m lceda_power_review cli apply-width `
 
 其他器件或布局修改只有在具备可审计、可回退的专用脚本并得到批准后才能执行。
 
+修复候选可用确定性命令枚举：
+
+```powershell
+python -m lceda_power_review repairs <normalized.json> --json
+```
+
+它可给出 E96 反馈分压、增加输入电容数量、标准铜宽、并联过孔和掉电储能候选。候选只是计划；不得把 `requires_cli_approval=true` 的条目自动写入工程。
+
 ### 6. 重新读取并复验
 
 修改后重新执行第 3 步，不复用旧快照。至少核对：
@@ -105,7 +115,7 @@ python -m lceda_power_review cli apply-width `
 - 完整官方 DRC。
 - 新的工程树哈希和证据。
 
-真实案例参考：`docs/real-project-evidence.md`。它记录 TPS563201 工程从输入电容有效容值不足到替换为 22 µF/25 V 后的完整复验。
+真实案例参考：`docs/real-project-evidence.md`。它记录 TPS563201 工程从输入电容有效容值不足到替换为 22 µF/25 V，再通过多工况分析将最大连续输出收紧到 0.4 A、将典型有效容值声明为 13 µF 后的完整复验。
 
 ## 当前边界
 

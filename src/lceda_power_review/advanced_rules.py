@@ -453,6 +453,10 @@ def _buck_capacitor_data(
             "rated_voltage_v": as_float(item.get("rated_voltage_v")),
             "esr_ohm": as_float(item.get("esr_ohm")),
             "ripple_current_rms_a": as_float(item.get("ripple_current_rms_a")),
+            "tolerance": as_float(
+                item.get("tolerance", item.get("capacitance_tolerance", 0.0))
+            ),
+            "esr_tolerance": as_float(item.get("esr_tolerance", 0.0)),
         }
         for name, value in values.items():
             if value is None:
@@ -895,6 +899,277 @@ def _buck_current_limit(project: dict[str, Any]) -> RuleResult:
                     f"{ref} 额定直流输出相对最小限流规格余量 {margin:g} A",
                     evidence=evidence,
                     calculations=[calculation],
+                )
+            )
+    return combine_results(spec, outcomes, not_applicable_summary="工程中没有同步 Buck 转换器")
+
+
+def _buck_worst_case(project: dict[str, Any]) -> RuleResult:
+    spec = next(rule for rule in ADVANCED_RULES if rule.rule_id == "BUCK-WORST-CASE-001")
+    outcomes: list[RuleResult] = []
+    environment = _environment(project)
+    for component in _buck_components(project):
+        ref = str(component.get("ref", "BUCK"))
+        card = _card_for(component)
+        values, missing = _buck_base_values(project, component, card)
+        params = component.get("params", {})
+        feedback = params.get("feedback", {})
+        inductor = params.get("inductor", {})
+        inductance = as_float(inductor.get("inductance_h"))
+        inductance_tol = as_float(inductor.get("tolerance"))
+        saturation = as_float(inductor.get("saturation_current_a"))
+        rated_rms = as_float(inductor.get("rated_rms_current_a"))
+        dcr = as_float(inductor.get("dcr_ohm"))
+        core_loss = as_float(inductor.get("core_loss_w"))
+        switching_loss = as_float(params.get("switching_loss_w"))
+        tempco = as_float(params.get("mosfet_tempco_per_c"))
+        saturation_margin = as_float(params.get("required_saturation_margin", 0.0))
+        resistor_tolerance = as_float(feedback.get("resistor_tolerance"))
+        load_min = as_float(params.get("output_current_min_a", values.get("iout_a")))
+        allowed_output_tol = as_float(params.get("output_voltage_tolerance"))
+        max_output_ripple = as_float(params.get("max_output_ripple_v"))
+        caps_out, missing_out = _buck_capacitor_data(params, "output_capacitors")
+        caps_in, missing_in = _buck_capacitor_data(params, "input_capacitors")
+        missing.extend(missing_out)
+        missing.extend(missing_in)
+        ambient_range = params.get("ambient_range_c", [environment.get("ambient_c")] * 2)
+        ambient_min = as_float(ambient_range[0]) if isinstance(ambient_range, list) and len(ambient_range) == 2 else None
+        ambient_max = as_float(ambient_range[1]) if isinstance(ambient_range, list) and len(ambient_range) == 2 else None
+        required_checks = {
+            "params.inductor.inductance_h": inductance,
+            "params.inductor.tolerance": inductance_tol,
+            "params.inductor.saturation_current_a": saturation,
+            "params.inductor.rated_rms_current_a": rated_rms,
+            "params.inductor.dcr_ohm": dcr,
+            "params.inductor.core_loss_w": core_loss,
+            "params.switching_loss_w": switching_loss,
+            "params.mosfet_tempco_per_c": tempco,
+            "params.feedback.resistor_tolerance": resistor_tolerance,
+            "params.output_current_min_a": load_min,
+            "params.output_voltage_tolerance": allowed_output_tol,
+            "params.max_output_ripple_v": max_output_ripple,
+            "params.ambient_range_c[0]": ambient_min,
+            "params.ambient_range_c[1]": ambient_max,
+            "card.vfb_min_v": card.get("vfb_min_v").value if card and card.has("vfb_min_v") else None,
+            "card.vfb_typ_v": card.get("vfb_typ_v").value if card and card.has("vfb_typ_v") else None,
+            "card.vfb_max_v": card.get("vfb_max_v").value if card and card.has("vfb_max_v") else None,
+            "card.rds_on_high_typ_ohm": card.get("rds_on_high_typ_ohm").value if card and card.has("rds_on_high_typ_ohm") else None,
+            "card.rds_on_low_typ_ohm": card.get("rds_on_low_typ_ohm").value if card and card.has("rds_on_low_typ_ohm") else None,
+            "card.theta_ja_c_per_w": card.get("theta_ja_c_per_w").value if card and card.has("theta_ja_c_per_w") else None,
+            "card.tj_rec_max_c": card.get("tj_rec_max_c").value if card and card.has("tj_rec_max_c") else None,
+            "card.iq_typ_a": card.get("iq_typ_a").value if card and card.has("iq_typ_a") else None,
+        }
+        missing.extend(name for name, value in required_checks.items() if value is None)
+        if any(cap["tolerance"] is None or cap["esr_tolerance"] is None for cap in [*caps_out, *caps_in]):
+            missing.append("capacitor tolerance/esr_tolerance")
+        evidence = {
+            "ref": ref,
+            "vin_corners_v": [values.get("vin_min_v"), values.get("vin_nom_v"), values.get("vin_max_v")],
+            "load_corners_a": [load_min, values.get("iout_a")],
+            "ambient_range_c": [ambient_min, ambient_max],
+            "inductor_tolerance": inductance_tol,
+            "resistor_tolerance": resistor_tolerance,
+            "output_capacitors": caps_out,
+            "input_capacitors": caps_in,
+        }
+        if missing:
+            outcomes.append(
+                _result(
+                    spec,
+                    Status.UNKNOWN,
+                    f"{ref} 最坏工况模型证据不完整",
+                    evidence=evidence,
+                    missing=sorted(set(missing)),
+                )
+            )
+            continue
+        assert card is not None
+        vin_corners = [float(values["vin_min_v"]), float(values["vin_nom_v"]), float(values["vin_max_v"])]
+        iout_min = float(load_min)
+        iout_max = float(values["iout_a"])
+        l_min = float(inductance) * (1.0 - float(inductance_tol))
+        l_max = float(inductance) * (1.0 + float(inductance_tol))
+        r_top = float(feedback["top_ohm"])
+        r_bottom = float(feedback["bottom_ohm"])
+        tol = float(resistor_tolerance)
+        vfb_min = card.get("vfb_min_v").value
+        vfb_typ = card.get("vfb_typ_v").value
+        vfb_max = card.get("vfb_max_v").value
+        v_ref_min = vfb_typ * (1.0 + r_top * (1.0 - tol) / (r_bottom * (1.0 + tol)))
+        v_ref_max = vfb_typ * (1.0 + r_top * (1.0 + tol) / (r_bottom * (1.0 - tol)))
+        output_min = vfb_min * (1.0 + r_top * (1.0 - tol) / (r_bottom * (1.0 + tol)))
+        output_max = vfb_max * (1.0 + r_top * (1.0 + tol) / (r_bottom * (1.0 - tol)))
+        nominal_output = float(values["vout_v"])
+        allowed_min = nominal_output * (1.0 - float(allowed_output_tol))
+        allowed_max = nominal_output * (1.0 + float(allowed_output_tol))
+        ripple_corners = []
+        for vin in vin_corners:
+            for load in (iout_min, iout_max):
+                for inductance_value, label in ((l_min, "min"), (l_max, "max")):
+                    solved = _ripple_values(
+                        vin_v=vin,
+                        vout_v=nominal_output,
+                        iout_a=load,
+                        inductance_h=inductance_value,
+                        fsw_hz=float(values["fsw_hz"]),
+                    )
+                    if solved:
+                        ripple_corners.append(
+                            {"vin_v": vin, "iout_a": load, "inductance": label, **solved}
+                        )
+        ripple_worst = max(ripple_corners, key=lambda item: item["ripple_current_a"])
+        peak_worst = max(ripple_corners, key=lambda item: item["peak_current_a"])
+        rms_worst = max(ripple_corners, key=lambda item: item["inductor_rms_current_a"])
+        total_cout_min = sum(
+            cap["count"] * cap["effective_capacitance_f"] * (1.0 - cap["tolerance"])
+            for cap in caps_out
+        )
+        esr_cout_max = 1.0 / sum(
+            cap["count"] / (cap["esr_ohm"] * (1.0 + cap["esr_tolerance"]))
+            for cap in caps_out
+        )
+        output_ripple_max = (
+            ripple_worst["ripple_current_a"] * esr_cout_max
+            + ripple_worst["ripple_current_a"]
+            / (8.0 * float(values["fsw_hz"]) * total_cout_min)
+        )
+        total_cin_min = sum(
+            cap["count"] * cap["effective_capacitance_f"] * (1.0 - cap["tolerance"])
+            for cap in caps_in
+        )
+        input_rating = sum(cap["count"] * cap["ripple_current_rms_a"] for cap in caps_in)
+        input_rms_corners = []
+        for vin in vin_corners:
+            solved = _ripple_values(
+                vin_v=vin,
+                vout_v=nominal_output,
+                iout_a=iout_max,
+                inductance_h=l_min,
+                fsw_hz=float(values["fsw_hz"]),
+            )
+            if solved:
+                current_rms = math.sqrt(
+                    iout_max**2 * solved["duty"] * (1.0 - solved["duty"])
+                    + solved["ripple_current_a"] ** 2 / 12.0
+                )
+                input_rms_corners.append({"vin_v": vin, **solved, "icin_rms_a": current_rms})
+        input_rms_worst = max(input_rms_corners, key=lambda item: item["icin_rms_a"])
+        thermal_corners = []
+        esr_cin_max = 1.0 / sum(
+            cap["count"] / (cap["esr_ohm"] * (1.0 + cap["esr_tolerance"]))
+            for cap in caps_in
+        )
+        for vin in vin_corners:
+            solved = _ripple_values(
+                vin_v=vin,
+                vout_v=nominal_output,
+                iout_a=iout_max,
+                inductance_h=l_min,
+                fsw_hz=float(values["fsw_hz"]),
+            )
+            if not solved:
+                continue
+            duty = solved["duty"]
+            il2 = solved["inductor_rms_current_a"] ** 2
+            icout = solved["ripple_current_a"] / math.sqrt(12.0)
+            icin = math.sqrt(iout_max**2 * duty * (1.0 - duty) + solved["ripple_current_a"] ** 2 / 12.0)
+            tj = float(ambient_max)
+            for _ in range(30):
+                factor = max(0.2, 1.0 + float(tempco) * (tj - 25.0))
+                p_hs = il2 * duty * card.get("rds_on_high_typ_ohm").value * factor
+                p_ls = il2 * (1.0 - duty) * card.get("rds_on_low_typ_ohm").value * factor
+                p_loss = (
+                    p_hs + p_ls + iout_max**2 * float(dcr) + float(core_loss)
+                    + float(switching_loss) + vin * card.get("iq_typ_a").value
+                    + icout**2 * esr_cout_max + icin**2 * esr_cin_max
+                )
+                new_tj = float(ambient_max) + p_loss * card.get("theta_ja_c_per_w").value
+                if abs(new_tj - tj) < 0.01:
+                    tj = new_tj
+                    break
+                tj = new_tj
+            pout = nominal_output * iout_max
+            thermal_corners.append(
+                {
+                    "vin_v": vin,
+                    "iout_a": iout_max,
+                    "ambient_c": ambient_max,
+                    "loss_w": p_loss,
+                    "junction_temp_c": tj,
+                    "efficiency": pout / (pout + p_loss),
+                }
+            )
+        thermal_worst = max(thermal_corners, key=lambda item: item["junction_temp_c"])
+        problems: list[str] = []
+        if output_min < allowed_min or output_max > allowed_max:
+            problems.append(
+                f"最坏输出范围 {output_min:.3f}–{output_max:.3f} V 超出 {allowed_min:.3f}–{allowed_max:.3f} V"
+            )
+        if peak_worst["peak_current_a"] * (1.0 + float(saturation_margin)) > float(saturation):
+            problems.append("最坏峰值电感电流超过饱和电流与裕量")
+        if rms_worst["inductor_rms_current_a"] > float(rated_rms):
+            problems.append("最坏电感 RMS 电流超过温升额定")
+        if output_ripple_max > float(max_output_ripple):
+            problems.append("最坏输出纹波超过预算")
+        if input_rms_worst["icin_rms_a"] > input_rating:
+            problems.append("最坏输入电容 RMS 超过并联额定")
+        if total_cin_min < card.get("input_decoupling_min_f").value:
+            problems.append("容差后的输入有效容值低于推荐值")
+        if thermal_worst["junction_temp_c"] > card.get("tj_rec_max_c").value:
+            problems.append("最坏工况估算结温超过推荐上限")
+        calculations = [
+            {
+                "formula": "VFB and resistor tolerance envelope",
+                "typ_vfb_output_min_v": min(v_ref_min, v_ref_max),
+                "typ_vfb_output_max_v": max(v_ref_min, v_ref_max),
+                "full_output_min_v": output_min,
+                "full_output_max_v": output_max,
+                "allowed_min_v": allowed_min,
+                "allowed_max_v": allowed_max,
+            },
+            {
+                "formula": "max ripple over Vin/load/inductance corners",
+                "corner": ripple_worst,
+                "peak_worst": peak_worst,
+                "rms_worst": rms_worst,
+            },
+            {
+                "formula": "maximum output ripple with minimum Ceff and maximum ESR",
+                "total_output_ceff_min_f": total_cout_min,
+                "parallel_output_esr_max_ohm": esr_cout_max,
+                "output_ripple_max_v": output_ripple_max,
+                "input_rms_worst": input_rms_worst,
+                "input_rating_a": input_rating,
+            },
+            {
+                "formula": "maximum self-heated Tj over Vin and ambient corners",
+                "worst_corner": thermal_worst,
+                "recommended_tj_max_c": card.get("tj_rec_max_c").value,
+            },
+        ]
+        if problems:
+            outcomes.append(
+                _result(
+                    spec,
+                    Status.FAIL,
+                    f"{ref} 最坏工况发现 {len(problems)} 个越限项",
+                    evidence=evidence,
+                    calculations=calculations,
+                    missing=problems,
+                    remediations=[
+                        "优先修复说明的最坏工况主导项，再重新运行全部 corner",
+                        "不要只提高标称点余量；需要覆盖容差、温度与输入/负载边界",
+                    ],
+                )
+            )
+        else:
+            outcomes.append(
+                _result(
+                    spec,
+                    Status.PASS,
+                    f"{ref} 声明的输入/负载/温度/器件容差组合均满足边界",
+                    evidence=evidence,
+                    calculations=calculations,
                 )
             )
     return combine_results(spec, outcomes, not_applicable_summary="工程中没有同步 Buck 转换器")
@@ -1425,6 +1700,166 @@ def _protection_coordination(project: dict[str, Any]) -> RuleResult:
     return combine_results(spec, outcomes, not_applicable_summary="工程中没有负载开关、电子保险丝或保险丝")
 
 
+def _inrush_energy(project: dict[str, Any]) -> RuleResult:
+    spec = next(rule for rule in ADVANCED_RULES if rule.rule_id == "PWR-INRUSH-ENERGY-001")
+    outcomes: list[RuleResult] = []
+    for component in _protection_components(project):
+        params = component.get("params", {})
+        model = params.get("inrush_model")
+        if not isinstance(model, dict):
+            continue
+        ref = str(component.get("ref", "PROTECTION"))
+        fields = {
+            "output_capacitance_f": as_float(model.get("output_capacitance_f")),
+            "output_voltage_v": as_float(model.get("output_voltage_v")),
+            "soft_start_time_s": as_float(model.get("soft_start_time_s")),
+            "inrush_current_limit_a": as_float(model.get("inrush_current_limit_a")),
+            "i2t_rating_a2s": as_float(model.get("i2t_rating_a2s")),
+            "current_derating_ratio": as_float(model.get("current_derating_ratio", 1.0)),
+        }
+        missing = [name for name, value in fields.items() if value is None]
+        evidence = {"ref": ref, **fields}
+        if missing:
+            outcomes.append(
+                _result(spec, Status.UNKNOWN, f"{ref} 启动能量模型不完整", evidence=evidence, missing=missing)
+            )
+            continue
+        c = float(fields["output_capacitance_f"])
+        v = float(fields["output_voltage_v"])
+        t = float(fields["soft_start_time_s"])
+        if c <= 0 or v <= 0 or t <= 0:
+            outcomes.append(
+                _result(spec, Status.FAIL, f"{ref} 启动能量输入必须为正", evidence=evidence)
+            )
+            continue
+        charge = c * v
+        energy = 0.5 * c * v * v
+        average_current = charge / t
+        inrush_i2t = charge * charge / t
+        allowed_current = float(fields["inrush_current_limit_a"]) * float(fields["current_derating_ratio"])
+        problems = []
+        if average_current > allowed_current:
+            problems.append(
+                f"软启动平均电流 {average_current:g} A 超过降额限值 {allowed_current:g} A"
+            )
+        if inrush_i2t > float(fields["i2t_rating_a2s"]):
+            problems.append(
+                f"启动 I²t {inrush_i2t:g} A²s 超过额定 {fields['i2t_rating_a2s']:g}"
+            )
+        calculations = [
+            {"formula": "Q = C * V", "charge_c": charge},
+            {"formula": "E = 0.5 * C * V^2", "energy_j": energy},
+            {"formula": "Iavg = Q / t_soft", "average_current_a": average_current, "allowed_a": allowed_current},
+            {"formula": "I2t = Q^2 / t_soft", "i2t_a2s": inrush_i2t, "rating_a2s": fields["i2t_rating_a2s"]},
+        ]
+        if problems:
+            outcomes.append(
+                _result(
+                    spec,
+                    Status.FAIL,
+                    f"{ref} 启动能量存在 {len(problems)} 个问题",
+                    evidence=evidence,
+                    calculations=calculations,
+                    missing=problems,
+                    remediations=["延长软启动时间、降低输出电容或选择限流/SOA 额定更高的保护器件"],
+                )
+            )
+        else:
+            outcomes.append(
+                _result(
+                    spec,
+                    Status.PASS,
+                    f"{ref} 启动平均电流与 I²t 均满足声明边界",
+                    evidence=evidence,
+                    calculations=calculations,
+                )
+            )
+    if not outcomes:
+        return combine_results(spec, [], not_applicable_summary="没有提供启动能量模型的负载开关或电子保险丝")
+    return combine_results(spec, outcomes, not_applicable_summary="没有提供启动能量模型的负载开关或电子保险丝")
+
+
+def _holdup(project: dict[str, Any]) -> RuleResult:
+    spec = next(rule for rule in ADVANCED_RULES if rule.rule_id == "PWR-HOLDUP-001")
+    outcomes: list[RuleResult] = []
+    for index, event in enumerate(project.get("hold_up", []), start=1):
+        name = str(event.get("name", f"hold-up-{index}"))
+        fields = {
+            "capacitance_effective_f": as_float(event.get("capacitance_effective_f")),
+            "voltage_start_v": as_float(event.get("voltage_start_v")),
+            "voltage_end_v": as_float(event.get("voltage_end_v")),
+            "load_power_w": as_float(event.get("load_power_w")),
+            "efficiency": as_float(event.get("efficiency", 1.0)),
+            "required_hold_time_s": as_float(event.get("required_hold_time_s")),
+        }
+        missing = [field for field, value in fields.items() if value is None]
+        evidence = {"name": name, **fields}
+        if missing:
+            outcomes.append(
+                _result(spec, Status.UNKNOWN, f"{name} 掉电保持模型不完整", evidence=evidence, missing=missing)
+            )
+            continue
+        c = float(fields["capacitance_effective_f"])
+        vstart = float(fields["voltage_start_v"])
+        vend = float(fields["voltage_end_v"])
+        power = float(fields["load_power_w"])
+        efficiency = float(fields["efficiency"])
+        required_time = float(fields["required_hold_time_s"])
+        if c <= 0 or power <= 0 or efficiency <= 0 or vstart <= vend:
+            outcomes.append(
+                _result(
+                    spec,
+                    Status.FAIL,
+                    f"{name} 的电容、负载、效率或电压下降范围定义无效",
+                    evidence=evidence,
+                )
+            )
+            continue
+        stored_energy = 0.5 * c * (vstart * vstart - vend * vend) * efficiency
+        hold_time = stored_energy / power
+        required_c = 2.0 * power * required_time / (
+            efficiency * (vstart * vstart - vend * vend)
+        )
+        calculations = [
+            {
+                "formula": "Eavailable = 0.5*Ceff*(Vstart^2-Vend^2)*eta",
+                "usable_energy_j": stored_energy,
+            },
+            {
+                "formula": "thold = Eavailable / Pload",
+                "available_hold_time_s": hold_time,
+                "required_hold_time_s": required_time,
+                "time_margin_s": hold_time - required_time,
+            },
+            {
+                "formula": "Creq = 2*P*t / (eta*(Vstart^2-Vend^2))",
+                "required_effective_capacitance_f": required_c,
+            },
+        ]
+        if hold_time < required_time:
+            outcomes.append(
+                _result(
+                    spec,
+                    Status.FAIL,
+                    f"{name} 可用保持时间 {hold_time * 1000:.2f} ms 低于需求 {required_time * 1000:.2f} ms",
+                    evidence=evidence,
+                    calculations=calculations,
+                    remediations=["增加有效储能电容、降低输入截止前的负载功率或提高转换效率"],
+                )
+            )
+        else:
+            outcomes.append(
+                _result(
+                    spec,
+                    Status.PASS,
+                    f"{name} 掉电保持时间余量 {(hold_time - required_time) * 1000:.2f} ms",
+                    evidence=evidence,
+                    calculations=calculations,
+                )
+            )
+    return combine_results(spec, outcomes, not_applicable_summary="工程中没有掉电保持事件")
+
+
 ADVANCED_RULES: list[RuleSpec] = [
     RuleSpec("BUCK-OPERATING-001", "同步 Buck 输入范围、UVLO 与占空比", "buck", "schematic", "blocker", _buck_operating),
     RuleSpec("BUCK-FEEDBACK-001", "同步 Buck 反馈分压最坏误差", "buck", "schematic", "blocker", _buck_feedback),
@@ -1433,10 +1868,13 @@ ADVANCED_RULES: list[RuleSpec] = [
     RuleSpec("BUCK-CAP-INPUT-001", "同步 Buck 输入电容 RMS、容值与降额", "buck", "schematic", "blocker", _buck_input_caps),
     RuleSpec("BUCK-LOSS-THERMAL-001", "同步 Buck 损耗、效率与结温", "buck", "both", "blocker", _buck_loss_thermal),
     RuleSpec("BUCK-CURRENT-LIMIT-001", "同步 Buck 额定输出与最小限流", "buck", "schematic", "blocker", _buck_current_limit),
+    RuleSpec("BUCK-WORST-CASE-001", "同步 Buck 多工况与容差包络", "buck", "both", "blocker", _buck_worst_case),
     RuleSpec("BUCK-LAYOUT-HOTLOOP-001", "同步 Buck 输入输出高频环路距离", "buck", "pcb", "error", _buck_layout_hotloop),
     RuleSpec("BUCK-LAYOUT-SW-001", "同步 Buck 开关节点铜面积", "buck", "pcb", "error", _buck_layout_switch_node),
     RuleSpec("BUCK-LAYOUT-FEEDBACK-001", "同步 Buck 反馈铜长度与间距", "buck", "pcb", "error", _buck_feedback_layout),
     RuleSpec("BUCK-LAYOUT-RETURN-001", "同步 Buck 返回路径连续性与瓶颈", "buck", "pcb", "blocker", _buck_return_paths),
     RuleSpec("PWR-PROTECTION-COORD-001", "保护器件与负载/故障电流协调", "power", "schematic", "blocker", _protection_coordination),
+    RuleSpec("PWR-INRUSH-ENERGY-001", "软启动浪涌电流与 I²t 能量", "power", "schematic", "blocker", _inrush_energy),
+    RuleSpec("PWR-HOLDUP-001", "掉电保持时间与有效储能", "power", "both", "blocker", _holdup),
 ]
 

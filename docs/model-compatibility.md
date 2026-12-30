@@ -14,8 +14,8 @@
 
 | 模型别名 | 基础案例 1 | 基础案例 2 | 基础案例 3 | TPS563201 Buck | 真实证据测试 |
 |---|---|---:|---:|---:|---:|
-| `deepseek-flash` | exit 0，25 PASS | exit 1，4 FAIL | exit 1，7 FAIL | exit 0，13 PASS | 7/7 通过 |
-| `deepseek-v4-pro` | exit 0，25 PASS | exit 1，4 FAIL | exit 1，7 FAIL | exit 0，13 PASS | 7/7 通过 |
+| `deepseek-flash` | exit 0，25 PASS | exit 1，4 FAIL | exit 1，7 FAIL | exit 0，16 PASS | 7/7 通过 |
+| `deepseek-v4-pro` | exit 0，25 PASS | exit 1，4 FAIL | exit 1，7 FAIL | exit 0，16 PASS | 7/7 通过 |
 
 两者的规则计数、失败规则集合和退出码与确定性运行一致，并正确说明证据卡、拓扑推断、Buck 深度模型、`UNKNOWN` 与受控修改边界。
 
@@ -30,7 +30,7 @@ OpenAI、Kimi / Moonshot 及其他厂商当前没有可验证的本机运行记�
 - 冻结提示：`evidence/model-runs/compatibility-prompt.txt`
 - 输出 Schema：`evidence/model-runs/schema.json`
 - 结果与元数据：`evidence/model-runs/`
-- 本次冻结 SKILL SHA-256：`6034f25bf97ef6695209a64d773f23a906617e6f572c6a04c909872729a9cc41`
+- 本次冻结 SKILL SHA-256：`0c8ae43b2b1b11f5c9dcbd83222b7e7909737b045103d9c9b5fe43a56ce90f22`
 
 测试范围仅证明模型能正确使用 Skill、调用确定性引擎并解释结果。它不证明模型本身给出了正确的电源参数；器件额定值、热阻和设计意图仍必须有可追溯来源。
 

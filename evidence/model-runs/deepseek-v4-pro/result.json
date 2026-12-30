@@ -1,72 +1,38 @@
 {
-  "skill_sha256": "6034f25bf97ef6695209a64d773f23a906617e6f572c6a04c909872729a9cc41",
+  "skill_sha256": "0c8ae43b2b1b11f5c9dcbd83222b7e7909737b045103d9c9b5fe43a56ce90f22",
   "runs": [
     {
       "case": "case1_normal_5v_to_3v3",
       "exit_code": 0,
-      "counts": {
-        "PASS": 25,
-        "FAIL": 0,
-        "UNKNOWN": 0,
-        "NOT_APPLICABLE": 0
-      },
+      "counts": {"PASS": 25, "FAIL": 0, "UNKNOWN": 0, "NOT_APPLICABLE": 0},
       "key_fail_ids": []
     },
     {
       "case": "case2_ams1117_overload",
       "exit_code": 1,
-      "counts": {
-        "PASS": 0,
-        "FAIL": 4,
-        "UNKNOWN": 0,
-        "NOT_APPLICABLE": 18
-      },
-      "key_fail_ids": [
-        "PWR-LDO-CURRENT-001",
-        "PWR-LDO-DROPOUT-001",
-        "PWR-LDO-THERMAL-001",
-        "REQ-001"
-      ]
+      "counts": {"PASS": 0, "FAIL": 4, "UNKNOWN": 0, "NOT_APPLICABLE": 18},
+      "key_fail_ids": ["PWR-LDO-CURRENT-001", "PWR-LDO-DROPOUT-001", "PWR-LDO-THERMAL-001", "REQ-001"]
     },
     {
       "case": "case3_copper_via_underrated",
       "exit_code": 1,
-      "counts": {
-        "PASS": 0,
-        "FAIL": 7,
-        "UNKNOWN": 0,
-        "NOT_APPLICABLE": 15
-      },
-      "key_fail_ids": [
-        "PWR-TRACE-DROP-001",
-        "PWR-VIA-CURRENT-001",
-        "FAB-TRACE-WIDTH-001",
-        "FAB-CLEARANCE-001",
-        "FAB-VIA-ANNULAR-001",
-        "FAB-BOARD-EDGE-001",
-        "REQ-001"
-      ]
+      "counts": {"PASS": 0, "FAIL": 7, "UNKNOWN": 0, "NOT_APPLICABLE": 15},
+      "key_fail_ids": ["PWR-TRACE-DROP-001", "PWR-VIA-CURRENT-001", "FAB-TRACE-WIDTH-001", "FAB-CLEARANCE-001", "FAB-VIA-ANNULAR-001", "FAB-BOARD-EDGE-001", "REQ-001"]
     },
     {
       "case": "tps563201_5v_to_3p3",
       "exit_code": 0,
-      "counts": {
-        "PASS": 13,
-        "FAIL": 0,
-        "UNKNOWN": 0,
-        "NOT_APPLICABLE": 20
-      },
+      "counts": {"PASS": 16, "FAIL": 0, "UNKNOWN": 0, "NOT_APPLICABLE": 20},
       "key_fail_ids": []
     }
   ],
-  "tests": {
-    "exit_code": 0,
-    "passed": 7
-  },
-  "workflow_conclusion": "0.3.0 SKILL 以页级器件证据卡（含制造商、文档号/修订、页码与章节）绑定关键器件，CLI 提取真实网表/BOM 与几何后由规则引擎从网表识别 Buck 拓扑（输入/输出/自举电容、电感、反馈上下电阻），按「确认 CLI 与工程 → 建立证据与设计意图 → 提取真实事实 → 拓扑理解 → 解释并规划修改 → 重新读取复验」的流程工作；其 Buck 深度模型覆盖输入范围/UVLO/占空比/限流、反馈分压最坏输出、电感纹波与应力、输入输出电容、损耗效率与结温，以及热环路、SW 铜面积、VFB 长度/间距与返回路径瓶颈等布局约束。",
-  "unknown_conclusion": "UNKNOWN 表示关键参数（缺数据手册出处或用户未声明的输入）无法核实，因此不等于通过；只有既无 FAIL 也无 UNKNOWN 时进程退出码才为 0。",
+  "tests": {"exit_code": 0, "passed": 7},
+  "repair_candidate_count": 2,
+  "workflow_conclusion": "0.4.0 SKILL 以页级器件证据卡（制造商、文档号/修订、页码、章节）绑定关键器件，规则引擎从真实网表自动推断 Buck/输入输出电容/电感/反馈分压与中间网络，并按同步 Buck 输入范围、UVLO、占空比、反馈最坏误差、电感与电容应力、Rds(on) 温升损耗、限流、多工况容差包络、软启动浪涌 I²t 与掉电保持等确定性模型判定；工作流为 cli doctor 确认会话、提取真实事实、规则审计、确定性 repairs 命令枚举 E96 分压/增加输入电容/标准铜宽/并联过孔/储能候选，经用户确认后执行低风险修改并重新复验。",
+  "unknown_conclusion": "UNKNOWN 表示缺少制造商证据或必需输入参数而无法判定，不等于通过；退出码 0 仅表示没有 FAIL 或 UNKNOWN。",
   "limitations": [
-    "四个审计输入均为仓库内置构造夹具与声明模型输入，不代表供应商保证或实际测量结果。",
-    "本任务未调用外部模型 API，也未使用 lceda-pro CLI 的 EDA 图形界面或真实 .eprj3 工程，仅运行了本地审计引擎与单元测试。"
+    "审计与修复命令运行在构造的 JSON 夹具与声明模型输入上，不代表供应商保证或实测结果。",
+    "本任务没有调用外部模型 API 能力、没有联网查数据表，也没有启动 lceda-pro CLI 或 EDA 图形界面。",
+    "证据卡中的半导体常数来自内置卡片数据，本次并未重新核实其出处；未实现环路稳定性、SPICE、完整热场/电流场与 EMI 等范围不构成签核。"
   ]
 }

@@ -1,10 +1,10 @@
 {
   "project": "power-review-buck-board",
   "counts": {
-    "PASS": 14,
+    "PASS": 15,
     "FAIL": 0,
     "UNKNOWN": 0,
-    "NOT_APPLICABLE": 19
+    "NOT_APPLICABLE": 21
   },
   "exit_code": 0,
   "results": [
@@ -4274,7 +4274,7 @@
           "vin_nom_v": 5.0,
           "vin_max_v": 5.5,
           "vout_v": 3.3,
-          "iout_a": 0.5,
+          "iout_a": 0.4,
           "fsw_hz": 580000.0,
           "source": {
             "card_id": "ti_tps563201_slvsd90b_revb",
@@ -4394,13 +4394,14 @@
             "rated_rms_current_a": 1.4,
             "saturation_current_a": 1.2,
             "dcr_ohm": 0.08,
+            "tolerance": 0.2,
             "core_loss_w": 0.005,
             "ref": "L1"
           },
           "fsw_hz": 580000.0,
           "vin_max_v": 5.5,
           "vout_v": 3.3,
-          "iout_a": 0.5,
+          "iout_a": 0.4,
           "required_saturation_margin": 0.1
         }
       ],
@@ -4409,18 +4410,18 @@
           "formula": "ΔIL = Vout*(Vin_max-Vout)/(Vin_max*L*fsw)",
           "duty": 0.6,
           "ripple_current_a": 1.0344827586206895,
-          "peak_current_a": 1.0172413793103448,
-          "inductor_rms_current_a": 0.5823912328984323
+          "peak_current_a": 0.9172413793103448,
+          "inductor_rms_current_a": 0.49917887390889853
         },
         {
           "formula": "peak*(1+margin) <= Isat",
-          "required_saturation_a": 1.1189655172413793,
+          "required_saturation_a": 1.0089655172413794,
           "saturation_current_a": 1.2,
-          "saturation_margin_a": 0.08103448275862069
+          "saturation_margin_a": 0.19103448275862056
         },
         {
           "formula": "IL_rms <= rated_rms",
-          "rms_margin_a": 0.8176087671015676
+          "rms_margin_a": 0.9008211260911014
         }
       ],
       "missing": [],
@@ -4443,7 +4444,9 @@
               "effective_capacitance_f": 1.2e-05,
               "rated_voltage_v": 10.0,
               "esr_ohm": 0.004,
-              "ripple_current_rms_a": 2.5
+              "ripple_current_rms_a": 2.5,
+              "tolerance": 0.2,
+              "esr_tolerance": 0.2
             }
           ],
           "max_output_ripple_v": 0.05,
@@ -4485,10 +4488,12 @@
           "input_capacitors": [
             {
               "count": 1.0,
-              "effective_capacitance_f": 1.2e-05,
+              "effective_capacitance_f": 1.3e-05,
               "rated_voltage_v": 25.0,
               "esr_ohm": 0.005,
-              "ripple_current_rms_a": 2.0
+              "ripple_current_rms_a": 2.0,
+              "tolerance": 0.2,
+              "esr_tolerance": 0.2
             }
           ],
           "max_voltage_derating_ratio": 0.8,
@@ -4515,14 +4520,14 @@
           "vin_v": 5.5,
           "duty": 0.6,
           "ripple_current_a": 1.0344827586206895,
-          "peak_current_a": 1.0172413793103448,
-          "inductor_rms_current_a": 0.5823912328984323,
-          "icin_rms_a": 0.38623768350195453
+          "peak_current_a": 0.9172413793103448,
+          "inductor_rms_current_a": 0.49917887390889853,
+          "icin_rms_a": 0.3571827937582604
         },
         {
           "formula": "Icin_rms <= sum(cap ripple rating)",
           "combined_rating_a": 2.0,
-          "margin_a": 1.6137623164980455
+          "margin_a": 1.6428172062417397
         },
         {
           "formula": "Vin_max / Vrated",
@@ -4530,7 +4535,7 @@
         },
         {
           "formula": "sum(effective capacitance) vs recommendation",
-          "total_effective_f": 1.2e-05
+          "total_effective_f": 1.3e-05
         }
       ],
       "missing": [],
@@ -4553,6 +4558,7 @@
             "rated_rms_current_a": 1.4,
             "saturation_current_a": 1.2,
             "dcr_ohm": 0.08,
+            "tolerance": 0.2,
             "core_loss_w": 0.005,
             "ref": "L1"
           },
@@ -4607,26 +4613,26 @@
       "calculations": [
         {
           "formula": "loss = P_hs + P_ls + P_L_DCR + P_core + P_sw + P_iq + P_ESR",
-          "high_side_conduction_w": 0.019939555559119977,
-          "low_side_conduction_w": 0.007975822223647991,
-          "inductor_dcr_w": 0.02,
+          "high_side_conduction_w": 0.014570705742482483,
+          "low_side_conduction_w": 0.005828282296992994,
+          "inductor_dcr_w": 0.012800000000000002,
           "inductor_core_w": 0.005,
           "switching_w": 0.03,
           "quiescent_w": 0.00066,
           "output_cap_esr_w": 0.0003567181926278239,
-          "input_cap_esr_w": 0.00074589774078478,
-          "total_loss_w": 0.08467799371618057
+          "input_cap_esr_w": 0.00063789774078478,
+          "total_loss_w": 0.06985360397288806
         },
         {
           "formula": "Tj = ambient + Ploss * theta_ja; Rds(T) = R25*(1+tempco*(Tj-25))",
-          "junction_temp_c": 32.84118221811832,
+          "junction_temp_c": 31.468443727889433,
           "recommended_limit_c": 125.0,
-          "temperature_margin_c": 92.15881778188168
+          "temperature_margin_c": 93.53155627211056
         },
         {
           "formula": "eta = Pout / (Pout + Ploss)",
-          "output_power_w": 1.65,
-          "estimated_efficiency": 0.9511851801758459
+          "output_power_w": 1.32,
+          "estimated_efficiency": 0.9497403152582315
         }
       ],
       "missing": [],
@@ -4643,7 +4649,7 @@
       "evidence": [
         {
           "ref": "U1",
-          "iout_max_a": 0.5,
+          "iout_max_a": 0.4,
           "source": {
             "card_id": "ti_tps563201_slvsd90b_revb",
             "manufacturer": "Texas Instruments",
@@ -4669,7 +4675,128 @@
       "calculations": [
         {
           "formula": "minimum current-limit specification - declared DC output current",
-          "margin_a": 2.8
+          "margin_a": 2.9
+        }
+      ],
+      "missing": [],
+      "remediations": []
+    },
+    {
+      "rule_id": "BUCK-WORST-CASE-001",
+      "title": "同步 Buck 多工况与容差包络",
+      "category": "buck",
+      "stage": "both",
+      "severity": "blocker",
+      "status": "PASS",
+      "summary": "1 个对象通过",
+      "evidence": [
+        {
+          "ref": "U1",
+          "vin_corners_v": [
+            4.5,
+            5.0,
+            5.5
+          ],
+          "load_corners_a": [
+            0.05,
+            0.4
+          ],
+          "ambient_range_c": [
+            25.0,
+            60.0
+          ],
+          "inductor_tolerance": 0.2,
+          "resistor_tolerance": 0.01,
+          "output_capacitors": [
+            {
+              "count": 1.0,
+              "effective_capacitance_f": 1.2e-05,
+              "rated_voltage_v": 10.0,
+              "esr_ohm": 0.004,
+              "ripple_current_rms_a": 2.5,
+              "tolerance": 0.2,
+              "esr_tolerance": 0.2
+            }
+          ],
+          "input_capacitors": [
+            {
+              "count": 1.0,
+              "effective_capacitance_f": 1.3e-05,
+              "rated_voltage_v": 25.0,
+              "esr_ohm": 0.005,
+              "ripple_current_rms_a": 2.0,
+              "tolerance": 0.2,
+              "esr_tolerance": 0.2
+            }
+          ]
+        }
+      ],
+      "calculations": [
+        {
+          "formula": "VFB and resistor tolerance envelope",
+          "typ_vfb_output_min_v": 3.2672697029702973,
+          "typ_vfb_output_max_v": 3.3692703030303033,
+          "full_output_min_v": 3.1864388118811884,
+          "full_output_max_v": 3.452624646464647,
+          "allowed_min_v": 3.135,
+          "allowed_max_v": 3.465
+        },
+        {
+          "formula": "max ripple over Vin/load/inductance corners",
+          "corner": {
+            "vin_v": 5.5,
+            "iout_a": 0.05,
+            "inductance": "min",
+            "duty": 0.6,
+            "ripple_current_a": 1.2931034482758619,
+            "peak_current_a": 0.696551724137931,
+            "inductor_rms_current_a": 0.37662055705344033
+          },
+          "peak_worst": {
+            "vin_v": 5.5,
+            "iout_a": 0.4,
+            "inductance": "min",
+            "duty": 0.6,
+            "ripple_current_a": 1.2931034482758619,
+            "peak_current_a": 1.046551724137931,
+            "inductor_rms_current_a": 0.5471225127841512
+          },
+          "rms_worst": {
+            "vin_v": 5.5,
+            "iout_a": 0.4,
+            "inductance": "min",
+            "duty": 0.6,
+            "ripple_current_a": 1.2931034482758619,
+            "peak_current_a": 1.046551724137931,
+            "inductor_rms_current_a": 0.5471225127841512
+          }
+        },
+        {
+          "formula": "maximum output ripple with minimum Ceff and maximum ESR",
+          "total_output_ceff_min_f": 9.600000000000001e-06,
+          "parallel_output_esr_max_ohm": 0.0048,
+          "output_ripple_max_v": 0.03523669738406658,
+          "input_rms_worst": {
+            "vin_v": 5.5,
+            "duty": 0.6,
+            "ripple_current_a": 1.2931034482758619,
+            "peak_current_a": 1.046551724137931,
+            "inductor_rms_current_a": 0.5471225127841512,
+            "icin_rms_a": 0.4215958301445162
+          },
+          "input_rating_a": 2.0
+        },
+        {
+          "formula": "maximum self-heated Tj over Vin and ambient corners",
+          "worst_corner": {
+            "vin_v": 5.5,
+            "iout_a": 0.4,
+            "ambient_c": 60.0,
+            "loss_w": 0.0781182738277824,
+            "junction_temp_c": 67.23375215645265,
+            "efficiency": 0.9441261334680153
+          },
+          "recommended_tj_max_c": 125.0
         }
       ],
       "missing": [],
@@ -4832,6 +4959,32 @@
       "severity": "blocker",
       "status": "NOT_APPLICABLE",
       "summary": "工程中没有负载开关、电子保险丝或保险丝",
+      "evidence": [],
+      "calculations": [],
+      "missing": [],
+      "remediations": []
+    },
+    {
+      "rule_id": "PWR-INRUSH-ENERGY-001",
+      "title": "软启动浪涌电流与 I²t 能量",
+      "category": "power",
+      "stage": "schematic",
+      "severity": "blocker",
+      "status": "NOT_APPLICABLE",
+      "summary": "没有提供启动能量模型的负载开关或电子保险丝",
+      "evidence": [],
+      "calculations": [],
+      "missing": [],
+      "remediations": []
+    },
+    {
+      "rule_id": "PWR-HOLDUP-001",
+      "title": "掉电保持时间与有效储能",
+      "category": "power",
+      "stage": "both",
+      "severity": "blocker",
+      "status": "NOT_APPLICABLE",
+      "summary": "工程中没有掉电保持事件",
       "evidence": [],
       "calculations": [],
       "missing": [],
